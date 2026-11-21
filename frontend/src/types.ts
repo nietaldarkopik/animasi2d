@@ -20,7 +20,7 @@ export interface Scene3DConfig {
   objects: Scene3DObject[]
 }
 
-export type LayerType = 'image' | 'text' | 'shape' | 'bone' | 'balloon'
+export type LayerType = 'image' | 'text' | 'shape' | 'bone' | 'balloon' | 'sprite'
 
 export type AnimProp = 'x' | 'y' | 'scaleX' | 'scaleY' | 'rotation' | 'opacity'
 export type Ease = 'linear' | 'easeIn' | 'easeOut' | 'easeInOut' | 'step'
@@ -34,7 +34,34 @@ export interface Keyframe {
 /** Image swap key: from frame `f` on the layer shows `assetId` (expressions, mouth shapes). Held until the next key. */
 export interface Swap { f: number; assetId: number }
 
+/**
+ * Sprite-sheet clip of a `sprite` layer. References a stored sprite pack (no file copy). The visible frame is a pure function of the
+ * timeline frame (see spriteFrameAt in builder/spritePackRuntime.ts), so scrubbing, playback and export always agree.
+ */
+export interface SpriteClip {
+  packId: number
+  characterId: number
+  resource: 'builder' | 'card'
+  /** content hash of the atlas the clip was made with (detects a replaced pack) */
+  sha256?: string
+  animation: string
+  facing: 'front' | 'right' | 'left' | 'back'
+  outfitId: string
+  /** scene frame at which the animation starts (hidden before it) */
+  start: number
+  /** clip length in scene frames; omitted = until the end of the scene */
+  duration?: number
+  /** playback speed multiplier (1 = manifest fps) */
+  speed: number
+  /** overrides the manifest's loop flag */
+  loop?: boolean
+  /** pivot in frame pixels (1024x1024 frame); omitted = manifest pivot */
+  pivot?: { x: number; y: number }
+}
+
 export interface Layer {
+  /** sprite layers only */
+  sprite?: SpriteClip
   keyframes?: Partial<Record<AnimProp, Keyframe[]>>
   /** per-frame image swaps (a step track); before the first key the layer's own assetId shows */
   swaps?: Swap[]

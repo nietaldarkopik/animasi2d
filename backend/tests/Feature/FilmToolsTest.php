@@ -89,6 +89,22 @@ class FilmToolsTest extends TestCase
         $this->putJson("/api/projects/$pid", ['document' => $this->doc([], [['id' => 'c', 'assetId' => 1, 'name' => 'x', 'start' => 0, 'volume' => 1, 'fadeIn' => 99]])], $h)->assertStatus(422);
     }
 
+    public function test_sprite_layer_clip_is_stored_and_survives_duplicate(): void
+    {
+        $h = $this->headers();
+        $pid = $this->project($h);
+        $clip = ['packId' => 7, 'characterId' => 3, 'resource' => 'card', 'sha256' => str_repeat('a', 64), 'animation' => 'walk', 'facing' => 'right', 'outfitId' => 'base', 'start' => 12, 'duration' => 48, 'speed' => 1.5, 'loop' => false, 'pivot' => ['x' => 512, 'y' => 1000]];
+        $doc = $this->doc(['layers' => [$this->layer('sp', ['type' => 'sprite', 'sprite' => $clip, 'width' => null, 'height' => null, 'fill' => null])]]);
+        $r = $this->putJson("/api/projects/$pid", ['document' => $doc], $h)->assertOk();
+        $this->assertEquals($clip, $r->json('data.document.scenes.0.layers.0.sprite'));
+        $this->assertSame('sprite', $r->json('data.document.scenes.0.layers.0.type'));
+        $copy = $this->postJson("/api/projects/$pid/duplicate", [], $h)->assertCreated()->json('data');
+        $this->assertEquals($clip, $copy['document']['scenes'][0]['layers'][0]['sprite']);
+
+        $bad = $clip; $bad['speed'] = 99;
+        $this->putJson("/api/projects/$pid", ['document' => $this->doc(['layers' => [$this->layer('sp', ['type' => 'sprite', 'sprite' => $bad])]])], $h)->assertStatus(422);
+    }
+
     public function test_layer_swaps_expressions_rig_and_balloon_fields_are_kept(): void
     {
         $h = $this->headers();

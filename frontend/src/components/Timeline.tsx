@@ -3,6 +3,9 @@ import { ANIM_PROPS, EASES, flatten, removeSwap, totalFrames } from '../anim'
 import { camKeyFrames } from '../camera'
 import { useEditor } from '../store'
 import type { AnimProp, Ease, Layer } from '../types'
+import { packForClip } from '../builder/spritePackStore'
+import { resolveSpriteAnimation } from '../builder/spritePackRuntime'
+import { useSpritePackRegistry } from './SpriteProps'
 
 const LABEL_W = 150
 
@@ -12,6 +15,7 @@ export function Timeline({ onPresets }: { onPresets: () => void }) {
   const [selSwap, setSelSwap] = useState<{ layerId: string; f: number } | null>(null)
   const drag = useRef<{ layerId: string; prop: AnimProp; f: number; startX: number; startF: number } | null>(null)
   const doc = s.doc!
+  useSpritePackRegistry(doc.layers.find((l) => l.id === s.selectedId)?.sprite)
   const total = totalFrames(doc)
   const fps = doc.settings.fps
   const trackW = (total + 1) * ppf
@@ -31,6 +35,41 @@ export function Timeline({ onPresets }: { onPresets: () => void }) {
       el.onpointermove = null
       el.onpointerup = null
     }
+  }
+
+  /** Sprite clip as a bar: drag the body to move the start, drag the right edge to change the duration (both in scene frames). */
+  function spriteBar(l: Layer) {
+    const c = l.sprite!
+    const len = c.duration ?? Math.max(1, total - c.start)
+    const pack = packForClip(c)
+    let info = ''
+    if (pack) { try { const r = resolveSpriteAnimation(pack.manifest, c.animation); info = ` · ${r.frames.length}f @${r.fps}fps ×${c.speed}${(c.loop ?? r.loop) ? ' ∞' : ''}` } catch { /* shown in properties */ } }
+    const begin = (e: RPointerEvent<HTMLElement>, mode: 'move' | 'resize') => {
+      e.stopPropagation()
+      s.setPlaying(false)
+      s.select(l.id)
+      const el = e.currentTarget
+      el.setPointerCapture(e.pointerId)
+      const x0 = e.clientX
+      const start0 = c.start
+      const len0 = len
+      el.onpointermove = (ev) => {
+        const df = Math.round((ev.clientX - x0) / ppf)
+        const cur = useEditor.getState().doc?.layers.find((x) => x.id === l.id)?.sprite
+        if (!cur) return
+        if (mode === 'move') s.updateLayer(l.id, { sprite: { ...cur, start: Math.max(0, Math.min(total, start0 + df)) } }, 'spriteclip:' + l.id)
+        else s.updateLayer(l.id, { sprite: { ...cur, duration: Math.max(1, len0 + df) } }, 'spriteclip:' + l.id)
+      }
+      el.onpointerup = () => { el.onpointermove = null; el.onpointerup = null }
+    }
+    return (
+      <i title={`Sprite "${c.animation}" mulai f${c.start}, durasi ${len} frame${info}${pack ? '' : ' — PACK HILANG'}`}
+        style={{ position: 'absolute', top: 3, height: 16, left: c.start * ppf, width: Math.max(8, len * ppf), background: pack ? '#e8a63a55' : '#d6404055', border: `1px solid ${pack ? '#e8a63a' : '#d64040'}`, borderRadius: 3, cursor: 'grab', overflow: 'hidden', fontSize: 10, fontStyle: 'normal', lineHeight: '14px', paddingLeft: 4, whiteSpace: 'nowrap', touchAction: 'none' }}
+        onPointerDown={(e) => begin(e, 'move')}>
+        {c.animation}{info}
+        <b style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: 6, cursor: 'ew-resize', background: '#e8a63a' }} onPointerDown={(e) => begin(e, 'resize')} />
+      </i>
+    )
   }
 
   function keyDown(e: RPointerEvent<HTMLElement>, layerId: string, prop: AnimProp, f: number) {
@@ -151,8 +190,9 @@ export function Timeline({ onPresets }: { onPresets: () => void }) {
             return (
               <div key={l.id}>
                 <div className={`tl-row ${open ? 'sel' : ''}`}>
-                  <div className="tl-label" style={{ paddingLeft: 8 + depth * 12 }} onClick={() => s.select(l.id)}>{l.type === 'bone' ? '🦴 ' : ''}{l.name}</div>
+                  <div className="tl-label" style={{ paddingLeft: 8 + depth * 12 }} onClick={() => s.select(l.id)}>{l.type === 'bone' ? '🦴 ' : l.type === 'sprite' ? '🎞 ' : ''}{l.name}</div>
                   <div className="tl-track" style={{ width: trackW }} onPointerDown={scrub}>
+                    {l.sprite && spriteBar(l)}
                     {unionFrames(l).map((f) => <i key={f} className="kf sum" style={{ left: f * ppf - 5 }} />)}
                   </div>
                 </div>

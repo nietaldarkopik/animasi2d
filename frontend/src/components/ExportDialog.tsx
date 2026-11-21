@@ -1,3 +1,4 @@
+import { packForClip } from '../builder/spritePackStore'
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import { api } from '../api'
 import type { StudioCanvas } from '../canvas'
@@ -85,6 +86,8 @@ export function ExportDialog({ projectId, studio, onClose }: { projectId: number
       const st = useEditor.getState()
       const views = new Map(p.scenes.map((x) => [x.id, sceneView(p, x.id)]))
       await sc.preload(p.scenes.flatMap((x) => x.layers), st.assets) // every image (also expression swaps) decoded before recording
+      const lostSprite = p.scenes.flatMap((x) => x.layers.filter((l) => l.sprite && !packForClip(l.sprite)).map((l) => `${l.name} (${x.name})`))
+      if (lostSprite.length) throw new Error(`Sprite pack hilang untuk: ${lostSprite.slice(0, 3).join(', ')}. Perbaiki di panel Properti sebelum export.`)
       const renderAt = (t: number) => {
         if (scope === 'film') {
           const loc = locate(p, t)

@@ -1,6 +1,7 @@
 import { canvasRef } from '../canvas'
 import { descendantIds, flatten, ikDriven, keyAt, worldPoint } from '../anim'
 import { TRANSITIONS } from '../movie'
+import { SpriteProps } from './SpriteProps'
 import { uid, useEditor } from '../store'
 import type { TransitionType } from '../types'
 import type { AnimProp, Layer } from '../types'
@@ -112,6 +113,7 @@ export function Properties({ layer }: { layer: Layer | null }) {
               )}
             </>
           )}
+          {layer.type === 'sprite' && <SpriteProps layer={layer} />}
           {layer.type === 'image' && layer.assetId && (
             <>
               <button onClick={() => useEditor.getState().openImageEditor(layer.assetId!)}>Edit gambar…</button>

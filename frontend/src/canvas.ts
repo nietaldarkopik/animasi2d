@@ -1,4 +1,7 @@
 import { Application, Container, Graphics, Matrix, Point, Polygon, Rectangle, Sprite, Text, Texture, type FederatedPointerEvent } from 'pixi.js'
+import { evalSpriteClip } from './builder/spritePackRuntime'
+import { ensureSpritePacks, ensureSpritePacksFor, packForClip, spritePacksOf } from './builder/spritePackStore'
+import type { CharacterSpritePackInfo } from './api'
 import { evalAll, evalCamera, totalFrames, worldMatrix } from './anim'
 import type { Effect } from './movie'
 import type { Asset, Layer, SceneDocument } from './types'
@@ -160,6 +163,11 @@ export class StudioCanvas {
   private holders = new Map<string, Container>()
   private contents = new Map<string, Container>()
   private textures = new Map<number, Promise<Texture>>()
+  /** sprite-sheet atlases by content hash, and the frame textures cut from them */
+  private spriteAtlas = new Map<string, Promise<Texture>>()
+  private spriteTex = new Map<string, Texture>()
+  private curFrame = 0
+  private curFps = 24
   private layers = new Map<string, Layer>()
   private selectedId: string | null = null
   private gesture: Gesture | null = null
@@ -230,6 +238,8 @@ export class StudioCanvas {
 
     const ids = new Set(doc.layers.map((l) => l.id))
     const evaluated = evalAll(doc, frame) // keyframes + IK
+    this.curFrame = frame
+    this.curFps = doc.settings.fps
 
     // 1) create / update holders
     for (const base of doc.layers) {
@@ -391,6 +401,12 @@ export class StudioCanvas {
       for (const s of l.swaps ?? []) ids.add(s.assetId)
     }
     await Promise.all([...ids].map((id) => (assets[id] ? this.texture(assets[id]).catch(() => null) : null)))
+    // sprite sheets: every atlas of every sprite layer decoded before recording
+    await ensureSpritePacksFor(layers)
+    await Promise.all(layers.flatMap((l) => {
+      const pack = l.sprite ? packForClip(l.sprite) : null
+      return pack ? [this.loadAtlas(pack, l.sprite!.resource).catch(() => null)] : []
+    }))
   }
 
   /** Onion skin: translucent previous (red) and next (green) frames, honouring the rig hierarchy. */
@@ -408,14 +424,14 @@ export class StudioCanvas {
         const content = this.contents.get(l.id)
         if (!content || !l.visible) continue
         let g: Container
-        if (content instanceof Sprite) g = new Sprite(content.texture)
+        if (content instanceof Sprite) { g = new Sprite(content.texture); (g as Sprite).anchor.copyFrom(content.anchor) }
         else if (content instanceof Text) g = new Text({ text: l.text ?? '', style: { fontSize: l.fontSize ?? 48 } })
         else {
           const w = l.width ?? 200
           const h = l.height ?? 200
           g = new Graphics().rect(-w / 2, -h / 2, w, h).fill(0xffffff)
         }
-        if (g instanceof Sprite || g instanceof Text) g.anchor.set(0.5)
+        if (g instanceof Text) g.anchor.set(0.5)
         ;(g as Sprite).tint = tint
         const m = worldMatrix(doc, base, f, evf)
         g.setFromMatrix(new Matrix(m.a, m.b, m.c, m.d, m.tx, m.ty))
@@ -428,7 +444,7 @@ export class StudioCanvas {
   private createNode(layer: Layer): Container {
     let content: Container
     if (layer.type === 'balloon') content = new BalloonNode()
-    else if (layer.type === 'image') content = new Sprite(Texture.EMPTY)
+    else if (layer.type === 'image' || layer.type === 'sprite') content = new Sprite(Texture.EMPTY)
     else if (layer.type === 'text') content = new Text({ text: layer.text ?? '' })
     else content = new Graphics()
     if (content instanceof Sprite || content instanceof Text) content.anchor.set(0.5)
@@ -458,7 +474,9 @@ export class StudioCanvas {
     content.eventMode = l.type === 'bone' ? 'none' : 'static'
     content.cursor = l.locked ? 'default' : 'move'
 
-    if (content instanceof BalloonNode) {
+    if (l.type === 'sprite' && content instanceof Sprite) {
+      this.updateSprite(content, l)
+    } else if (content instanceof BalloonNode) {
       const changed = !prev || (['width', 'height', 'text', 'fontSize', 'fill', 'bubble', 'bubbleFill', 'tailX', 'tailY'] as const).some((k) => prev[k] !== l[k])
       if (changed) content.draw(l)
     } else if (content instanceof Sprite && l.assetId && (!prev || prev.assetId !== l.assetId || content.texture === Texture.EMPTY)) {
@@ -495,6 +513,68 @@ export class StudioCanvas {
         else content.clear().rect(-w / 2, -h / 2, w, h).fill(hex(l.fill ?? '#4f8cff'))
       }
     }
+  }
+
+  /** Shows the atlas frame the timeline asks for (spriteFrameAt); hidden outside the clip or when the pack / manifest is missing. */
+  private updateSprite(content: Sprite, l: Layer) {
+    const clip = l.sprite
+    const pack = clip ? packForClip(clip) : null
+    if (!clip || !pack) {
+      content.renderable = false
+      if (clip) void ensureSpritePacks(clip.characterId, clip.resource).then(() => this.refreshSprite(l.id)).catch(() => {})
+      return
+    }
+    const ref = evalSpriteClip(clip, pack.manifest, this.curFrame, this.curFps)
+    if (!ref) { content.renderable = false; return }
+    const atlas = this.loadAtlas(pack, clip.resource)
+    const t = this.spriteFrameTexture(pack, ref.frame)
+    if (!t) {
+      content.renderable = false
+      this.track(-pack.id, atlas)
+      void atlas.then(() => this.refreshSprite(l.id)).catch((e) => console.error('Gagal memuat sprite sheet', e))
+      return
+    }
+    content.texture = t
+    content.anchor.set(ref.pivot.x / ref.frameWidth, ref.pivot.y / ref.frameHeight)
+    content.renderable = true
+  }
+
+  /** Re-evaluates one sprite layer after its pack or atlas finished loading. */
+  private refreshSprite(id: string) {
+    const content = this.contents.get(id)
+    const l = this.layers.get(id)
+    if (this.destroyed || !l || !(content instanceof Sprite) || content.destroyed) return
+    this.updateSprite(content, l)
+    this.drawOverlay()
+  }
+
+  private loadAtlas(pack: CharacterSpritePackInfo, resource: 'builder' | 'card'): Promise<Texture> {
+    let p = this.spriteAtlas.get(pack.sha256)
+    if (!p) {
+      const get = (url: string) => fetch(url).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.blob() })
+      p = get(pack.file_url)
+        // signed URLs expire: one retry with a freshly signed URL
+        .catch(async () => {
+          await ensureSpritePacks(pack.character_id, resource, true)
+          return get(spritePacksOf(pack.character_id).find((x) => x.id === pack.id)?.file_url ?? pack.file_url)
+        })
+        .then((b) => createImageBitmap(b))
+        .then((bmp) => Texture.from(bmp))
+      p.catch(() => this.spriteAtlas.delete(pack.sha256))
+      this.spriteAtlas.set(pack.sha256, p)
+      void p.then((t) => { this.atlasReady.set(pack.sha256, t) }, () => {})
+    }
+    return p
+  }
+  private atlasReady = new Map<string, Texture>()
+
+  private spriteFrameTexture(pack: CharacterSpritePackInfo, f: { x: number; y: number; width: number; height: number }): Texture | null {
+    const atlas = this.atlasReady.get(pack.sha256)
+    if (!atlas) return null
+    const k = `${pack.sha256}:${f.x},${f.y}`
+    let t = this.spriteTex.get(k)
+    if (!t) { t = new Texture({ source: atlas.source, frame: new Rectangle(f.x, f.y, f.width, f.height) }); this.spriteTex.set(k, t) }
+    return t
   }
 
   /**

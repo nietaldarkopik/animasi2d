@@ -52,7 +52,7 @@ class ProjectController extends Controller
     {
         $rules = [
             "$p.id" => 'required|string|max:64',
-            "$p.type" => 'required|in:image,text,shape,bone,balloon',
+            "$p.type" => 'required|in:image,text,shape,bone,balloon,sprite',
             "$p.parentId" => 'nullable|string|max:64',
             "$p.ik" => 'nullable|array|required_array_keys:target,bend',
             "$p.ik.target" => 'string|max:64',
@@ -88,6 +88,21 @@ class ProjectController extends Controller
             "$p.rig" => 'nullable|array|required_array_keys:id,role',
             "$p.rig.id" => 'string|max:64',
             "$p.rig.role" => 'string|max:64',
+            "$p.sprite" => 'nullable|array',
+            "$p.sprite.packId" => 'required_with:'.$p.'.sprite|integer',
+            "$p.sprite.characterId" => 'required_with:'.$p.'.sprite|integer',
+            "$p.sprite.resource" => 'nullable|in:builder,card',
+            "$p.sprite.sha256" => 'nullable|string|max:64',
+            "$p.sprite.animation" => 'required_with:'.$p.'.sprite|string|max:40',
+            "$p.sprite.facing" => 'nullable|in:front,right,left,back',
+            "$p.sprite.outfitId" => 'nullable|string|max:64',
+            "$p.sprite.start" => 'nullable|numeric|between:0,1000000',
+            "$p.sprite.duration" => 'nullable|numeric|between:1,1000000',
+            "$p.sprite.speed" => 'nullable|numeric|between:0.05,8',
+            "$p.sprite.loop" => 'nullable|boolean',
+            "$p.sprite.pivot" => 'nullable|array',
+            "$p.sprite.pivot.x" => 'nullable|numeric|between:-100000,100000',
+            "$p.sprite.pivot.y" => 'nullable|numeric|between:-100000,100000',
         ];
         foreach (['x', 'y', 'scaleX', 'scaleY', 'rotation', 'opacity'] as $prop) {
             $rules["$p.keyframes.$prop"] = 'nullable|array|max:5000';

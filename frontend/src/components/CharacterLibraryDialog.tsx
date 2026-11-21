@@ -8,6 +8,8 @@ import type { Layer } from '../types'
 import { Link } from 'react-router-dom'
 import { cardLayers, type CardSummary, type PreparedCard } from '../builder/card'
 import { prepareCard } from '../builder/insertCard'
+import { newSpriteLayer } from '../builder/spritePackRuntime'
+import { putSpritePacks } from '../builder/spritePackStore'
 
 export interface CharacterInfo { id: number; name: string; method: 'rig' | 'frame_by_frame'; parts: number }
 
@@ -138,6 +140,26 @@ export function CharacterLibraryDialog({ projectId, onClose }: { projectId: numb
     }
   }
 
+  /** Inserts a sprite-sheet character: a `sprite` layer that references an imported sprite pack (no file copy). Works next to rig layers. */
+  async function insertSprite(characterId: number, resource: 'builder' | 'card') {
+    if (!s.doc) return
+    setBusy(true); setError(''); setNote('')
+    try {
+      const packs = await api.builderSpritePacks(characterId, resource)
+      putSpritePacks(packs)
+      const pack = packs.find((p) => p.outfit_type === 'base' && p.facing === 'front') ?? packs.find((p) => p.outfit_type === 'base') ?? packs[0]
+      if (!pack) throw new Error('Karakter ini belum punya sprite pack. Impor sprite sheet di Character Builder dulu.')
+      const layer = newSpriteLayer(pack, resource, s.doc.settings, uid(), Math.round(s.frame))
+      useEditor.getState().addLayer(layer)
+      useEditor.getState().select(layer.id)
+      setNote(`Sprite "${pack.name}" disisipkan mulai frame ${layer.sprite!.start}. Atur animasi, outfit, arah, kecepatan, dan loop di panel Properti atau seret klip di Timeline.`)
+    } catch (e) {
+      setError((e as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
   async function remove(c: CharacterInfo) {
     if (!confirm(`Hapus karakter "${c.name}" dari library? Layer di project tidak terpengaruh.`)) return
     try { await api.deleteCharacter(c.id); await load() } catch (e) { setError((e as Error).message) }
@@ -158,6 +180,7 @@ export function CharacterLibraryDialog({ projectId, onClose }: { projectId: numb
                 <span className="row" style={{ gap: 4 }}>
                   <button className="primary" disabled={busy} onClick={() => void insertRigged(c)} title="Bagian terpisah + tulang (bone): langsung bisa digerakkan, di-keyframe, dan diberi preset gerak">Sisipkan + bone</button>
                   <button disabled={busy} onClick={() => void insertBuilt(c)} title="Satu gambar utuh (tidak bisa digerakkan per bagian)">Gambar saja</button>
+                  <button disabled={busy} onClick={() => void insertSprite(c.id, 'builder')} title="Animasi sprite sheet yang sudah diimpor (mengikuti timeline)">Sprite</button>
                 </span>
               </li>
             ))}
@@ -170,7 +193,10 @@ export function CharacterLibraryDialog({ projectId, onClose }: { projectId: numb
             {cards.map((c) => (
               <li key={c.id} className="row between">
                 <span>{c.name} <span className="badge">2.5D</span> <span className="badge">v{c.current_version}</span></span>
+                <span className="row" style={{ gap: 4 }}>
+                <button disabled={busy} onClick={() => void insertSprite(c.id, 'card')} title="Animasi sprite sheet yang sudah diimpor (mengikuti timeline)">Sprite</button>
                 <button className="primary" disabled={busy} onClick={() => void insertCard(c)} title="Kartu badan per pose + kepala per ekspresi + mulut lip-sync + kedip">{preparedCards[c.id] ? 'Sisipkan lagi' : 'Sisipkan 2.5D'}</button>
+                </span>
               </li>
             ))}
           </ul>

@@ -1,4 +1,5 @@
 import type { AudioClip, CameraProp, Ease, EffectKind, Keyframe, Layer, ProjectDoc, Scene, SceneCamera, SceneDocument, SceneEffect, Subtitle, Transition, TransitionType } from './types'
+import { normalizeSpriteClip } from './builder/spritePackRuntime'
 
 export const TRANSITIONS: { v: TransitionType; label: string }[] = [
   { v: 'none', label: 'Potong langsung' },
@@ -49,6 +50,12 @@ export function normalizeCamera(raw: unknown): SceneCamera | undefined {
 /** Drops malformed entries of the scene extras instead of letting one bad value break the whole editor. */
 function normalizeScene(s: Scene): Scene {
   const out: Scene = { ...s, layers: Array.isArray(s.layers) ? s.layers : [] }
+  // sprite layers: keep a clean clip; an unusable clip is left untouched (the layer then just draws nothing, no data is lost)
+  out.layers = out.layers.map((l) => {
+    if (l?.type !== 'sprite') return l
+    const sprite = normalizeSpriteClip(l.sprite)
+    return sprite ? { ...l, sprite } : l
+  })
   const cam = normalizeCamera((s as { camera?: unknown }).camera)
   if (cam) out.camera = cam; else delete out.camera
   const fx = Array.isArray(s.effects) ? (s.effects as SceneEffect[]).filter((e) => e && EFFECTS.has(e.kind) && Number.isFinite(e.intensity)) : []
