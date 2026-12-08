@@ -1,0 +1,17 @@
+#!/bin/bash
+# Upscale aset karakter dengan Real-ESRGAN (ncnn-vulkan = GPU). Sumber tidak diubah; hasil ke karakter/<k>/hd/{x4,x2}.
+cd "C:/wamp64/www/animasi2d"
+EXE=tools/realesrgan/realesrgan-ncnn-vulkan.exe
+for k in "$@"; do
+  src=karakter/$k
+  stage=film/_scratch/hdin/$k
+  mkdir -p "$stage/x4" "$stage/x2" "$src/hd/x4" "$src/hd/x2"
+  cp $src/${k}_kepala_*.png $src/${k}_mulut_?.png $src/${k}_kelopak.png "$stage/x4/"
+  cp $src/${k}_badan_*.png "$stage/x2/"
+  echo "== $k x4 (kepala/mulut/kelopak) $(date +%T)"
+  $EXE -i "$stage/x4" -o "$src/hd/x4" -n realesrgan-x4plus-anime -s 4 -f png -j 1:1:1 > /dev/null 2>&1 || echo "GAGAL x4 $k"
+  echo "== $k x2 (badan) $(date +%T)"
+  $EXE -i "$stage/x2" -o "$src/hd/x2" -n realesr-animevideov3-x2 -s 2 -f png -j 1:1:1 > /dev/null 2>&1 || echo "GAGAL x2 $k"
+  ls "$src/hd/x4" | wc -l; ls "$src/hd/x2" | wc -l
+done
+echo "SELESAI $(date +%T)"

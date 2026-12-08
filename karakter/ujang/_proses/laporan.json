@@ -1,0 +1,94 @@
+{
+ "nama": "ujang",
+ "peringatan": [],
+ "acuan": {
+  "top": 18,
+  "feet": 744,
+  "tinggi": 726,
+  "dagu_dari_atas": 115
+ },
+ "dagu_sel": [
+  278,
+  278,
+  273,
+  274,
+  277,
+  273,
+  288,
+  276,
+  283,
+  276
+ ],
+ "dagu_dipakai": 276,
+ "skala": {
+  "badan": 1.7906,
+  "kepala": 0.7461,
+  "kelopak": 0.1597
+ },
+ "mata_sel": [
+  [
+   73.2,
+   182.5
+  ],
+  [
+   175.2,
+   184.2
+  ]
+ ],
+ "mulut_sel": [
+  122.0,
+  239.9
+ ],
+ "kulit": [
+  209,
+  159,
+  123
+ ],
+ "badan": {
+  "diam": {
+   "tinggi_px": 1130,
+   "leher_y": 245.0,
+   "dx": 0
+  },
+  "tunjuk": {
+   "tinggi_px": 1135,
+   "leher_y": 240.0,
+   "dx": 2
+  },
+  "angkat": {
+   "tinggi_px": 1203,
+   "leher_y": 245.4,
+   "dx": 1
+  },
+  "lambai": {
+   "tinggi_px": 1171,
+   "leher_y": 247.0,
+   "dx": 1
+  },
+  "pinggang": {
+   "tinggi_px": 1130,
+   "leher_y": 245.0,
+   "dx": -1
+  },
+  "pelipis": {
+   "tinggi_px": 1128,
+   "leher_y": 247.0,
+   "dx": -2
+  },
+  "dagu": {
+   "tinggi_px": 1135,
+   "leher_y": 240.0,
+   "dx": 1
+  },
+  "jempol": {
+   "tinggi_px": 1141,
+   "leher_y": 234.0,
+   "dx": 1
+  },
+  "silang": {
+   "tinggi_px": 1135,
+   "leher_y": 240.0,
+   "dx": -1
+  }
+ }
+}

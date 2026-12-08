@@ -1,0 +1,196 @@
+{
+ "arum": [
+  {
+   "i": 0,
+   "dur": 1.19,
+   "exp": 1.13,
+   "text": "Mulai deh."
+  },
+  {
+   "i": 1,
+   "dur": 1.25,
+   "exp": 2.64,
+   "text": "Masukinnya gimana?"
+  },
+  {
+   "i": 2,
+   "dur": 1.29,
+   "exp": 3.02,
+   "text": "Panjangnya boleh berapa?"
+  },
+  {
+   "i": 3,
+   "dur": 1.77,
+   "exp": 1.51,
+   "text": "Urut. Colok."
+  }
+ ],
+ "riska": [
+  {
+   "i": 0,
+   "dur": 3.03,
+   "exp": 3.05,
+   "text": "Ki. Lo mau bikin kabel apa main lompat tali?"
+  },
+  {
+   "i": 1,
+   "dur": 2.45,
+   "exp": 3.27,
+   "text": "Kok biru sama putih biru nyelip di tengah sih?"
+  },
+  {
+   "i": 2,
+   "dur": 1.59,
+   "exp": 1.74,
+   "text": "Tujuh delapan mati tuh."
+  },
+  {
+   "i": 3,
+   "dur": 1.7,
+   "exp": 2.61,
+   "text": "Ujung satunya pake urutan apa?"
+  }
+ ],
+ "seni": [
+  {
+   "i": 0,
+   "dur": 1.54,
+   "exp": 2.3,
+   "text": "Barusan lo pake gigi."
+  },
+  {
+   "i": 1,
+   "dur": 3.24,
+   "exp": 4.03,
+   "text": "Kayak kita. Duduknya dipisah biar nggak ngobrol."
+  },
+  {
+   "i": 2,
+   "dur": 2.93,
+   "exp": 4.03,
+   "text": "Yang coklat nggak mentok. Keliatan dari ujungnya."
+  },
+  {
+   "i": 3,
+   "dur": 1.72,
+   "exp": 2.3,
+   "text": "Dibales router doang seneng."
+  }
+ ],
+ "uki": [
+  {
+   "i": 0,
+   "dur": 3.77,
+   "exp": 4.3,
+   "text": "Kabel LAN. Pertama, kupas jaketnya dua senti."
+  },
+  {
+   "i": 1,
+   "dur": 2.47,
+   "exp": 3.38,
+   "text": "Pake tang kupas, jangan pake gigi."
+  },
+  {
+   "i": 2,
+   "dur": 1.18,
+   "exp": 1.84,
+   "text": "Itu pemanasan."
+  },
+  {
+   "i": 3,
+   "dur": 4.09,
+   "exp": 6.46,
+   "text": "Isinya empat pasang. Dililit gitu biar sinyalnya nggak saling ganggu."
+  },
+  {
+   "i": 4,
+   "dur": 4.15,
+   "exp": 4.0,
+   "text": "Nah. Urai, lurusin, susun pake urutan B."
+  },
+  {
+   "i": 5,
+   "dur": 8.53,
+   "exp": 7.99,
+   "text": "Putih oranye, oranye, putih ijo, biru, putih biru, ijo, putih coklat, coklat."
+  },
+  {
+   "i": 6,
+   "dur": 2.92,
+   "exp": 4.61,
+   "text": "Aturannya emang gitu. Protesnya jangan ke gue."
+  },
+  {
+   "i": 7,
+   "dur": 3.78,
+   "exp": 5.23,
+   "text": "Ratain, terus potong. Sisain satu setengah senti aja."
+  },
+  {
+   "i": 8,
+   "dur": 3.91,
+   "exp": 5.53,
+   "text": "Klip di belakang, tembaga ngadep kita. Pin satu di kiri."
+  },
+  {
+   "i": 9,
+   "dur": 4.23,
+   "exp": 4.61,
+   "text": "Dorong sampe mentok. Jaketnya ikut masuk dikit."
+  },
+  {
+   "i": 10,
+   "dur": 0.36,
+   "exp": 0.92,
+   "text": "Krimping. Tes."
+  },
+  {
+   "i": 11,
+   "dur": 1.41,
+   "exp": 1.23,
+   "text": "Hah? Serius tah?"
+  },
+  {
+   "i": 12,
+   "dur": 1.14,
+   "exp": 2.46,
+   "text": "Ya udah, potong ulang deh."
+  },
+  {
+   "i": 13,
+   "dur": 3.74,
+   "exp": 4.92,
+   "text": "Sama. B ketemu B. Itu namanya kabel straight, buat PC ke switch."
+  },
+  {
+   "i": 14,
+   "dur": 5.33,
+   "exp": 5.84,
+   "text": "Maksimal seratus meter. Lebih dari itu sinyalnya loyo."
+  },
+  {
+   "i": 15,
+   "dur": 1.26,
+   "exp": 1.84,
+   "text": "Lampu port switch nyala."
+  },
+  {
+   "i": 16,
+   "dur": 0.88,
+   "exp": 1.23,
+   "text": "Sekarang ping."
+  },
+  {
+   "i": 17,
+   "dur": 1.52,
+   "exp": 1.23,
+   "text": "Reply! Dia bales!"
+  },
+  {
+   "i": 18,
+   "dur": 1.44,
+   "exp": 2.46,
+   "text": "Seenggaknya ada yang bales."
+  }
+ ]
+}

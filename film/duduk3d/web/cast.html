@@ -1,0 +1,13 @@
+<!doctype html><html><body style="margin:0;background:#cfd8c8"><canvas id="c" width="2400" height="2100"></canvas>
+<!-- Character test sheet. Copy to <project>/web/. Query: ?k=key1,key2,...  (max 12)  &o=<urlencoded JSON array of per-card opts> -->
+<script type="module">
+import * as T from './toon.js';
+const c=document.getElementById('c'),g=c.getContext('2d');g.fillStyle='#cfd8c8';g.fillRect(0,0,2400,2100);
+const Q=new URLSearchParams(location.search);
+const list=(Q.get('k')||Object.keys(T.OUTFITS).slice(0,12).join(',')).split(',');
+const opt=JSON.parse(decodeURIComponent(Q.get('o')||'[]'));
+list.forEach((k,i)=>{const x=(i%6)*400,y=Math.floor(i/6)*1050;g.save();g.translate(x-100,y);
+ try{T.romanFront(new T.Pen(g),k,{seed:3+i,expr:'smile',...(opt[i]||{})});}catch(e){g.fillStyle='red';g.font='30px Arial';g.fillText(e.message,120,100);console.log(e.message)}
+ g.restore();g.fillStyle='#222';g.font='40px Arial';g.fillText(k,x+20,y+1040);});
+window.done=1;
+</script></body></html>

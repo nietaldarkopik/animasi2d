@@ -1,0 +1,65 @@
+{
+ "diam": {
+  "h": 632,
+  "neck": 0,
+  "neck_y": 272.0,
+  "neck_x": 399.6,
+  "feet_cx": 103.5
+ },
+ "tunjuk": {
+  "h": 635,
+  "neck": 0,
+  "neck_y": 267.0,
+  "neck_x": 402.5,
+  "feet_cx": 177.0
+ },
+ "angkat": {
+  "h": 673,
+  "neck": 41,
+  "neck_y": 272.5,
+  "neck_x": 401.0,
+  "feet_cx": 180.0
+ },
+ "lambai": {
+  "h": 655,
+  "neck": 24,
+  "neck_y": 273.9,
+  "neck_x": 401.0,
+  "feet_cx": 152.5
+ },
+ "pinggang": {
+  "h": 632,
+  "neck": 0,
+  "neck_y": 272.0,
+  "neck_x": 399.3,
+  "feet_cx": 117.0
+ },
+ "pelipis": {
+  "h": 631,
+  "neck": 0,
+  "neck_y": 274.0,
+  "neck_x": 398.5,
+  "feet_cx": 109.0
+ },
+ "dagu": {
+  "h": 635,
+  "neck": 0,
+  "neck_y": 267.0,
+  "neck_x": 400.4,
+  "feet_cx": 92.0
+ },
+ "jempol": {
+  "h": 638,
+  "neck": 0,
+  "neck_y": 262.0,
+  "neck_x": 402.2,
+  "feet_cx": 163.0
+ },
+ "silang": {
+  "h": 635,
+  "neck": 0,
+  "neck_y": 267.0,
+  "neck_x": 398.6,
+  "feet_cx": 96.0
+ }
+}

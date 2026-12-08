@@ -1,0 +1,319 @@
+{
+ "title": "Yang Cuma Diam",
+ "format": "vertical",
+ "hook": "Seni ngaku mecahin kaca yang bukan dia pecahin. Kenapa dia bohong buat Uki yang ngejeknya tiap hari?",
+ "scenes": [
+  {
+   "name": "Hook",
+   "location": "Halaman sekolah (teras)",
+   "time": "pagi",
+   "mood": "intro",
+   "cut": true,
+   "cast": [
+    {
+     "who": "Seni",
+     "x": 0.45,
+     "face": "left"
+    },
+    {
+     "who": "Uki",
+     "x": 0.68,
+     "face": "left"
+    },
+    {
+     "who": "Arum",
+     "x": 0.85,
+     "face": "left"
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Seni",
+     "text": "Bu. Saya yang mecahin kaca lemari pialanya.",
+     "shot": "cu:Seni",
+     "emotion": "sedih",
+     "pose": "diam",
+     "react": {
+      "Uki": "kaget"
+     }
+    },
+    {
+     "who": "Uki",
+     "text": "Sen. Kenapa lo bohong buat gue?",
+     "shot": "cu:Uki",
+     "emotion": "kaget",
+     "pose": "diam"
+    }
+   ]
+  },
+  {
+   "name": "Kelas",
+   "location": "Ruang kelas",
+   "time": "pagi",
+   "mood": "gentle",
+   "cut": true,
+   "card": "Dua hari sebelumnya",
+   "cast": [
+    {
+     "who": "Seni",
+     "x": 0.3,
+     "face": "right"
+    },
+    {
+     "who": "Uki",
+     "x": 0.55,
+     "face": "left"
+    },
+    {
+     "who": "Arum",
+     "x": 0.8,
+     "face": "left"
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Uki",
+     "text": "Seni lagi yang dapet seratus. Cari muka banget sih lo.",
+     "shot": "mcu:Uki",
+     "emotion": "sinis",
+     "pose": "pinggang",
+     "react": {
+      "Seni": "sedih"
+     }
+    },
+    {
+     "who": "Uki",
+     "text": "Mulai sekarang gue panggil lo Bu Guru ya.",
+     "shot": "two:Seni,Uki",
+     "emotion": "sombong",
+     "pose": "jempol"
+    },
+    {
+     "who": "Arum",
+     "text": "Gue ikut ketawa. Padahal Seni jadi nunduk.",
+     "shot": "cu:Arum",
+     "emotion": "sedih",
+     "vo": true,
+     "react": {
+      "Seni": "sedih"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Halaman",
+   "location": "Halaman sekolah",
+   "time": "siang",
+   "mood": "flow",
+   "cut": true,
+   "cast": [
+    {
+     "who": "Seni",
+     "x": 0.25,
+     "face": "right"
+    },
+    {
+     "who": "Uki",
+     "x": 0.55,
+     "face": "left"
+    },
+    {
+     "who": "Arum",
+     "x": 0.8,
+     "face": "left"
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Uki",
+     "text": "Waduh. Bolanya kena kaca lemari piala.",
+     "shot": "insert:kaca",
+     "emotion": "kaget",
+     "pose": "diam"
+    },
+    {
+     "who": "Uki",
+     "text": "Kalau ketahuan, beasiswa gue bisa dicabut.",
+     "shot": "cu:Uki",
+     "emotion": "kaget",
+     "pose": "pelipis"
+    },
+    {
+     "who": "Seni",
+     "text": "Gue lihat tadi.",
+     "shot": "mcu:Seni",
+     "emotion": "netral",
+     "pose": "diam"
+    },
+    {
+     "who": "Uki",
+     "text": "Sen. Tolong jangan bilang siapa-siapa.",
+     "shot": "two:Seni,Uki",
+     "emotion": "sedih",
+     "pose": "diam"
+    },
+    {
+     "who": "Uki",
+     "text": "Beasiswa itu satu-satunya yang bikin gue bisa sekolah di sini.",
+     "shot": "cu:Uki",
+     "emotion": "sedih",
+     "pose": "diam"
+    },
+    {
+     "who": "Seni",
+     "text": "Yaudah. Biar gue yang ngaku.",
+     "shot": "cu:Seni",
+     "emotion": "sedih",
+     "pose": "diam",
+     "tears": true
+    }
+   ]
+  },
+  {
+   "name": "Pengakuan",
+   "location": "Halaman sekolah",
+   "time": "senja",
+   "mood": "sparse",
+   "cut": true,
+   "card": "Sore itu",
+   "cast": [
+    {
+     "who": "Seni",
+     "x": 0.3,
+     "face": "right"
+    },
+    {
+     "who": "Uki",
+     "x": 0.55,
+     "face": "left"
+    },
+    {
+     "who": "Arum",
+     "x": 0.8,
+     "face": "left"
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Arum",
+     "text": "Sen. Lo kena coret dari tim olimpiade.",
+     "shot": "mcu:Arum",
+     "emotion": "sedih",
+     "pose": "diam"
+    },
+    {
+     "who": "Seni",
+     "text": "Nggak apa-apa. Tahun depan gue masih bisa ikut.",
+     "shot": "cu:Seni",
+     "emotion": "sedih",
+     "pose": "diam"
+    },
+    {
+     "who": "Uki",
+     "text": "Kenapa lo bantuin gue? Gue kan jahat sama lo.",
+     "shot": "cu:Uki",
+     "emotion": "sedih",
+     "pose": "diam",
+     "tears": true
+    },
+    {
+     "who": "Seni",
+     "text": "Soalnya lo lagi butuh. Itu doang.",
+     "shot": "cu:Seni",
+     "emotion": "netral",
+     "pose": "diam"
+    },
+    {
+     "who": "Arum",
+     "text": "Gue diem aja waktu lo diejek Sen. Maaf ya.",
+     "shot": "cu:Arum",
+     "emotion": "sedih",
+     "pose": "diam",
+     "tears": true
+    }
+   ]
+  },
+  {
+   "name": "Kelas Pagi",
+   "location": "Ruang kelas",
+   "time": "pagi",
+   "mood": "resolve",
+   "cut": true,
+   "card": "Besok paginya",
+   "cast": [
+    {
+     "who": "Seni",
+     "x": 0.3,
+     "face": "right"
+    },
+    {
+     "who": "Uki",
+     "x": 0.55,
+     "face": "left"
+    },
+    {
+     "who": "Arum",
+     "x": 0.8,
+     "face": "left"
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Uki",
+     "text": "Sen. Gue udah ngaku ke Bu Guru. Gue yang mecahin kacanya.",
+     "shot": "two:Seni,Uki",
+     "emotion": "netral",
+     "pose": "jempol"
+    },
+    {
+     "who": "Seni",
+     "text": "Hah? Terus beasiswa lo gimana?",
+     "shot": "cu:Seni",
+     "emotion": "kaget",
+     "pose": "diam"
+    },
+    {
+     "who": "Uki",
+     "text": "Dipertimbangin lagi. Tapi lo boleh ikut olimpiade tahun ini.",
+     "shot": "mcu:Uki",
+     "emotion": "senang",
+     "pose": "diam"
+    },
+    {
+     "who": "Seni",
+     "text": "Makasih ya Ki.",
+     "shot": "cu:Seni",
+     "emotion": "senang",
+     "pose": "diam",
+     "tears": true
+    },
+    {
+     "who": "Uki",
+     "text": "Sama-sama Bu Guru.",
+     "shot": "mcu:Uki",
+     "emotion": "senang",
+     "pose": "jempol"
+    },
+    {
+     "who": "Seni",
+     "text": "Jangan manggil gue gitu lagi.",
+     "shot": "mcu:Seni",
+     "emotion": "sinis",
+     "pose": "pinggang"
+    },
+    {
+     "who": "Arum",
+     "text": "Kalian pernah diem pas temen diejek? Cerita di komentar ya.",
+     "shot": "wide",
+     "vo": true,
+     "emotion": "netral"
+    },
+    {
+     "beat": 4.0,
+     "shot": "wide",
+     "endcard": "Pernah lihat temanmu diejek\nterus cuma diam?\nCerita di komentar."
+    }
+   ]
+  }
+ ]
+}

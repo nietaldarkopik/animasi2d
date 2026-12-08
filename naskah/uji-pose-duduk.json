@@ -1,0 +1,69 @@
+{
+ "title": "Uji Pose Duduk",
+ "format": "vertical",
+ "hook": "Uji teknis pose duduk, bersila, dan jongkok (bukan konten yang dipublikasikan).",
+ "scenes": [
+  {
+   "name": "Kursi",
+   "location": "Ruang kelas",
+   "time": "sore",
+   "mood": "gentle",
+   "cut": true,
+   "cast": [
+    {"who": "Uki", "x": 0.3, "face": "right"},
+    {"who": "Devi", "x": 0.7, "face": "left", "stance": "kursi", "view": "34"}
+   ],
+   "dialog": [
+    {"who": "Uki", "text": "Dev, lo duduk di situ dari tadi ya?", "emotion": "bingung", "pose": "diam", "shot": "wide"},
+    {"who": "Devi", "text": "Iya. Kursi ini paling enak sekelas.", "emotion": "senang", "pose": "kursi_condong", "shot": "two"},
+    {"who": "Uki", "text": "Lo nggak capek duduk terus?", "emotion": "sinis", "pose": "diam"},
+    {"who": "Devi", "text": "Santai aja, Ki.", "emotion": "netral", "pose": "kursi_silang", "shot": "mcu:Devi"}
+   ]
+  },
+  {
+   "name": "Kursi",
+   "location": "Ruang kelas",
+   "time": "sore",
+   "mood": "gentle",
+   "cut": true,
+   "cast": [
+    {"who": "Ujang", "x": 0.3, "face": "right"},
+    {"who": "Devi", "x": 0.7, "face": "left", "stance": "kursi", "view": "depan"}
+   ],
+   "dialog": [
+    {"who": "Ujang", "text": "Gue duduk di sebelah lo boleh?", "emotion": "senang", "pose": "diam", "shot": "wide"},
+    {"who": "Devi", "text": "Boleh, ambil kursi sendiri.", "emotion": "sinis", "pose": "kursi_tegak", "shot": "mcu:Devi"}
+   ]
+  },
+  {
+   "name": "Sila",
+   "location": "Ruang kelas",
+   "time": "sore",
+   "mood": "gentle",
+   "cut": true,
+   "cast": [
+    {"who": "Ujang", "x": 0.3, "face": "right"},
+    {"who": "Devi", "x": 0.7, "face": "left", "stance": "sila", "view": "samping"}
+   ],
+   "dialog": [
+    {"who": "Ujang", "text": "Sekarang lo duduk di lantai?", "emotion": "kaget", "pose": "diam", "shot": "wide"},
+    {"who": "Devi", "text": "Biar adem. Lantainya dingin.", "emotion": "senang", "pose": "sila_santai", "shot": "two"}
+   ]
+  },
+  {
+   "name": "Jongkok",
+   "location": "Ruang kelas",
+   "time": "sore",
+   "mood": "gentle",
+   "cut": true,
+   "cast": [
+    {"who": "Ujang", "x": 0.3, "face": "right"},
+    {"who": "Devi", "x": 0.7, "face": "left", "stance": "jongkok", "view": "depan"}
+   ],
+   "dialog": [
+    {"who": "Devi", "text": "Eh, ada semut jalan bawa remahan.", "emotion": "kaget", "pose": "jongkok", "shot": "two"},
+    {"who": "Ujang", "text": "Jongkok cuma buat nonton semut?", "emotion": "bingung", "pose": "diam", "shot": "wide"}
+   ]
+  }
+ ]
+}

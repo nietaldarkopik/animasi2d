@@ -33,3 +33,8 @@ backend/storage/app/projects/
 __pycache__/
 *.pyc
 *.pyo
+
+# render intermediates (regenerable)
+film/*/frames/
+film/*/stills/
+film/*/node_modules/

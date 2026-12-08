@@ -1,0 +1,418 @@
+{
+ "title": "Satu Lab, Satu Kabel",
+ "format": "vertical",
+ "scenes": [
+  {
+   "name": "Buka",
+   "location": "Lab komputer",
+   "time": "pagi",
+   "mood": "intro",
+   "cast": [
+    {
+     "who": "Riska",
+     "x": 0.3
+    },
+    {
+     "who": "Uki",
+     "x": 0.45
+    },
+    {
+     "who": "Seni",
+     "x": 0.6,
+     "face": "left"
+    },
+    {
+     "who": "Arum",
+     "x": 0.75,
+     "face": "left"
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Riska",
+     "text": "Ki. Lo mau bikin kabel apa main lompat tali?",
+     "shot": "two:Riska,Uki",
+     "emotion": "sinis",
+     "react": {
+      "Uki": "sombong"
+     }
+    },
+    {
+     "who": "Uki",
+     "text": "Kabel LAN. Pertama, kupas jaketnya dua senti.",
+     "shot": "mcu:Uki",
+     "emotion": "sombong",
+     "pose": "tunjuk",
+     "callout": "1 · Kupas jaket ±2 cm"
+    },
+    {
+     "who": "Uki",
+     "text": "Pake tang kupas, jangan pake gigi.",
+     "shot": "insert:kupas",
+     "emotion": "sombong"
+    },
+    {
+     "who": "Seni",
+     "text": "Barusan lo pake gigi.",
+     "shot": "insert:gigit",
+     "emotion": "sinis"
+    },
+    {
+     "who": "Uki",
+     "text": "Itu pemanasan.",
+     "shot": "cu:Uki",
+     "emotion": "malu"
+    },
+    {
+     "who": "Arum",
+     "text": "Mulai deh.",
+     "shot": "mcu:Arum",
+     "emotion": "sinis",
+     "pose": "silang"
+    }
+   ],
+   "cut": true
+  },
+  {
+   "name": "Pasang",
+   "location": "Lab komputer",
+   "time": "pagi",
+   "mood": "flow",
+   "cast": [
+    {
+     "who": "Riska",
+     "x": 0.3
+    },
+    {
+     "who": "Uki",
+     "x": 0.45
+    },
+    {
+     "who": "Seni",
+     "x": 0.6,
+     "face": "left"
+    },
+    {
+     "who": "Arum",
+     "x": 0.75,
+     "face": "left"
+    }
+   ],
+   "cut": true,
+   "dialog": [
+    {
+     "who": "Uki",
+     "text": "Isinya empat pasang. Dililit gitu biar sinyalnya nggak saling ganggu.",
+     "shot": "insert:pasang",
+     "emotion": "netral",
+     "callout": "2 · 4 pasang dililit|biar sinyal nggak saling ganggu"
+    },
+    {
+     "who": "Seni",
+     "text": "Kayak kita. Duduknya dipisah biar nggak ngobrol.",
+     "shot": "two:Seni,Uki",
+     "emotion": "senang",
+     "react": {
+      "Uki": "sinis"
+     }
+    },
+    {
+     "who": "Uki",
+     "text": "Nah. Urai, lurusin, susun pake urutan B.",
+     "shot": "mcu:Uki",
+     "emotion": "senang",
+     "pose": "tunjuk",
+     "callout": "3 · Susun standar T568B"
+    },
+    {
+     "who": "Uki",
+     "text": "Putih oranye, oranye, putih ijo, biru, putih biru, ijo, putih coklat, coklat.",
+     "shot": "insert:warna",
+     "emotion": "netral"
+    },
+    {
+     "who": "Riska",
+     "text": "Kok biru sama putih biru nyelip di tengah sih?",
+     "shot": "mcu:Riska",
+     "emotion": "bingung",
+     "pose": "dagu"
+    },
+    {
+     "who": "Uki",
+     "text": "Aturannya emang gitu. Protesnya jangan ke gue.",
+     "shot": "mcu:Uki",
+     "emotion": "sinis",
+     "pose": "silang"
+    }
+   ]
+  },
+  {
+   "name": "Colok",
+   "location": "Lab komputer",
+   "time": "pagi",
+   "mood": "flow",
+   "cast": [
+    {
+     "who": "Riska",
+     "x": 0.3
+    },
+    {
+     "who": "Uki",
+     "x": 0.45
+    },
+    {
+     "who": "Seni",
+     "x": 0.6,
+     "face": "left"
+    },
+    {
+     "who": "Arum",
+     "x": 0.75,
+     "face": "left"
+    }
+   ],
+   "cut": true,
+   "dialog": [
+    {
+     "who": "Uki",
+     "text": "Ratain, terus potong. Sisain satu setengah senti aja.",
+     "shot": "insert:potong",
+     "emotion": "netral",
+     "callout": "4 · Potong rata ±1,5 cm"
+    },
+    {
+     "who": "Arum",
+     "text": "Masukinnya gimana?",
+     "shot": "mcu:Arum",
+     "emotion": "bingung"
+    },
+    {
+     "who": "Uki",
+     "text": "Klip di belakang, tembaga ngadep kita. Pin satu di kiri.",
+     "shot": "insert:rj45",
+     "emotion": "netral",
+     "callout": "5 · Tembaga ngadep kita|pin 1 di kiri"
+    },
+    {
+     "who": "Uki",
+     "text": "Dorong sampe mentok. Jaketnya ikut masuk dikit.",
+     "shot": "insert:rj45",
+     "emotion": "netral",
+     "callout": "Dorong sampai mentok"
+    },
+    {
+     "who": "Uki",
+     "text": "Krimping. Tes.",
+     "shot": "insert:crimp",
+     "emotion": "sombong",
+     "callout": "6 · Crimp, lalu tes"
+    }
+   ]
+  },
+  {
+   "name": "Gagal",
+   "location": "Lab komputer",
+   "time": "pagi",
+   "mood": "flow",
+   "cast": [
+    {
+     "who": "Riska",
+     "x": 0.3
+    },
+    {
+     "who": "Uki",
+     "x": 0.45
+    },
+    {
+     "who": "Seni",
+     "x": 0.6,
+     "face": "left"
+    },
+    {
+     "who": "Arum",
+     "x": 0.75,
+     "face": "left"
+    }
+   ],
+   "cut": true,
+   "dialog": [
+    {
+     "beat": 1.6,
+     "shot": "insert:tester1"
+    },
+    {
+     "who": "Riska",
+     "text": "Tujuh delapan mati tuh.",
+     "shot": "insert:tester1",
+     "emotion": "sinis"
+    },
+    {
+     "who": "Uki",
+     "text": "Hah? Serius tah?",
+     "shot": "cu:Uki",
+     "emotion": "kaget",
+     "react": {
+      "Seni": "sinis"
+     }
+    },
+    {
+     "who": "Seni",
+     "text": "Yang coklat nggak mentok. Keliatan dari ujungnya.",
+     "shot": "insert:zoom",
+     "emotion": "netral",
+     "callout": "Lampu mati = kabel nggak mentok"
+    },
+    {
+     "who": "Uki",
+     "text": "Ya udah, potong ulang deh.",
+     "shot": "mcu:Uki",
+     "emotion": "sedih"
+    }
+   ]
+  },
+  {
+   "name": "Ulang",
+   "location": "Lab komputer",
+   "time": "pagi",
+   "mood": "flow",
+   "cast": [
+    {
+     "who": "Riska",
+     "x": 0.3
+    },
+    {
+     "who": "Uki",
+     "x": 0.45
+    },
+    {
+     "who": "Seni",
+     "x": 0.6,
+     "face": "left"
+    },
+    {
+     "who": "Arum",
+     "x": 0.75,
+     "face": "left"
+    }
+   ],
+   "cut": true,
+   "card": "Potong ulang",
+   "dialog": [
+    {
+     "who": "Riska",
+     "text": "Ujung satunya pake urutan apa?",
+     "shot": "mcu:Riska",
+     "emotion": "bingung"
+    },
+    {
+     "who": "Uki",
+     "text": "Sama. B ketemu B. Itu namanya kabel straight, buat PC ke switch.",
+     "shot": "two:Uki,Riska",
+     "emotion": "netral",
+     "pose": "pinggang",
+     "callout": "Kabel straight: B ketemu B|PC ke switch"
+    },
+    {
+     "who": "Arum",
+     "text": "Panjangnya boleh berapa?",
+     "shot": "mcu:Arum",
+     "emotion": "netral"
+    },
+    {
+     "who": "Uki",
+     "text": "Maksimal seratus meter. Lebih dari itu sinyalnya loyo.",
+     "shot": "mcu:Uki",
+     "emotion": "sombong",
+     "callout": "Maksimal 100 meter"
+    }
+   ]
+  },
+  {
+   "name": "Berhasil",
+   "location": "Lab komputer",
+   "time": "pagi",
+   "mood": "resolve",
+   "cast": [
+    {
+     "who": "Riska",
+     "x": 0.3
+    },
+    {
+     "who": "Uki",
+     "x": 0.45
+    },
+    {
+     "who": "Seni",
+     "x": 0.6,
+     "face": "left"
+    },
+    {
+     "who": "Arum",
+     "x": 0.75,
+     "face": "left"
+    }
+   ],
+   "cut": true,
+   "dialog": [
+    {
+     "beat": 1.5,
+     "shot": "insert:tester2"
+    },
+    {
+     "who": "Arum",
+     "text": "Urut. Colok.",
+     "shot": "mcu:Arum",
+     "emotion": "senang",
+     "pose": "jempol"
+    },
+    {
+     "who": "Uki",
+     "text": "Lampu port switch nyala.",
+     "shot": "insert:switch",
+     "emotion": "senang"
+    },
+    {
+     "who": "Uki",
+     "text": "Sekarang ping.",
+     "shot": "insert:ping",
+     "emotion": "netral",
+     "callout": "Tes koneksi: ping"
+    },
+    {
+     "beat": 0.9,
+     "shot": "insert:ping"
+    },
+    {
+     "who": "Uki",
+     "text": "Reply! Dia bales!",
+     "shot": "cu:Uki",
+     "emotion": "senang",
+     "pose": "angkat"
+    },
+    {
+     "who": "Seni",
+     "text": "Dibales router doang seneng.",
+     "shot": "mcu:Seni",
+     "emotion": "sinis"
+    },
+    {
+     "who": "Uki",
+     "text": "Seenggaknya ada yang bales.",
+     "shot": "mcu:Uki",
+     "emotion": "sombong",
+     "pose": "jempol",
+     "react": {
+      "Riska": "senang",
+      "Arum": "senang",
+      "Seni": "senang"
+     }
+    },
+    {
+     "beat": 3.2,
+     "shot": "wide",
+     "endcard": "Simpan buat praktik.\nLo pernah salah urutan?"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,443 @@
+{
+  "title": "Bekal Dua Porsi",
+  "format": "vertical",
+  "scenes": [
+    {
+      "name": "Hook",
+      "location": "Ruang kelas",
+      "time": "pagi",
+      "mood": "intro",
+      "fade_in": true,
+      "cast": [
+        {
+          "who": "Uki",
+          "x": 0.42
+        },
+        {
+          "who": "Riska",
+          "x": 0.6,
+          "face": "left"
+        }
+      ],
+      "dialog": [
+        {
+          "beat": 1.2,
+          "shot": "cu:Uki",
+          "set": {
+            "Uki": {
+              "expr": "netral"
+            }
+          }
+        },
+        {
+          "who": "Uki",
+          "vo": true,
+          "text": "Setiap hari, aku bohong ke Riska.",
+          "shot": "cu:Uki",
+          "rate": "-12%"
+        },
+        {
+          "who": "Uki",
+          "vo": true,
+          "text": "Kebohongan yang sama.",
+          "shot": "cu:Uki",
+          "rate": "-16%",
+          "emotion": "sedih",
+          "pause": 0.8
+        }
+      ]
+    },
+    {
+      "name": "Istirahat",
+      "location": "Ruang kelas",
+      "time": "siang",
+      "mood": "gentle",
+      "card": "Jam istirahat",
+      "cast": [
+        {
+          "who": "Uki",
+          "x": 0.42
+        },
+        {
+          "who": "Riska",
+          "x": 0.6,
+          "face": "left"
+        }
+      ],
+      "dialog": [
+        {
+          "beat": 1.0,
+          "shot": "two",
+          "set": {
+            "Riska": {
+              "expr": "sedih"
+            }
+          }
+        },
+        {
+          "who": "Uki",
+          "text": "Riska. Nggak ke kantin?",
+          "emotion": "netral",
+          "shot": "mcu:Uki"
+        },
+        {
+          "who": "Riska",
+          "text": "Nggak. Aku sudah makan kok, tadi pagi.",
+          "emotion": "malu",
+          "shot": "mcu:Riska",
+          "rate": "-10%",
+          "pause": 0.4
+        },
+        {
+          "who": "Uki",
+          "text": "Yah... ibuku masak kebanyakan lagi. Bantu habisin ya? Sayang kalau dibuang.",
+          "emotion": "senang",
+          "pose": "tunjuk",
+          "shot": "two"
+        },
+        {
+          "beat": 1.4,
+          "shot": "insert:bekal_uki"
+        },
+        {
+          "who": "Riska",
+          "text": "Makasih Uki.",
+          "emotion": "senang",
+          "shot": "cu:Riska",
+          "rate": "-16%",
+          "pause": 0.6
+        }
+      ]
+    },
+    {
+      "name": "Selasa",
+      "location": "Kantin",
+      "time": "pagi",
+      "mood": "flow",
+      "card": "Selasa",
+      "cut": true,
+      "cast": [
+        {
+          "who": "Uki",
+          "x": 0.42
+        },
+        {
+          "who": "Riska",
+          "x": 0.6,
+          "face": "left"
+        }
+      ],
+      "dialog": [
+        {
+          "who": "Uki",
+          "text": "Kebanyakan lagi, nih.",
+          "emotion": "senang",
+          "pose": "jempol",
+          "shot": "two",
+          "react": {
+            "Riska": "senang"
+          },
+          "pause": 0.3
+        }
+      ]
+    },
+    {
+      "name": "Rabu",
+      "location": "Taman",
+      "time": "siang",
+      "mood": "flow",
+      "card": "Rabu",
+      "cut": true,
+      "cast": [
+        {
+          "who": "Uki",
+          "x": 0.42
+        },
+        {
+          "who": "Riska",
+          "x": 0.6,
+          "face": "left"
+        }
+      ],
+      "dialog": [
+        {
+          "who": "Uki",
+          "text": "Ibuku kayaknya lupa aku cuma satu orang.",
+          "emotion": "senang",
+          "pose": "pinggang",
+          "shot": "two",
+          "react": {
+            "Riska": "senang"
+          },
+          "pause": 0.3
+        }
+      ]
+    },
+    {
+      "name": "Lima Bulan",
+      "location": "Perpustakaan",
+      "time": "siang",
+      "mood": "flow",
+      "card": "Lima bulan kemudian",
+      "cut": true,
+      "cast": [
+        {
+          "who": "Uki",
+          "x": 0.42
+        },
+        {
+          "who": "Arum",
+          "x": 0.6,
+          "face": "left"
+        }
+      ],
+      "dialog": [
+        {
+          "who": "Arum",
+          "text": "Uki. Ibumu tiap hari masak kebanyakan?",
+          "emotion": "sinis",
+          "pose": "silang",
+          "shot": "mcu:Arum"
+        },
+        {
+          "who": "Uki",
+          "text": "Ssst. Jangan bilang Riska.",
+          "emotion": "malu",
+          "pose": "tunjuk",
+          "shot": "mcu:Uki",
+          "pause": 0.3
+        },
+        {
+          "who": "Uki",
+          "vo": true,
+          "text": "Ibu bangun setengah jam lebih awal. Tiap hari.",
+          "rate": "-12%",
+          "shot": "insert:bekal_uki",
+          "set": {
+            "Uki": {
+              "expr": "netral"
+            }
+          }
+        },
+        {
+          "who": "Uki",
+          "vo": true,
+          "text": "Katanya, teman yang lapar itu tanggung jawab kita juga.",
+          "rate": "-12%",
+          "shot": "cu:Uki",
+          "emotion": "senang",
+          "pause": 0.6
+        }
+      ]
+    },
+    {
+      "name": "Bangku Kosong",
+      "location": "Ruang kelas",
+      "time": "sore",
+      "mood": "sparse",
+      "fade_in": true,
+      "cast": [
+        {
+          "who": "Uki",
+          "x": 0.3
+        },
+        {
+          "who": "Seni",
+          "x": 0.47,
+          "face": "left"
+        }
+      ],
+      "dialog": [
+        {
+          "beat": 2.0,
+          "shot": "empty:0.72",
+          "set": {
+            "Uki": {
+              "expr": "bingung"
+            },
+            "Seni": {
+              "expr": "sedih"
+            }
+          }
+        },
+        {
+          "who": "Seni",
+          "text": "Uki... Riska pindah sekolah. Ayahnya kerja di luar kota.",
+          "emotion": "sedih",
+          "shot": "mcu:Seni",
+          "rate": "-10%"
+        },
+        {
+          "who": "Seni",
+          "text": "Hari ini dia pamit di gerbang.",
+          "emotion": "sedih",
+          "shot": "mcu:Seni",
+          "rate": "-10%",
+          "react": {
+            "Uki": {
+              "expr": "sedih"
+            }
+          }
+        },
+        {
+          "beat": 1.6,
+          "shot": "cu:Uki"
+        },
+        {
+          "who": "Uki",
+          "text": "Bekalnya... masih dua.",
+          "emotion": "sedih",
+          "shot": "insert:bekal_dua",
+          "rate": "-18%",
+          "pause": 1.0
+        }
+      ]
+    },
+    {
+      "name": "Gerbang",
+      "location": "Halaman sekolah",
+      "time": "senja",
+      "mood": "swell",
+      "fade_in": true,
+      "cast": [
+        {
+          "who": "Uki",
+          "x": 0.42
+        },
+        {
+          "who": "Riska",
+          "x": 0.6,
+          "face": "left"
+        }
+      ],
+      "dialog": [
+        {
+          "beat": 1.4,
+          "shot": "wide",
+          "set": {
+            "Uki": {
+              "expr": "sedih"
+            },
+            "Riska": {
+              "expr": "senang"
+            }
+          }
+        },
+        {
+          "who": "Riska",
+          "text": "Uki! Aku nunggu kamu dari tadi.",
+          "emotion": "senang",
+          "pose": "lambai",
+          "shot": "mcu:Riska"
+        },
+        {
+          "who": "Riska",
+          "text": "Ini. Hari ini... aku yang masak kebanyakan.",
+          "emotion": "malu",
+          "shot": "mcu:Riska",
+          "rate": "-12%"
+        },
+        {
+          "beat": 1.4,
+          "shot": "insert:bekal_riska"
+        },
+        {
+          "beat": 1.2,
+          "shot": "cu:Uki",
+          "set": {
+            "Uki": {
+              "expr": "kaget"
+            }
+          }
+        },
+        {
+          "who": "Riska",
+          "text": "Aku tahu dari awal kamu bohong.",
+          "emotion": "sedih",
+          "tears": true,
+          "shot": "cu:Riska",
+          "rate": "-16%",
+          "pause": 0.5
+        },
+        {
+          "who": "Riska",
+          "text": "Makasih ya... sudah bohong lima bulan.",
+          "emotion": "senang",
+          "tears": true,
+          "shot": "cu:Riska",
+          "rate": "-16%",
+          "pause": 0.6
+        },
+        {
+          "who": "Uki",
+          "text": "Di sekolah barumu... jangan bilang sudah makan lagi ya.",
+          "emotion": "sedih",
+          "tears": true,
+          "shot": "cu:Uki",
+          "rate": "-16%",
+          "pause": 0.4
+        },
+        {
+          "who": "Riska",
+          "text": "Janji.",
+          "emotion": "senang",
+          "tears": true,
+          "shot": "two",
+          "rate": "-18%",
+          "react": {
+            "Uki": {
+              "expr": "senang",
+              "tears": true
+            }
+          },
+          "pause": 1.0
+        }
+      ]
+    },
+    {
+      "name": "Penutup",
+      "location": "Halaman sekolah",
+      "time": "senja",
+      "mood": "resolve",
+      "cut": true,
+      "cast": [
+        {
+          "who": "Uki",
+          "x": 0.5
+        }
+      ],
+      "dialog": [
+        {
+          "beat": 1.0,
+          "shot": "insert:bekal_riska_buka",
+          "set": {
+            "Uki": {
+              "expr": "senang",
+              "tears": true
+            }
+          }
+        },
+        {
+          "who": "Uki",
+          "vo": true,
+          "text": "Masakannya keasinan.",
+          "rate": "-14%",
+          "shot": "insert:bekal_riska_buka"
+        },
+        {
+          "who": "Uki",
+          "vo": true,
+          "text": "Tapi ini bekal paling enak yang pernah aku makan.",
+          "rate": "-14%",
+          "shot": "wide",
+          "pause": 1.0
+        },
+        {
+          "beat": 5.0,
+          "shot": "wide",
+          "endcard": "Kalau temanmu bilang\n\"aku sudah makan\"...\n\ntawarkan sekali lagi."
+        }
+      ]
+    }
+  ]
+}

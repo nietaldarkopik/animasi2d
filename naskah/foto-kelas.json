@@ -1,0 +1,403 @@
+{
+ "title": "Dia Selalu Ngerusak Foto Kelas",
+ "format": "vertical",
+ "hook": "Riska selalu ngerusak foto kelas. Sampai Arum nemu album yang nggak pernah dia tunjukin.",
+ "scenes": [
+  {
+   "name": "Hook",
+   "location": "Halaman sekolah",
+   "time": "pagi",
+   "mood": "intro",
+   "cut": true,
+   "cast": [
+    {
+     "who": "Uki",
+     "x": 0.3
+    },
+    {
+     "who": "Riska",
+     "x": 0.45
+    },
+    {
+     "who": "Seni",
+     "x": 0.6,
+     "face": "left"
+    },
+    {
+     "who": "Arum",
+     "x": 0.75,
+     "face": "left"
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Uki",
+     "text": "Ris. Tangan lo woy!",
+     "shot": "insert:lensa",
+     "emotion": "marah"
+    },
+    {
+     "who": "Seni",
+     "text": "Tiga kali ini.",
+     "shot": "two:Seni,Uki",
+     "emotion": "sinis"
+    },
+    {
+     "who": "Riska",
+     "text": "Bentar. Timernya belum jalan.",
+     "shot": "mcu:Riska",
+     "emotion": "malu"
+    },
+    {
+     "who": "Uki",
+     "text": "Cari perhatian ya?",
+     "shot": "cu:Uki",
+     "emotion": "marah",
+     "pose": "tunjuk",
+     "react": {
+      "Riska": "sedih"
+     }
+    },
+    {
+     "who": "Riska",
+     "text": "Nggak kok.",
+     "shot": "cu:Riska",
+     "emotion": "sedih"
+    },
+    {
+     "who": "Seni",
+     "text": "Terus ngapain?",
+     "shot": "mcu:Seni",
+     "emotion": "sinis"
+    },
+    {
+     "who": "Riska",
+     "text": "Ngatur kamera.",
+     "shot": "mcu:Riska",
+     "emotion": "netral"
+    }
+   ]
+  },
+  {
+   "name": "Kelulusan",
+   "location": "Halaman sekolah",
+   "time": "siang",
+   "mood": "gentle",
+   "cut": true,
+   "card": "Hari kelulusan",
+   "cast": [
+    {
+     "who": "Uki",
+     "x": 0.3
+    },
+    {
+     "who": "Riska",
+     "x": 0.45
+    },
+    {
+     "who": "Seni",
+     "x": 0.6,
+     "face": "left"
+    },
+    {
+     "who": "Arum",
+     "x": 0.75,
+     "face": "left"
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Uki",
+     "text": "Foto terakhir. Please.",
+     "shot": "mcu:Uki",
+     "emotion": "sedih"
+    },
+    {
+     "who": "Riska",
+     "text": "Lo baris aja. Gue atur kameranya.",
+     "shot": "mcu:Riska",
+     "emotion": "netral"
+    },
+    {
+     "who": "Arum",
+     "text": "Lo yang atur terus.",
+     "shot": "mcu:Arum",
+     "emotion": "bingung",
+     "pose": "dagu"
+    },
+    {
+     "who": "Riska",
+     "text": "Ntar gue nyusul.",
+     "shot": "insert:lensa",
+     "emotion": "netral"
+    },
+    {
+     "who": "Uki",
+     "text": "Nyusul apanya. Lensanya lo tutup lagi!",
+     "shot": "cu:Uki",
+     "emotion": "marah",
+     "pose": "tunjuk"
+    },
+    {
+     "who": "Seni",
+     "text": "Udah. Tinggalin aja.",
+     "shot": "two:Seni,Uki",
+     "emotion": "sinis",
+     "react": {
+      "Uki": "sedih"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Album",
+   "location": "Ruang kelas",
+   "time": "sore",
+   "mood": "sparse",
+   "cut": true,
+   "cast": [
+    {
+     "who": "Arum",
+     "x": 0.42
+    },
+    {
+     "who": "Seni",
+     "x": 0.6,
+     "face": "left"
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Arum",
+     "text": "Tasnya Riska ketinggalan. Ada albumnya.",
+     "shot": "mcu:Arum",
+     "emotion": "netral"
+    },
+    {
+     "who": "Seni",
+     "text": "Jangan dibuka.",
+     "shot": "mcu:Seni",
+     "emotion": "malu"
+    },
+    {
+     "who": "Arum",
+     "text": "Ada nama kita.",
+     "shot": "insert:album",
+     "emotion": "bingung"
+    },
+    {
+     "who": "Seni",
+     "text": "Itu gue. Lagi ngorok.",
+     "shot": "insert:album_seni",
+     "emotion": "kaget"
+    },
+    {
+     "who": "Arum",
+     "text": "Ini Uki. Ini gue. Tanggalnya kelas sepuluh.",
+     "shot": "insert:album_arum",
+     "emotion": "sedih"
+    },
+    {
+     "who": "Seni",
+     "text": "Riska mana?",
+     "shot": "cu:Seni",
+     "emotion": "bingung"
+    },
+    {
+     "who": "Arum",
+     "text": "Nggak ada. Satu pun.",
+     "shot": "insert:album_kosong",
+     "emotion": "sedih"
+    },
+    {
+     "who": "Seni",
+     "text": "Tunggu. Itu bayangan siapa di kaca?",
+     "shot": "insert:foto_bayangan",
+     "emotion": "kaget"
+    },
+    {
+     "who": "Arum",
+     "text": "Riska. Lagi megang kamera.",
+     "shot": "cu:Arum",
+     "emotion": "sedih",
+     "rate": "-8%"
+    }
+   ]
+  },
+  {
+   "name": "Pengakuan",
+   "location": "Halaman sekolah",
+   "time": "senja",
+   "mood": "swell",
+   "cut": true,
+   "cast": [
+    {
+     "who": "Uki",
+     "x": 0.28
+    },
+    {
+     "who": "Riska",
+     "x": 0.5
+    },
+    {
+     "who": "Seni",
+     "x": 0.68,
+     "face": "left"
+    },
+    {
+     "who": "Arum",
+     "x": 0.8,
+     "face": "left"
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Uki",
+     "text": "Ris. Albumnya kebuka.",
+     "shot": "two:Uki,Riska",
+     "emotion": "sedih"
+    },
+    {
+     "who": "Riska",
+     "text": "Oh. Ketauan.",
+     "shot": "mcu:Riska",
+     "emotion": "malu"
+    },
+    {
+     "who": "Arum",
+     "text": "Lo nggak ada di satu pun.",
+     "shot": "mcu:Arum",
+     "emotion": "sedih"
+    },
+    {
+     "who": "Riska",
+     "text": "Gue pikir nggak ada yang nyadar.",
+     "shot": "cu:Riska",
+     "emotion": "sedih",
+     "rate": "-10%",
+     "tears": true
+    },
+    {
+     "who": "Uki",
+     "text": "Gue nyadar. Gue kira lo cari perhatian.",
+     "shot": "cu:Uki",
+     "emotion": "sedih"
+    },
+    {
+     "who": "Seni",
+     "text": "Berarti kita yang salah.",
+     "shot": "two:Seni,Riska",
+     "emotion": "sedih"
+    },
+    {
+     "who": "Uki",
+     "text": "Sini. Lo di tengah.",
+     "shot": "two:Uki,Riska",
+     "emotion": "senang",
+     "pose": "jempol"
+    }
+   ]
+  },
+  {
+   "name": "Foto",
+   "location": "Halaman sekolah",
+   "time": "senja",
+   "mood": "resolve",
+   "cut": true,
+   "cast": [
+    {
+     "who": "Seni",
+     "x": 0.2
+    },
+    {
+     "who": "Uki",
+     "x": 0.38
+    },
+    {
+     "who": "Riska",
+     "x": 0.54
+    },
+    {
+     "who": "Arum",
+     "x": 0.72,
+     "face": "left"
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Seni",
+     "text": "Sepuluh detik. Lo nggak sempet kabur.",
+     "shot": "wide",
+     "emotion": "sinis"
+    },
+    {
+     "who": "Riska",
+     "text": "Gue harus ngapain?",
+     "shot": "mcu:Riska",
+     "emotion": "bingung"
+    },
+    {
+     "who": "Uki",
+     "text": "Senyum. Muka lo kayak mau ditilang.",
+     "shot": "mcu:Uki",
+     "emotion": "sinis"
+    },
+    {
+     "beat": 1.4,
+     "shot": "wide",
+     "set": {
+      "Riska": {
+       "expr": "senang"
+      },
+      "Uki": {
+       "expr": "senang"
+      },
+      "Seni": {
+       "expr": "senang"
+      },
+      "Arum": {
+       "expr": "senang"
+      }
+     }
+    },
+    {
+     "who": "Seni",
+     "text": "Itu jempol siapa?",
+     "shot": "insert:foto_hasil",
+     "emotion": "kaget"
+    },
+    {
+     "who": "Uki",
+     "text": "Jempol gue.",
+     "shot": "cu:Uki",
+     "emotion": "malu"
+    },
+    {
+     "who": "Riska",
+     "text": "Ki!",
+     "shot": "cu:Riska",
+     "emotion": "senang",
+     "tears": true
+    },
+    {
+     "who": "Arum",
+     "text": "Karma.",
+     "shot": "mcu:Arum",
+     "emotion": "sinis",
+     "pose": "silang"
+    },
+    {
+     "who": "Seni",
+     "text": "Ulang. Lima belas detik.",
+     "shot": "wide",
+     "emotion": "senang"
+    },
+    {
+     "beat": 4.0,
+     "shot": "wide",
+     "endcard": "Siapa yang selalu mengabadikan\nmomenmu, tapi jarang\nada di dalam fotomu?"
+    }
+   ]
+  }
+ ]
+}

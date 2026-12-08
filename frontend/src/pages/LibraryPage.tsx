@@ -278,7 +278,7 @@ export function LibraryPage() {
                   <Thumb a={a} />
                   <div className="small" style={{ marginTop: 4 }}>
                     {a.name}
-                    <div className="muted">{partCats.concat(cats).find((c) => c.slug === a.category)?.name}{a.source !== 'system' ? ` · ${a.source}` : ''}{a.status === 'pending' ? ' · pending' : ''}{a.family && a.family !== 'general' && families[a.family] ? ` · ${families[a.family].label}` : ''}{summarize(a.validation).level !== 'ok' ? <span title={summarize(a.validation).messages.join('\n')} style={{ color: summarize(a.validation).level === 'error' ? 'var(--danger, #e5484d)' : 'var(--warn, #d9a40e)' }}> · ⚠ validasi</span> : null}</div>
+                    <div className="muted">{partCats.concat(cats).find((c) => c.slug === a.category)?.name}{a.category.startsWith('bg_') && a.width > 0 && a.height > 0 ? ` · ${a.height > a.width ? '9:16' : '16:9'}` : ''}{a.source !== 'system' ? ` · ${a.source}` : ''}{a.status === 'pending' ? ' · pending' : ''}{a.family && a.family !== 'general' && families[a.family] ? ` · ${families[a.family].label}` : ''}{summarize(a.validation).level !== 'ok' ? <span title={summarize(a.validation).messages.join('\n')} style={{ color: summarize(a.validation).level === 'error' ? 'var(--danger, #e5484d)' : 'var(--warn, #d9a40e)' }}> · ⚠ validasi</span> : null}</div>
                   </div>
                   {a.mine && a.mime !== 'image/svg+xml' && Math.max(a.width, a.height) <= 1100 && (
                     <div className="row" style={{ gap: 4, margin: '2px 0' }}>

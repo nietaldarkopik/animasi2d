@@ -1,0 +1,299 @@
+{
+ "title": "Yang Cuma Diam",
+ "format": "vertical",
+ "hook": "Uki ngejek Seni tiap hari. Arum lihat semuanya. Dia cuma diam.",
+ "scenes": [
+  {
+   "name": "Hook",
+   "location": "Ruang kelas",
+   "time": "pagi",
+   "mood": "intro",
+   "cut": true,
+   "cast": [
+    {
+     "who": "Seni",
+     "x": 0.3,
+     "face": "right"
+    },
+    {
+     "who": "Uki",
+     "x": 0.5,
+     "face": "left"
+    },
+    {
+     "who": "Riska",
+     "x": 0.68,
+     "face": "left"
+    },
+    {
+     "who": "Arum",
+     "x": 0.82,
+     "face": "left"
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Uki",
+     "text": "Seni lagi yang dapet seratus. Cari muka banget sih lo.",
+     "shot": "cu:Uki",
+     "emotion": "sinis",
+     "react": {
+      "Seni": "sedih"
+     },
+     "pose": "pinggang"
+    },
+    {
+     "who": "Seni",
+     "text": "Gue cuma belajar Ki.",
+     "shot": "mcu:Seni",
+     "emotion": "sedih",
+     "pose": "diam"
+    },
+    {
+     "who": "Uki",
+     "text": "Mulai sekarang gue panggil lo Bu Guru ya.",
+     "shot": "two:Uki,Riska",
+     "emotion": "sombong",
+     "pose": "jempol"
+    },
+    {
+     "who": "Uki",
+     "text": "Rum, kok lo diem aja? Ketawa dong.",
+     "shot": "mcu:Uki",
+     "emotion": "sinis",
+     "pose": "tunjuk"
+    },
+    {
+     "who": "Arum",
+     "text": "Iya. Lucu juga sih.",
+     "shot": "cu:Arum",
+     "emotion": "malu",
+     "pose": "dagu"
+    },
+    {
+     "who": "Arum",
+     "text": "Padahal gue tahu itu nggak lucu. Seni jadi nunduk.",
+     "shot": "cu:Arum",
+     "emotion": "sedih",
+     "vo": true,
+     "react": {
+      "Seni": "sedih"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Halaman",
+   "location": "Halaman sekolah",
+   "time": "siang",
+   "mood": "gentle",
+   "cut": true,
+   "cast": [
+    {
+     "who": "Seni",
+     "x": 0.3,
+     "face": "right"
+    },
+    {
+     "who": "Arum",
+     "x": 0.55,
+     "face": "left"
+    },
+    {
+     "who": "Uki",
+     "x": 0.85,
+     "face": "left"
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Arum",
+     "text": "Sen. Lo makan sendiri terus. Sini bareng gue.",
+     "shot": "two:Arum,Seni",
+     "emotion": "netral",
+     "pose": "lambai"
+    },
+    {
+     "who": "Seni",
+     "text": "Serius? Nanti Uki marah lho.",
+     "shot": "cu:Seni",
+     "emotion": "senang",
+     "pose": "diam"
+    },
+    {
+     "who": "Uki",
+     "text": "Rum. Duduk sama dia berarti keluar dari geng gue.",
+     "shot": "mcu:Uki",
+     "emotion": "marah",
+     "pose": "tunjuk"
+    },
+    {
+     "who": "Arum",
+     "text": "Hah? Ya... yaudah deh.",
+     "shot": "cu:Arum",
+     "emotion": "malu",
+     "pose": "pelipis"
+    },
+    {
+     "who": "Seni",
+     "text": "Nggak apa-apa Rum. Sana aja.",
+     "shot": "cu:Seni",
+     "emotion": "sedih",
+     "tears": true,
+     "pose": "diam"
+    }
+   ]
+  },
+  {
+   "name": "Bangku Kosong",
+   "location": "Ruang kelas",
+   "time": "pagi",
+   "mood": "sparse",
+   "cut": true,
+   "card": "Seminggu kemudian",
+   "cast": [
+    {
+     "who": "Uki",
+     "x": 0.35,
+     "face": "right"
+    },
+    {
+     "who": "Riska",
+     "x": 0.55,
+     "face": "left"
+    },
+    {
+     "who": "Arum",
+     "x": 0.78,
+     "face": "left"
+    }
+   ],
+   "dialog": [
+    {
+     "beat": 1.2,
+     "shot": "empty:0.3"
+    },
+    {
+     "who": "Riska",
+     "text": "Dia pindah sekolah. Kemarin hari terakhirnya.",
+     "shot": "mcu:Riska",
+     "emotion": "sedih",
+     "pose": "diam"
+    },
+    {
+     "who": "Riska",
+     "text": "Dia udah pamitan. Nggak ada yang dengerin.",
+     "shot": "mcu:Riska",
+     "emotion": "sinis",
+     "pose": "pinggang"
+    },
+    {
+     "who": "Arum",
+     "text": "Ada surat di laci Seni.",
+     "shot": "insert:catatan",
+     "emotion": "bingung",
+     "pose": "diam"
+    },
+    {
+     "who": "Seni",
+     "text": "Rum, makasih. Cuma lo yang pernah ngajak gue duduk bareng.",
+     "shot": "insert:catatan",
+     "vo": true,
+     "emotion": "sedih"
+    },
+    {
+     "who": "Arum",
+     "text": "Gue ngajak dia sekali doang. Terus gue tinggalin.",
+     "shot": "cu:Arum",
+     "emotion": "sedih",
+     "tears": true,
+     "pose": "diam"
+    }
+   ]
+  },
+  {
+   "name": "Gerbang",
+   "location": "Halaman sekolah",
+   "time": "senja",
+   "mood": "resolve",
+   "cut": true,
+   "cast": [
+    {
+     "who": "Arum",
+     "x": 0.4,
+     "face": "right"
+    },
+    {
+     "who": "Uki",
+     "x": 0.62,
+     "face": "left"
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Arum",
+     "text": "Ki. Baca ini deh.",
+     "shot": "two:Arum,Uki",
+     "emotion": "netral",
+     "pose": "tunjuk"
+    },
+    {
+     "beat": 1.0,
+     "shot": "cu:Uki",
+     "set": {
+      "Uki": {
+       "expr": "sedih"
+      }
+     }
+    },
+    {
+     "who": "Uki",
+     "text": "Jadi dia pergi gara-gara kita?",
+     "shot": "cu:Uki",
+     "emotion": "sedih",
+     "pose": "pelipis"
+    },
+    {
+     "who": "Arum",
+     "text": "Gue juga. Gue diem aja waktu lo ngejek dia.",
+     "shot": "cu:Arum",
+     "emotion": "sedih",
+     "pose": "diam"
+    },
+    {
+     "who": "Arum",
+     "text": "Kita tulis surat. Minta maaf yang bener. Bukan bilang cuma bercanda.",
+     "shot": "two:Arum,Uki",
+     "emotion": "netral",
+     "pose": "jempol"
+    },
+    {
+     "who": "Uki",
+     "text": "Tapi tulisan gue jelek.",
+     "shot": "mcu:Uki",
+     "emotion": "malu",
+     "pose": "pelipis"
+    },
+    {
+     "who": "Arum",
+     "text": "Emang. Makanya gue yang nulis. Lo yang beli perangko.",
+     "shot": "mcu:Arum",
+     "emotion": "sinis",
+     "pose": "pinggang"
+    },
+    {
+     "who": "Arum",
+     "text": "Lo pernah diem kayak gue? Cerita di komentar ya.",
+     "shot": "wide",
+     "vo": true,
+     "emotion": "netral"
+    },
+    {
+     "beat": 4.0,
+     "shot": "wide",
+     "endcard": "Pernah lihat temanmu dirundung\nterus cuma diam?\nCerita di komentar."
+    }
+   ]
+  }
+ ]
+}

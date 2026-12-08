@@ -1,0 +1,4 @@
+GL ANGLE (Intel, Intel(R) HD Graphics 630 (0x00005912) Direct3D11 vs_5_0 ps_5_0, D3D11)
+PAGE THREE.WebGLProgram: Program Info Log: (62,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value
+(62,12-86): warning X3595: gradient instruction used in a loop with varying iteration; partial derivatives may have undefined value
+done 2348 frames, 0.28 s/frame

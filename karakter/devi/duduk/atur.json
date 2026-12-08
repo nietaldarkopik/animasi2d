@@ -1,0 +1,5 @@
+{
+ "_catatan": "hadap: {'<berkas hasil>.png': 'kiri'|'kanan'} = arah hadap ASLI gambar (kanan = dicermin ke kiri). skala_x: {'<nama sheet>': 1.1} = pengali skala badan sheet itu. Jalankan proses_duduk.py lagi setelah mengubah.",
+ "hadap": {},
+ "skala_x": {}
+}

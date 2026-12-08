@@ -1,0 +1,6 @@
+stream|width=1080|height=1920|r_frame_rate=30/1|
+stream|r_frame_rate=0/0
+format|duration=24.200000
+--- QA (empty = no black/frozen spans)
+    I:         -14.6 LUFS
+out/Uji-Pose-Duduk.mp4

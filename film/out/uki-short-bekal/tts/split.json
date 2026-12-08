@@ -1,0 +1,148 @@
+{
+ "arum": [
+  {
+   "i": 0,
+   "dur": 3.18,
+   "exp": 3.18,
+   "text": "Uki. Ibumu tiap hari masak kebanyakan?"
+  }
+ ],
+ "riska": [
+  {
+   "i": 0,
+   "dur": 2.82,
+   "exp": 4.4,
+   "text": "Nggak. Aku sudah makan kok, tadi pagi."
+  },
+  {
+   "i": 1,
+   "dur": 1.15,
+   "exp": 1.83,
+   "text": "Makasih Uki."
+  },
+  {
+   "i": 2,
+   "dur": 2.87,
+   "exp": 4.4,
+   "text": "Uki! Aku nunggu kamu dari tadi."
+  },
+  {
+   "i": 3,
+   "dur": 3.8,
+   "exp": 5.5,
+   "text": "Ini. Hari ini... aku yang masak kebanyakan."
+  },
+  {
+   "i": 4,
+   "dur": 2.22,
+   "exp": 4.4,
+   "text": "Aku tahu dari awal kamu bohong."
+  },
+  {
+   "i": 5,
+   "dur": 2.92,
+   "exp": 4.4,
+   "text": "Makasih ya... sudah bohong lima bulan."
+  },
+  {
+   "i": 6,
+   "dur": 0.59,
+   "exp": 0.73,
+   "text": "Janji."
+  }
+ ],
+ "seni": [
+  {
+   "i": 0,
+   "dur": 4.76,
+   "exp": 5.02,
+   "text": "Uki... Riska pindah sekolah. Ayahnya kerja di luar kota."
+  },
+  {
+   "i": 1,
+   "dur": 2.04,
+   "exp": 2.79,
+   "text": "Hari ini dia pamit di gerbang."
+  }
+ ],
+ "uki": [
+  {
+   "i": 0,
+   "dur": 2.4,
+   "exp": 3.04,
+   "text": "Setiap hari, aku bohong ke Riska."
+  },
+  {
+   "i": 1,
+   "dur": 1.07,
+   "exp": 1.93,
+   "text": "Kebohongan yang sama."
+  },
+  {
+   "i": 2,
+   "dur": 1.8,
+   "exp": 1.66,
+   "text": "Riska. Nggak ke kantin?"
+  },
+  {
+   "i": 3,
+   "dur": 5.55,
+   "exp": 6.63,
+   "text": "Yah... ibuku masak kebanyakan lagi. Bantu habisin ya? Sayang kalau dibuang."
+  },
+  {
+   "i": 4,
+   "dur": 1.48,
+   "exp": 1.93,
+   "text": "Kebanyakan lagi, nih."
+  },
+  {
+   "i": 5,
+   "dur": 2.21,
+   "exp": 4.42,
+   "text": "Ibuku kayaknya lupa aku cuma satu orang."
+  },
+  {
+   "i": 6,
+   "dur": 1.49,
+   "exp": 1.66,
+   "text": "Ssst. Jangan bilang Riska."
+  },
+  {
+   "i": 7,
+   "dur": 3.27,
+   "exp": 4.14,
+   "text": "Ibu bangun setengah jam lebih awal. Tiap hari."
+  },
+  {
+   "i": 8,
+   "dur": 3.27,
+   "exp": 4.97,
+   "text": "Katanya, teman yang lapar itu tanggung jawab kita juga."
+  },
+  {
+   "i": 9,
+   "dur": 2.11,
+   "exp": 1.66,
+   "text": "Bekalnya... masih dua."
+  },
+  {
+   "i": 10,
+   "dur": 2.75,
+   "exp": 4.97,
+   "text": "Di sekolah barumu... jangan bilang sudah makan lagi ya."
+  },
+  {
+   "i": 11,
+   "dur": 1.99,
+   "exp": 1.93,
+   "text": "Masakannya keasinan."
+  },
+  {
+   "i": 12,
+   "dur": 3.02,
+   "exp": 4.69,
+   "text": "Tapi ini bekal paling enak yang pernah aku makan."
+  }
+ ]
+}

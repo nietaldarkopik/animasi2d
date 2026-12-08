@@ -1,0 +1,468 @@
+{
+  "title": "Uki dan Presentasi yang Hampir Gagal",
+  "series": "Kelas Uki",
+  "episode": 1,
+  "theme": "Backup file dan kerja sama teman",
+  "scenes": [
+    {
+      "name": "Pagi yang Terlalu Percaya Diri",
+      "location": "Halaman sekolah",
+      "time": "pagi",
+      "cast": [
+        {
+          "who": "Uki",
+          "x": 0.33
+        },
+        {
+          "who": "Arum",
+          "x": 0.68,
+          "face": "left"
+        }
+      ],
+      "dialog": [
+        {
+          "who": "Uki",
+          "text": "Pagi, Arum! Hari ini aku siap banget!",
+          "emotion": "senang",
+          "pose": "lambai"
+        },
+        {
+          "who": "Arum",
+          "text": "Siap apa? Mukamu terlalu semangat. Jangan-jangan ada yang salah.",
+          "emotion": "sinis"
+        },
+        {
+          "who": "Uki",
+          "text": "Presentasi kelompok jam sepuluh! Slide-nya sudah selesai semua. Tinggal tampil.",
+          "emotion": "sombong",
+          "pose": "jempol"
+        },
+        {
+          "who": "Arum",
+          "text": "Tumben. Biasanya kamu ngerjain semalam sebelum hari H.",
+          "emotion": "bingung"
+        },
+        {
+          "who": "Uki",
+          "text": "Itu dulu. Sekarang aku orang yang terorganisir!",
+          "emotion": "sombong",
+          "pose": "pinggang"
+        },
+        {
+          "who": "Arum",
+          "text": "Hmm. Aku catat ya omonganmu barusan.",
+          "emotion": "sinis",
+          "pose": "silang"
+        }
+      ]
+    },
+    {
+      "name": "Sarapan Sebelum Perang",
+      "location": "Kantin",
+      "time": "pagi",
+      "cast": [
+        {
+          "who": "Uki",
+          "x": 0.25
+        },
+        {
+          "who": "Seni",
+          "x": 0.52,
+          "face": "left"
+        },
+        {
+          "who": "Riska",
+          "x": 0.78,
+          "face": "left"
+        }
+      ],
+      "dialog": [
+        {
+          "who": "Seni",
+          "text": "Uki, kamu kelihatan tenang banget. Aku yang gugup dari semalam.",
+          "emotion": "sedih",
+          "pose": "pelipis"
+        },
+        {
+          "who": "Uki",
+          "text": "Kenapa harus gugup? Slide-nya sudah jadi. Semua ada di laptopku.",
+          "emotion": "sombong",
+          "pose": "pinggang"
+        },
+        {
+          "who": "Riska",
+          "text": "Semuanya? Cuma di satu laptop?",
+          "emotion": "bingung",
+          "pose": "dagu"
+        },
+        {
+          "who": "Uki",
+          "text": "Cuma satu. Tapi itu laptop terbaik di dunia. Dia nggak akan mengkhianatiku.",
+          "emotion": "senang",
+          "pose": "jempol"
+        },
+        {
+          "who": "Seni",
+          "text": "Kamu bicara seperti orang yang mau kena karma.",
+          "emotion": "sinis",
+          "pose": "silang"
+        },
+        {
+          "who": "Uki",
+          "text": "Tenang saja. Hidup itu harus dinikmati. Bakwan dulu!",
+          "emotion": "senang",
+          "pose": "angkat",
+          "react": {
+            "Seni": "sinis",
+            "Riska": "bingung"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Kabar Dadakan",
+      "location": "Ruang kelas",
+      "time": "pagi",
+      "cast": [
+        {
+          "who": "Uki",
+          "x": 0.25
+        },
+        {
+          "who": "Seni",
+          "x": 0.5,
+          "face": "left"
+        },
+        {
+          "who": "Riska",
+          "x": 0.76,
+          "face": "left"
+        }
+      ],
+      "dialog": [
+        {
+          "who": "Seni",
+          "text": "Uki! Bu Rina bilang presentasi kita dimajukan!",
+          "emotion": "kaget",
+          "pose": "angkat",
+          "react": {
+            "Uki": "bingung"
+          }
+        },
+        {
+          "who": "Uki",
+          "text": "Dimajukan? Jadi jam berapa?",
+          "emotion": "bingung"
+        },
+        {
+          "who": "Riska",
+          "text": "Sekarang. Lima menit lagi, di lab komputer.",
+          "emotion": "netral"
+        },
+        {
+          "who": "Uki",
+          "text": "Sekarang?! Sekarang beneran sekarang?!",
+          "emotion": "kaget",
+          "pose": "angkat"
+        },
+        {
+          "who": "Seni",
+          "text": "Iya, sekarang beneran sekarang. Ayo cepat!",
+          "emotion": "senang",
+          "pose": "tunjuk"
+        },
+        {
+          "who": "Uki",
+          "text": "Tenang, tenang. Slide-nya ada di laptopku. Aman.",
+          "emotion": "senang",
+          "pose": "jempol"
+        }
+      ]
+    },
+    {
+      "name": "Laptop Mati",
+      "location": "Lab komputer",
+      "time": "siang",
+      "cast": [
+        {
+          "who": "Uki",
+          "x": 0.2
+        },
+        {
+          "who": "Arum",
+          "x": 0.42,
+          "face": "left"
+        },
+        {
+          "who": "Seni",
+          "x": 0.62,
+          "face": "left"
+        },
+        {
+          "who": "Riska",
+          "x": 0.82,
+          "face": "left"
+        }
+      ],
+      "dialog": [
+        {
+          "who": "Uki",
+          "text": "Kok nggak mau nyala? Ayo dong, nyala...",
+          "emotion": "sedih",
+          "pose": "dagu"
+        },
+        {
+          "who": "Seni",
+          "text": "Baterainya habis?",
+          "emotion": "bingung"
+        },
+        {
+          "who": "Uki",
+          "text": "Mati total. Dan chargernya... ketinggalan di rumah.",
+          "emotion": "malu",
+          "pose": "pelipis"
+        },
+        {
+          "who": "Arum",
+          "text": "Dari tadi pagi aku sudah curiga. Kamu terlalu percaya diri.",
+          "emotion": "sinis",
+          "pose": "silang"
+        },
+        {
+          "who": "Riska",
+          "text": "Uki, kapan terakhir kamu simpan file itu ke tempat lain?",
+          "emotion": "netral"
+        },
+        {
+          "who": "Uki",
+          "text": "Hmm... belum pernah.",
+          "emotion": "malu"
+        },
+        {
+          "who": "Seni",
+          "text": "UKI!",
+          "emotion": "marah",
+          "pose": "pinggang"
+        }
+      ]
+    },
+    {
+      "name": "Rencana Darurat",
+      "location": "Perpustakaan",
+      "time": "siang",
+      "cast": [
+        {
+          "who": "Uki",
+          "x": 0.2
+        },
+        {
+          "who": "Arum",
+          "x": 0.42,
+          "face": "left"
+        },
+        {
+          "who": "Seni",
+          "x": 0.62,
+          "face": "left"
+        },
+        {
+          "who": "Riska",
+          "x": 0.82,
+          "face": "left"
+        }
+      ],
+      "dialog": [
+        {
+          "who": "Uki",
+          "text": "Habis sudah. Slide-nya hilang. Aku bikin kalian malu.",
+          "emotion": "sedih",
+          "pose": "dagu"
+        },
+        {
+          "who": "Riska",
+          "text": "Belum habis. Gambar diagramnya ada di galeri HP-ku.",
+          "emotion": "senang",
+          "pose": "angkat"
+        },
+        {
+          "who": "Seni",
+          "text": "Draf teksnya kukirim ke grup. Tinggal copy.",
+          "emotion": "senang",
+          "pose": "jempol"
+        },
+        {
+          "who": "Arum",
+          "text": "Dan catatan pidatonya ada di bukuku. Aku hafal semua.",
+          "emotion": "sombong",
+          "pose": "pinggang"
+        },
+        {
+          "who": "Uki",
+          "text": "Kalian... masih mau bantu aku?",
+          "emotion": "malu",
+          "react": {
+            "Arum": "senang",
+            "Seni": "senang",
+            "Riska": "senang"
+          }
+        },
+        {
+          "who": "Arum",
+          "text": "Kita satu kelompok, Uki. Sekarang cepat kerja. Waktunya sepuluh menit.",
+          "emotion": "netral",
+          "pose": "tunjuk"
+        }
+      ]
+    },
+    {
+      "name": "Sepuluh Menit",
+      "location": "Lab komputer",
+      "time": "siang",
+      "cast": [
+        {
+          "who": "Uki",
+          "x": 0.2
+        },
+        {
+          "who": "Arum",
+          "x": 0.42,
+          "face": "left"
+        },
+        {
+          "who": "Seni",
+          "x": 0.62,
+          "face": "left"
+        },
+        {
+          "who": "Riska",
+          "x": 0.82,
+          "face": "left"
+        }
+      ],
+      "dialog": [
+        {
+          "who": "Seni",
+          "text": "Aku ketik teksnya. Riska, tempel gambarnya!",
+          "emotion": "serius",
+          "pose": "tunjuk"
+        },
+        {
+          "who": "Riska",
+          "text": "Siap. Uki, kamu rapikan urutan slide-nya.",
+          "emotion": "netral",
+          "pose": "angkat"
+        },
+        {
+          "who": "Uki",
+          "text": "Oke! Tiga... empat... lima slide. Sisa dua menit!",
+          "emotion": "kaget",
+          "pose": "angkat"
+        },
+        {
+          "who": "Arum",
+          "text": "Selesai! Simpan dua kali, Uki. Satu di sini, satu di flashdisk.",
+          "emotion": "senang",
+          "pose": "jempol"
+        },
+        {
+          "who": "Uki",
+          "text": "Siap, Bu Bos! Dua tempat. Kali ini beneran.",
+          "emotion": "senang",
+          "pose": "jempol"
+        }
+      ]
+    },
+    {
+      "name": "Giliran Kita",
+      "location": "Ruang kelas",
+      "time": "siang",
+      "cast": [
+        {
+          "who": "Uki",
+          "x": 0.2
+        },
+        {
+          "who": "Arum",
+          "x": 0.42,
+          "face": "left"
+        },
+        {
+          "who": "Seni",
+          "x": 0.64,
+          "face": "left"
+        },
+        {
+          "who": "Riska",
+          "x": 0.9,
+          "face": "left"
+        }
+      ],
+      "dialog": [
+        {
+          "who": "Uki",
+          "text": "Selamat siang, semuanya. Hari ini kami akan membahas sistem jaringan sekolah.",
+          "emotion": "senang",
+          "pose": "tunjuk"
+        },
+        {
+          "who": "Arum",
+          "text": "Dan itu tadi satu-satunya kalimat Uki yang tidak gugup.",
+          "emotion": "sinis",
+          "pose": "silang",
+          "react": {
+            "Uki": "malu"
+          }
+        },
+        {
+          "who": "Seni",
+          "text": "Presentasi kami selesai. Terima kasih!",
+          "emotion": "senang",
+          "pose": "lambai"
+        },
+        {
+          "who": "Uki",
+          "text": "Hari ini aku belajar dua hal. Pertama, selalu simpan file di dua tempat.",
+          "emotion": "senang",
+          "pose": "angkat"
+        },
+        {
+          "who": "Uki",
+          "text": "Kedua, teman itu lebih penting dari backup mana pun.",
+          "emotion": "senang",
+          "pose": "jempol",
+          "react": {
+            "Arum": "senang",
+            "Seni": "senang"
+          }
+        },
+        {
+          "who": "Arum",
+          "text": "Manis. Aku catat omonganmu yang itu juga.",
+          "emotion": "senang",
+          "pose": "silang"
+        },
+        {
+          "who": "Riska",
+          "text": "Oh iya, besok ada murid pindahan di kelas kita. Namanya Jack.",
+          "emotion": "netral",
+          "pose": "angkat"
+        },
+        {
+          "who": "Uki",
+          "text": "Jack? Semoga dia jago backup!",
+          "emotion": "senang",
+          "pose": "jempol",
+          "react": {
+            "Arum": "sinis"
+          }
+        },
+        {
+          "who": "Arum",
+          "text": "Semoga dia lebih terorganisir dari kamu.",
+          "emotion": "sinis",
+          "pose": "silang"
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { api } from '../api'
+import { absUrl } from '../builder/render'
 import { uid, useEditor } from '../store'
 import type { Scene3DConfig, Scene3DObject } from '../types'
 
@@ -45,6 +46,7 @@ export function Scene3DDialog({ projectId, sceneId, initial, onClose }: {
   const [selected, setSelected] = useState<string | null>(config.objects[0]?.id ?? null)
   const [busy, setBusy] = useState(false)
   const [modelsLoading, setModelsLoading] = useState(false)
+  const [envLibrary, setEnvLibrary] = useState<import('../builder/types').LibAsset[]>([])
   const [error, setError] = useState('')
   const active = config.objects.find((o) => o.id === selected) ?? null
   const aspect = useEditor((s) => s.doc ? s.doc.settings.width / s.doc.settings.height : 9 / 16)
@@ -88,6 +90,7 @@ export function Scene3DDialog({ projectId, sceneId, initial, onClose }: {
 
   useEffect(() => {
     let alive = true
+    api.environments().then((envs) => { if (alive) setEnvLibrary(envs) }).catch(() => {})
     api.assets(projectId).then((assets) => {
       if (!alive) return
       const byId = new Map(assets.map((asset) => [asset.id, asset]))
@@ -306,6 +309,36 @@ export function Scene3DDialog({ projectId, sceneId, initial, onClose }: {
     }
   }
 
+  async function addFromEnvLibrary(envAsset: import('../builder/types').LibAsset) {
+    setBusy(true)
+    setError('')
+    try {
+      const response = await fetch(absUrl(envAsset.url))
+      if (!response.ok) throw new Error(`Tidak dapat mengambil environment: ${envAsset.name}`)
+      const blob = await response.blob()
+      const file = new File([blob], `${envAsset.name || 'environment'}.glb`, { type: 'model/gltf-binary' })
+      const asset = await api.upload3DModel(projectId, file)
+      useEditor.getState().addAsset(asset)
+      const item: Scene3DObject = {
+        id: uid(),
+        name: envAsset.name,
+        shape: 'model',
+        assetId: asset.id,
+        modelUrl: asset.url,
+        position: [0, 0.9, 0],
+        rotation: [0, 0, 0],
+        scale: [1, 1, 1],
+        color: '#ffffff',
+      }
+      setConfig((current) => ({ ...current, floor: false, walls: false, objects: [...current.objects, item] }))
+      setSelected(item.id)
+    } catch (e) {
+      setError((e as Error).message || 'Gagal memuat environment dari Library.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
   function patchObject(patch: Partial<Scene3DObject>) {
     if (!active) return
     setConfig((c) => ({ ...c, objects: c.objects.map((o) => o.id === active.id ? { ...o, ...patch } : o) }))
@@ -427,6 +460,15 @@ export function Scene3DDialog({ projectId, sceneId, initial, onClose }: {
               <div className="row" style={{ flexWrap: 'wrap', marginTop: 6 }}><button onClick={() => addPreset('chair')}>+ Kursi sekolah</button><button onClick={() => addPreset('desk')}>+ Meja sekolah</button></div>
               <input ref={modelInput} type="file" accept=".glb,.gltf,model/gltf-binary,model/gltf+json" hidden onChange={(e) => void importModel(e.target.files?.[0])} />
               <button onClick={() => modelInput.current?.click()} disabled={busy}>+ Impor model 3D (.GLB / .GLTF)</button>
+              {envLibrary.length > 0 && (
+                <label className="field" style={{ marginTop: 6 }}>
+                  <span>Environment Library (.GLB)</span>
+                  <select defaultValue="" disabled={busy} onChange={(e) => { const found = envLibrary.find((x) => x.id === Number(e.target.value)); e.target.value = ''; if (found) void addFromEnvLibrary(found) }}>
+                    <option value="">Pilih environment 3D…</option>
+                    {envLibrary.map((env) => <option key={env.id} value={env.id}>{env.name}</option>)}
+                  </select>
+                </label>
+              )}
               {modelsLoading && <p className="muted small">Memuat model 3D…</p>}
               <div style={{ display: 'grid', gap: 4, marginTop: 8 }}>
                 {config.objects.map((o) => <button key={o.id} className={o.id === selected ? 'primary' : ''} onClick={() => setSelected(o.id)} style={{ textAlign: 'left' }}>{o.name}</button>)}

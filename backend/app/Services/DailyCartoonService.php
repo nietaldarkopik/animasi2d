@@ -296,7 +296,11 @@ class DailyCartoonService
     public function findBackground(string $location): ?LibraryAsset
     {
         $words = array_filter(preg_split('/[^a-zA-Z0-9]+/', strtolower($location)), fn($w) => strlen($w) > 2);
-        $bgs = LibraryAsset::whereHas('category', fn($q) => $q->where('slug', 'like', 'bg_%'))->get();
+        $bgs = LibraryAsset::whereHas('category', fn($q) => $q->where('kind', 'background'))
+            ->whereNull('archived_at')
+            ->where('status', 'approved')
+            ->where('mime', '!=', 'model/gltf-binary')
+            ->get();
 
         $best = null;
         $bestScore = -1;
@@ -304,7 +308,10 @@ class DailyCartoonService
             $hay = strtolower($bg->name . ' ' . implode(' ', $bg->tags ?? []));
             $score = 0;
             foreach ($words as $w) {
-                if (str_contains($hay, $w)) $score++;
+                if (str_contains($hay, $w)) $score += 10;
+            }
+            if ($bg->width >= $bg->height) {
+                $score += 1; // prefer landscape for 1280x720 projects
             }
             if ($score > $bestScore) {
                 $bestScore = $score;
@@ -320,15 +327,21 @@ class DailyCartoonService
      */
     public function ensureProjectBg(int $userId, int $projectId, LibraryAsset $libBg): Asset
     {
+        $ext = match ($libBg->mime) {
+            'image/svg+xml' => 'svg',
+            'image/jpeg' => 'jpg',
+            'image/webp' => 'webp',
+            default => 'png',
+        };
+        $originalName = 'latar-'.$libBg->id.'.'.$ext;
         $existing = Asset::where('project_id', $projectId)
-            ->where('original_name', 'latar-'.$libBg->id.'.png')
+            ->where('original_name', $originalName)
             ->first();
         if ($existing) {
             return $existing;
         }
 
         $uuid = (string) Str::uuid();
-        $ext = $libBg->mime === 'image/svg+xml' ? 'svg' : 'png';
         $relPath = 'projects/'.$projectId.'/assets/'.$uuid.'.'.$ext;
         $fullPath = Storage::disk('local')->path($relPath);
         File::ensureDirectoryExists(dirname($fullPath));
@@ -346,11 +359,11 @@ class DailyCartoonService
             'project_id' => $projectId,
             'disk' => 'local',
             'path' => $relPath,
-            'original_name' => 'latar-'.$libBg->id.'.png',
+            'original_name' => $originalName,
             'mime' => $libBg->mime ?? 'image/png',
             'size' => File::exists($fullPath) ? File::size($fullPath) : 100,
-            'width' => 1280,
-            'height' => 720
+            'width' => $libBg->width > 0 ? $libBg->width : 1280,
+            'height' => $libBg->height > 0 ? $libBg->height : 720,
         ]);
     }
 

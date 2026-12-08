@@ -1,0 +1,232 @@
+{
+ "arum": [
+  {
+   "i": 0,
+   "dur": 1.35,
+   "exp": 2.12,
+   "text": "Lo yang atur terus."
+  },
+  {
+   "i": 1,
+   "dur": 2.91,
+   "exp": 4.59,
+   "text": "Tasnya Riska ketinggalan. Ada albumnya."
+  },
+  {
+   "i": 2,
+   "dur": 0.97,
+   "exp": 2.12,
+   "text": "Ada nama kita."
+  },
+  {
+   "i": 3,
+   "dur": 3.93,
+   "exp": 5.3,
+   "text": "Ini Uki. Ini gue. Tanggalnya kelas sepuluh."
+  },
+  {
+   "i": 4,
+   "dur": 2.07,
+   "exp": 2.12,
+   "text": "Nggak ada. Satu pun."
+  },
+  {
+   "i": 5,
+   "dur": 1.92,
+   "exp": 3.18,
+   "text": "Riska. Lagi megang kamera."
+  },
+  {
+   "i": 6,
+   "dur": 1.55,
+   "exp": 2.82,
+   "text": "Lo nggak ada di satu pun."
+  },
+  {
+   "i": 7,
+   "dur": 1.35,
+   "exp": 0.71,
+   "text": "Karma."
+  }
+ ],
+ "riska": [
+  {
+   "i": 0,
+   "dur": 2.35,
+   "exp": 3.62,
+   "text": "Bentar. Timernya belum jalan."
+  },
+  {
+   "i": 1,
+   "dur": 0.61,
+   "exp": 0.8,
+   "text": "Nggak kok."
+  },
+  {
+   "i": 2,
+   "dur": 0.98,
+   "exp": 2.01,
+   "text": "Ngatur kamera."
+  },
+  {
+   "i": 3,
+   "dur": 3.92,
+   "exp": 4.82,
+   "text": "Lo baris aja. Gue atur kameranya."
+  },
+  {
+   "i": 4,
+   "dur": 0.38,
+   "exp": 1.61,
+   "text": "Ntar gue nyusul."
+  },
+  {
+   "i": 5,
+   "dur": 1.27,
+   "exp": 1.21,
+   "text": "Oh. Ketauan."
+  },
+  {
+   "i": 6,
+   "dur": 2.02,
+   "exp": 3.62,
+   "text": "Gue pikir nggak ada yang nyadar."
+  },
+  {
+   "i": 7,
+   "dur": 0.78,
+   "exp": 2.01,
+   "text": "Gue harus ngapain?"
+  },
+  {
+   "i": 8,
+   "dur": 0.15,
+   "exp": 0.4,
+   "text": "Ki!"
+  }
+ ],
+ "seni": [
+  {
+   "i": 0,
+   "dur": 1.22,
+   "exp": 2.1,
+   "text": "Tiga kali ini."
+  },
+  {
+   "i": 1,
+   "dur": 1.11,
+   "exp": 1.4,
+   "text": "Terus ngapain?"
+  },
+  {
+   "i": 2,
+   "dur": 2.1,
+   "exp": 2.45,
+   "text": "Udah. Tinggalin aja."
+  },
+  {
+   "i": 3,
+   "dur": 1.1,
+   "exp": 1.75,
+   "text": "Jangan dibuka."
+  },
+  {
+   "i": 4,
+   "dur": 1.87,
+   "exp": 2.45,
+   "text": "Itu gue. Lagi ngorok."
+  },
+  {
+   "i": 5,
+   "dur": 0.66,
+   "exp": 1.4,
+   "text": "Riska mana?"
+  },
+  {
+   "i": 6,
+   "dur": 2.44,
+   "exp": 4.2,
+   "text": "Tunggu. Itu bayangan siapa di kaca?"
+  },
+  {
+   "i": 7,
+   "dur": 2.05,
+   "exp": 2.8,
+   "text": "Berarti kita yang salah."
+  },
+  {
+   "i": 8,
+   "dur": 2.58,
+   "exp": 3.85,
+   "text": "Sepuluh detik. Lo nggak sempet kabur."
+  },
+  {
+   "i": 9,
+   "dur": 1.71,
+   "exp": 2.1,
+   "text": "Itu jempol siapa?"
+  },
+  {
+   "i": 10,
+   "dur": 1.99,
+   "exp": 2.8,
+   "text": "Ulang. Lima belas detik."
+  }
+ ],
+ "uki": [
+  {
+   "i": 0,
+   "dur": 2.49,
+   "exp": 1.78,
+   "text": "Ris. Tangan lo woy!"
+  },
+  {
+   "i": 1,
+   "dur": 0.96,
+   "exp": 2.14,
+   "text": "Cari perhatian ya?"
+  },
+  {
+   "i": 2,
+   "dur": 1.88,
+   "exp": 2.49,
+   "text": "Foto terakhir. Please."
+  },
+  {
+   "i": 3,
+   "dur": 2.96,
+   "exp": 4.63,
+   "text": "Nyusul apanya. Lensanya lo tutup lagi!"
+  },
+  {
+   "i": 4,
+   "dur": 1.72,
+   "exp": 2.49,
+   "text": "Ris. Albumnya kebuka."
+  },
+  {
+   "i": 5,
+   "dur": 3.13,
+   "exp": 4.27,
+   "text": "Gue nyadar. Gue kira lo cari perhatian."
+  },
+  {
+   "i": 6,
+   "dur": 1.11,
+   "exp": 2.14,
+   "text": "Sini. Lo di tengah."
+  },
+  {
+   "i": 7,
+   "dur": 3.01,
+   "exp": 3.92,
+   "text": "Senyum. Muka lo kayak mau ditilang."
+  },
+  {
+   "i": 8,
+   "dur": 1.36,
+   "exp": 1.07,
+   "text": "Jempol gue."
+  }
+ ]
+}

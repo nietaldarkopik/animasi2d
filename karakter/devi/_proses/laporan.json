@@ -1,0 +1,96 @@
+{
+ "nama": "devi",
+ "peringatan": [
+  "mata tidak terdeteksi: pakai perkiraan, cek preview"
+ ],
+ "acuan": {
+  "top": 64,
+  "feet": 744,
+  "tinggi": 680,
+  "dagu_dari_atas": 114
+ },
+ "dagu_sel": [
+  213,
+  213,
+  213,
+  213,
+  213,
+  223,
+  223,
+  223,
+  215,
+  223
+ ],
+ "dagu_dipakai": 214,
+ "skala": {
+  "badan": 1.9118,
+  "kepala": 0.9168,
+  "kelopak": 0.1095
+ },
+ "mata_sel": [
+  [
+   79.6,
+   141.2
+  ],
+  [
+   160.8,
+   141.2
+  ]
+ ],
+ "mulut_sel": [
+  120.2,
+  185.6
+ ],
+ "kulit": [
+  229,
+  195,
+  167
+ ],
+ "badan": {
+  "diam": {
+   "tinggi_px": 1084,
+   "leher_y": 291.0,
+   "dx": -2
+  },
+  "tunjuk": {
+   "tinggi_px": 1132,
+   "leher_y": 290.8,
+   "dx": 3
+  },
+  "angkat": {
+   "tinggi_px": 1294,
+   "leher_y": 295.1,
+   "dx": -1
+  },
+  "lambai": {
+   "tinggi_px": 1130,
+   "leher_y": 260.3,
+   "dx": 2
+  },
+  "pinggang": {
+   "tinggi_px": 1115,
+   "leher_y": 260.0,
+   "dx": -16
+  },
+  "pelipis": {
+   "tinggi_px": 1128,
+   "leher_y": 260.4,
+   "dx": 0
+  },
+  "dagu": {
+   "tinggi_px": 1122,
+   "leher_y": 268.3,
+   "dx": 1
+  },
+  "jempol": {
+   "tinggi_px": 1111,
+   "leher_y": 264.0,
+   "dx": 1
+  },
+  "silang": {
+   "tinggi_px": 1107,
+   "leher_y": 268.0,
+   "dx": -2
+  }
+ }
+}

@@ -1,0 +1,27 @@
+[404] http://127.0.0.1:59868/favicon.ico
+[halaman] Failed to load resource: the server responded with a status of 404 (Not Found)
+GPU renderer: ANGLE (Intel, Intel(R) HD Graphics 630 (0x00005912) Direct3D11 vs_5_0 ps_5_0, D3D11)
+encoder: h264_qsv (GPU Intel)
+frame 0/2610  0.0 fps  sisa ~261000 dtk
+frame 120/2610  5.6 fps  sisa ~447 dtk
+frame 240/2610  8.0 fps  sisa ~296 dtk
+frame 360/2610  8.8 fps  sisa ~257 dtk
+frame 480/2610  8.4 fps  sisa ~255 dtk
+frame 600/2610  8.6 fps  sisa ~234 dtk
+frame 720/2610  4.2 fps  sisa ~446 dtk
+frame 840/2610  4.7 fps  sisa ~378 dtk
+frame 960/2610  5.1 fps  sisa ~325 dtk
+frame 1080/2610  5.4 fps  sisa ~283 dtk
+frame 1200/2610  5.7 fps  sisa ~247 dtk
+frame 1320/2610  6.0 fps  sisa ~216 dtk
+frame 1440/2610  6.3 fps  sisa ~187 dtk
+frame 1560/2610  6.6 fps  sisa ~159 dtk
+frame 1680/2610  6.9 fps  sisa ~135 dtk
+frame 1800/2610  7.2 fps  sisa ~113 dtk
+frame 1920/2610  7.4 fps  sisa ~93 dtk
+frame 2040/2610  7.6 fps  sisa ~75 dtk
+frame 2160/2610  7.8 fps  sisa ~57 dtk
+frame 2280/2610  8.0 fps  sisa ~41 dtk
+frame 2400/2610  8.2 fps  sisa ~26 dtk
+frame 2520/2610  8.4 fps  sisa ~11 dtk
+selesai -> film/out/uki-short-bekal/Bekal_Dua_Porsi_short.mp4 (309 dtk)

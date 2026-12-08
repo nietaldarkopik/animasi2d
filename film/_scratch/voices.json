@@ -1,0 +1,901 @@
+{
+ "data": {
+  "usage": "POST /api/tts with {\"text\": \"...\", \"voice\": \"<voice_param>\"} or {\"text\": \"...\", \"character\": \"<key>\"}. A pinned voice has no fallback: if its provider is out of quota the call fails with 502 instead of switching voice.",
+  "note": "Gender/style labels come from provider documentation and are hints, not verified on this server. Availability depends on provider credit; GET {9Router}/v1/models/tts lists what is registered.",
+  "models": [
+   {
+    "id": "gemini/gemini-3.1-flash-tts-preview",
+    "provider": "gemini",
+    "quality": "good, fast",
+    "voice_format": "{model}/{voice}",
+    "voices": [
+     {
+      "id": "Zephyr",
+      "gender": "female",
+      "style": "Bright",
+      "verified": false,
+      "voice_param": "gemini/gemini-3.1-flash-tts-preview/Zephyr"
+     },
+     {
+      "id": "Kore",
+      "gender": "female",
+      "style": "Firm",
+      "verified": false,
+      "voice_param": "gemini/gemini-3.1-flash-tts-preview/Kore"
+     },
+     {
+      "id": "Leda",
+      "gender": "female",
+      "style": "Youthful",
+      "verified": false,
+      "voice_param": "gemini/gemini-3.1-flash-tts-preview/Leda"
+     },
+     {
+      "id": "Aoede",
+      "gender": "female",
+      "style": "Breezy",
+      "verified": false,
+      "voice_param": "gemini/gemini-3.1-flash-tts-preview/Aoede"
+     },
+     {
+      "id": "Callirrhoe",
+      "gender": "female",
+      "style": "Easy-going",
+      "verified": false,
+      "voice_param": "gemini/gemini-3.1-flash-tts-preview/Callirrhoe"
+     },
+     {
+      "id": "Autonoe",
+      "gender": "female",
+      "style": "Bright",
+      "verified": false,
+      "voice_param": "gemini/gemini-3.1-flash-tts-preview/Autonoe"
+     },
+     {
+      "id": "Despina",
+      "gender": "female",
+      "style": "Smooth",
+      "verified": false,
+      "voice_param": "gemini/gemini-3.1-flash-tts-preview/Despina"
+     },
+     {
+      "id": "Erinome",
+      "gender": "female",
+      "style": "Clear",
+      "verified": false,
+      "voice_param": "gemini/gemini-3.1-flash-tts-preview/Erinome"
+     },
+     {
+      "id": "Laomedeia",
+      "gender": "female",
+      "style": "Upbeat",
+      "verified": false,
+      "voice_param": "gemini/gemini-3.1-flash-tts-preview/Laomedeia"
+     },
+     {
+      "id": "Achernar",
+      "gender": "female",
+      "style": "Soft",
+      "verified": false,
+      "voice_param": "gemini/gemini-3.1-flash-tts-preview/Achernar"
+     },
+     {
+      "id": "Gacrux",
+      "gender": "female",
+      "style": "Mature",
+      "verified": false,
+      "voice_param": "gemini/gemini-3.1-flash-tts-preview/Gacrux"
+     },
+     {
+      "id": "Pulcherrima",
+      "gender": "female",
+      "style": "Forward",
+      "verified": false,
+      "voice_param": "gemini/gemini-3.1-flash-tts-preview/Pulcherrima"
+     },
+     {
+      "id": "Vindemiatrix",
+      "gender": "female",
+      "style": "Gentle",
+      "verified": false,
+      "voice_param": "gemini/gemini-3.1-flash-tts-preview/Vindemiatrix"
+     },
+     {
+      "id": "Sulafat",
+      "gender": "female",
+      "style": "Warm",
+      "verified": false,
+      "voice_param": "gemini/gemini-3.1-flash-tts-preview/Sulafat"
+     },
+     {
+      "id": "Puck",
+      "gender": "male",
+      "style": "Upbeat",
+      "verified": false,
+      "voice_param": "gemini/gemini-3.1-flash-tts-preview/Puck"
+     },
+     {
+      "id": "Charon",
+      "gender": "male",
+      "style": "Informative",
+      "verified": false,
+      "voice_param": "gemini/gemini-3.1-flash-tts-preview/Charon"
+     },
+     {
+      "id": "Fenrir",
+      "gender": "male",
+      "style": "Excitable",
+      "verified": false,
+      "voice_param": "gemini/gemini-3.1-flash-tts-preview/Fenrir"
+     },
+     {
+      "id": "Orus",
+      "gender": "male",
+      "style": "Firm",
+      "verified": false,
+      "voice_param": "gemini/gemini-3.1-flash-tts-preview/Orus"
+     },
+     {
+      "id": "Enceladus",
+      "gender": "male",
+      "style": "Breathy",
+      "verified": false,
+      "voice_param": "gemini/gemini-3.1-flash-tts-preview/Enceladus"
+     },
+     {
+      "id": "Iapetus",
+      "gender": "male",
+      "style": "Clear",
+      "verified": false,
+      "voice_param": "gemini/gemini-3.1-flash-tts-preview/Iapetus"
+     },
+     {
+      "id": "Umbriel",
+      "gender": "male",
+      "style": "Easy-going",
+      "verified": false,
+      "voice_param": "gemini/gemini-3.1-flash-tts-preview/Umbriel"
+     },
+     {
+      "id": "Algieba",
+      "gender": "male",
+      "style": "Smooth",
+      "verified": false,
+      "voice_param": "gemini/gemini-3.1-flash-tts-preview/Algieba"
+     },
+     {
+      "id": "Algenib",
+      "gender": "male",
+      "style": "Gravelly",
+      "verified": false,
+      "voice_param": "gemini/gemini-3.1-flash-tts-preview/Algenib"
+     },
+     {
+      "id": "Rasalgethi",
+      "gender": "male",
+      "style": "Informative",
+      "verified": false,
+      "voice_param": "gemini/gemini-3.1-flash-tts-preview/Rasalgethi"
+     },
+     {
+      "id": "Alnilam",
+      "gender": "male",
+      "style": "Firm",
+      "verified": false,
+      "voice_param": "gemini/gemini-3.1-flash-tts-preview/Alnilam"
+     },
+     {
+      "id": "Schedar",
+      "gender": "male",
+      "style": "Even",
+      "verified": false,
+      "voice_param": "gemini/gemini-3.1-flash-tts-preview/Schedar"
+     },
+     {
+      "id": "Achird",
+      "gender": "male",
+      "style": "Friendly",
+      "verified": false,
+      "voice_param": "gemini/gemini-3.1-flash-tts-preview/Achird"
+     },
+     {
+      "id": "Zubenelgenubi",
+      "gender": "male",
+      "style": "Casual",
+      "verified": false,
+      "voice_param": "gemini/gemini-3.1-flash-tts-preview/Zubenelgenubi"
+     },
+     {
+      "id": "Sadachbia",
+      "gender": "male",
+      "style": "Lively",
+      "verified": false,
+      "voice_param": "gemini/gemini-3.1-flash-tts-preview/Sadachbia"
+     },
+     {
+      "id": "Sadaltager",
+      "gender": "male",
+      "style": "Knowledgeable",
+      "verified": false,
+      "voice_param": "gemini/gemini-3.1-flash-tts-preview/Sadaltager"
+     }
+    ],
+    "languages": "multilingual (Indonesian supported; the language follows the text)"
+   },
+   {
+    "id": "gemini/gemini-2.5-flash-preview-tts",
+    "provider": "gemini",
+    "quality": "good, fast",
+    "voice_format": "{model}/{voice}",
+    "voices": [
+     {
+      "id": "Zephyr",
+      "gender": "female",
+      "style": "Bright",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-flash-preview-tts/Zephyr"
+     },
+     {
+      "id": "Kore",
+      "gender": "female",
+      "style": "Firm",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-flash-preview-tts/Kore"
+     },
+     {
+      "id": "Leda",
+      "gender": "female",
+      "style": "Youthful",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-flash-preview-tts/Leda"
+     },
+     {
+      "id": "Aoede",
+      "gender": "female",
+      "style": "Breezy",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-flash-preview-tts/Aoede"
+     },
+     {
+      "id": "Callirrhoe",
+      "gender": "female",
+      "style": "Easy-going",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-flash-preview-tts/Callirrhoe"
+     },
+     {
+      "id": "Autonoe",
+      "gender": "female",
+      "style": "Bright",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-flash-preview-tts/Autonoe"
+     },
+     {
+      "id": "Despina",
+      "gender": "female",
+      "style": "Smooth",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-flash-preview-tts/Despina"
+     },
+     {
+      "id": "Erinome",
+      "gender": "female",
+      "style": "Clear",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-flash-preview-tts/Erinome"
+     },
+     {
+      "id": "Laomedeia",
+      "gender": "female",
+      "style": "Upbeat",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-flash-preview-tts/Laomedeia"
+     },
+     {
+      "id": "Achernar",
+      "gender": "female",
+      "style": "Soft",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-flash-preview-tts/Achernar"
+     },
+     {
+      "id": "Gacrux",
+      "gender": "female",
+      "style": "Mature",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-flash-preview-tts/Gacrux"
+     },
+     {
+      "id": "Pulcherrima",
+      "gender": "female",
+      "style": "Forward",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-flash-preview-tts/Pulcherrima"
+     },
+     {
+      "id": "Vindemiatrix",
+      "gender": "female",
+      "style": "Gentle",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-flash-preview-tts/Vindemiatrix"
+     },
+     {
+      "id": "Sulafat",
+      "gender": "female",
+      "style": "Warm",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-flash-preview-tts/Sulafat"
+     },
+     {
+      "id": "Puck",
+      "gender": "male",
+      "style": "Upbeat",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-flash-preview-tts/Puck"
+     },
+     {
+      "id": "Charon",
+      "gender": "male",
+      "style": "Informative",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-flash-preview-tts/Charon"
+     },
+     {
+      "id": "Fenrir",
+      "gender": "male",
+      "style": "Excitable",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-flash-preview-tts/Fenrir"
+     },
+     {
+      "id": "Orus",
+      "gender": "male",
+      "style": "Firm",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-flash-preview-tts/Orus"
+     },
+     {
+      "id": "Enceladus",
+      "gender": "male",
+      "style": "Breathy",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-flash-preview-tts/Enceladus"
+     },
+     {
+      "id": "Iapetus",
+      "gender": "male",
+      "style": "Clear",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-flash-preview-tts/Iapetus"
+     },
+     {
+      "id": "Umbriel",
+      "gender": "male",
+      "style": "Easy-going",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-flash-preview-tts/Umbriel"
+     },
+     {
+      "id": "Algieba",
+      "gender": "male",
+      "style": "Smooth",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-flash-preview-tts/Algieba"
+     },
+     {
+      "id": "Algenib",
+      "gender": "male",
+      "style": "Gravelly",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-flash-preview-tts/Algenib"
+     },
+     {
+      "id": "Rasalgethi",
+      "gender": "male",
+      "style": "Informative",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-flash-preview-tts/Rasalgethi"
+     },
+     {
+      "id": "Alnilam",
+      "gender": "male",
+      "style": "Firm",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-flash-preview-tts/Alnilam"
+     },
+     {
+      "id": "Schedar",
+      "gender": "male",
+      "style": "Even",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-flash-preview-tts/Schedar"
+     },
+     {
+      "id": "Achird",
+      "gender": "male",
+      "style": "Friendly",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-flash-preview-tts/Achird"
+     },
+     {
+      "id": "Zubenelgenubi",
+      "gender": "male",
+      "style": "Casual",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-flash-preview-tts/Zubenelgenubi"
+     },
+     {
+      "id": "Sadachbia",
+      "gender": "male",
+      "style": "Lively",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-flash-preview-tts/Sadachbia"
+     },
+     {
+      "id": "Sadaltager",
+      "gender": "male",
+      "style": "Knowledgeable",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-flash-preview-tts/Sadaltager"
+     }
+    ],
+    "languages": "multilingual"
+   },
+   {
+    "id": "gemini/gemini-2.5-pro-preview-tts",
+    "provider": "gemini",
+    "quality": "best, slower",
+    "voice_format": "{model}/{voice}",
+    "voices": [
+     {
+      "id": "Zephyr",
+      "gender": "female",
+      "style": "Bright",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-pro-preview-tts/Zephyr"
+     },
+     {
+      "id": "Kore",
+      "gender": "female",
+      "style": "Firm",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-pro-preview-tts/Kore"
+     },
+     {
+      "id": "Leda",
+      "gender": "female",
+      "style": "Youthful",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-pro-preview-tts/Leda"
+     },
+     {
+      "id": "Aoede",
+      "gender": "female",
+      "style": "Breezy",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-pro-preview-tts/Aoede"
+     },
+     {
+      "id": "Callirrhoe",
+      "gender": "female",
+      "style": "Easy-going",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-pro-preview-tts/Callirrhoe"
+     },
+     {
+      "id": "Autonoe",
+      "gender": "female",
+      "style": "Bright",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-pro-preview-tts/Autonoe"
+     },
+     {
+      "id": "Despina",
+      "gender": "female",
+      "style": "Smooth",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-pro-preview-tts/Despina"
+     },
+     {
+      "id": "Erinome",
+      "gender": "female",
+      "style": "Clear",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-pro-preview-tts/Erinome"
+     },
+     {
+      "id": "Laomedeia",
+      "gender": "female",
+      "style": "Upbeat",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-pro-preview-tts/Laomedeia"
+     },
+     {
+      "id": "Achernar",
+      "gender": "female",
+      "style": "Soft",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-pro-preview-tts/Achernar"
+     },
+     {
+      "id": "Gacrux",
+      "gender": "female",
+      "style": "Mature",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-pro-preview-tts/Gacrux"
+     },
+     {
+      "id": "Pulcherrima",
+      "gender": "female",
+      "style": "Forward",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-pro-preview-tts/Pulcherrima"
+     },
+     {
+      "id": "Vindemiatrix",
+      "gender": "female",
+      "style": "Gentle",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-pro-preview-tts/Vindemiatrix"
+     },
+     {
+      "id": "Sulafat",
+      "gender": "female",
+      "style": "Warm",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-pro-preview-tts/Sulafat"
+     },
+     {
+      "id": "Puck",
+      "gender": "male",
+      "style": "Upbeat",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-pro-preview-tts/Puck"
+     },
+     {
+      "id": "Charon",
+      "gender": "male",
+      "style": "Informative",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-pro-preview-tts/Charon"
+     },
+     {
+      "id": "Fenrir",
+      "gender": "male",
+      "style": "Excitable",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-pro-preview-tts/Fenrir"
+     },
+     {
+      "id": "Orus",
+      "gender": "male",
+      "style": "Firm",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-pro-preview-tts/Orus"
+     },
+     {
+      "id": "Enceladus",
+      "gender": "male",
+      "style": "Breathy",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-pro-preview-tts/Enceladus"
+     },
+     {
+      "id": "Iapetus",
+      "gender": "male",
+      "style": "Clear",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-pro-preview-tts/Iapetus"
+     },
+     {
+      "id": "Umbriel",
+      "gender": "male",
+      "style": "Easy-going",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-pro-preview-tts/Umbriel"
+     },
+     {
+      "id": "Algieba",
+      "gender": "male",
+      "style": "Smooth",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-pro-preview-tts/Algieba"
+     },
+     {
+      "id": "Algenib",
+      "gender": "male",
+      "style": "Gravelly",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-pro-preview-tts/Algenib"
+     },
+     {
+      "id": "Rasalgethi",
+      "gender": "male",
+      "style": "Informative",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-pro-preview-tts/Rasalgethi"
+     },
+     {
+      "id": "Alnilam",
+      "gender": "male",
+      "style": "Firm",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-pro-preview-tts/Alnilam"
+     },
+     {
+      "id": "Schedar",
+      "gender": "male",
+      "style": "Even",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-pro-preview-tts/Schedar"
+     },
+     {
+      "id": "Achird",
+      "gender": "male",
+      "style": "Friendly",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-pro-preview-tts/Achird"
+     },
+     {
+      "id": "Zubenelgenubi",
+      "gender": "male",
+      "style": "Casual",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-pro-preview-tts/Zubenelgenubi"
+     },
+     {
+      "id": "Sadachbia",
+      "gender": "male",
+      "style": "Lively",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-pro-preview-tts/Sadachbia"
+     },
+     {
+      "id": "Sadaltager",
+      "gender": "male",
+      "style": "Knowledgeable",
+      "verified": false,
+      "voice_param": "gemini/gemini-2.5-pro-preview-tts/Sadaltager"
+     }
+    ],
+    "languages": "multilingual"
+   },
+   {
+    "id": "openai/gpt-4o-mini-tts",
+    "provider": "openai",
+    "quality": "good",
+    "voice_format": "{model}/{voice}",
+    "voices": [
+     {
+      "id": "alloy",
+      "gender": "neutral",
+      "style": "Balanced",
+      "verified": false,
+      "voice_param": "openai/gpt-4o-mini-tts/alloy"
+     },
+     {
+      "id": "ash",
+      "gender": "male",
+      "style": "Clear",
+      "verified": false,
+      "voice_param": "openai/gpt-4o-mini-tts/ash"
+     },
+     {
+      "id": "coral",
+      "gender": "female",
+      "style": "Warm",
+      "verified": false,
+      "voice_param": "openai/gpt-4o-mini-tts/coral"
+     },
+     {
+      "id": "echo",
+      "gender": "male",
+      "style": "Calm",
+      "verified": false,
+      "voice_param": "openai/gpt-4o-mini-tts/echo"
+     },
+     {
+      "id": "fable",
+      "gender": "male",
+      "style": "Storyteller",
+      "verified": false,
+      "voice_param": "openai/gpt-4o-mini-tts/fable"
+     },
+     {
+      "id": "nova",
+      "gender": "female",
+      "style": "Energetic",
+      "verified": false,
+      "voice_param": "openai/gpt-4o-mini-tts/nova"
+     },
+     {
+      "id": "onyx",
+      "gender": "male",
+      "style": "Deep",
+      "verified": false,
+      "voice_param": "openai/gpt-4o-mini-tts/onyx"
+     },
+     {
+      "id": "sage",
+      "gender": "female",
+      "style": "Composed",
+      "verified": false,
+      "voice_param": "openai/gpt-4o-mini-tts/sage"
+     },
+     {
+      "id": "shimmer",
+      "gender": "female",
+      "style": "Soft",
+      "verified": false,
+      "voice_param": "openai/gpt-4o-mini-tts/shimmer"
+     }
+    ],
+    "languages": "multilingual"
+   },
+   {
+    "id": "openai/tts-1",
+    "provider": "openai",
+    "quality": "standard",
+    "voice_format": "{model}/{voice}",
+    "voices": [
+     {
+      "id": "alloy",
+      "gender": "neutral",
+      "style": "Balanced",
+      "verified": false,
+      "voice_param": "openai/tts-1/alloy"
+     },
+     {
+      "id": "ash",
+      "gender": "male",
+      "style": "Clear",
+      "verified": false,
+      "voice_param": "openai/tts-1/ash"
+     },
+     {
+      "id": "coral",
+      "gender": "female",
+      "style": "Warm",
+      "verified": false,
+      "voice_param": "openai/tts-1/coral"
+     },
+     {
+      "id": "echo",
+      "gender": "male",
+      "style": "Calm",
+      "verified": false,
+      "voice_param": "openai/tts-1/echo"
+     },
+     {
+      "id": "fable",
+      "gender": "male",
+      "style": "Storyteller",
+      "verified": false,
+      "voice_param": "openai/tts-1/fable"
+     },
+     {
+      "id": "nova",
+      "gender": "female",
+      "style": "Energetic",
+      "verified": false,
+      "voice_param": "openai/tts-1/nova"
+     },
+     {
+      "id": "onyx",
+      "gender": "male",
+      "style": "Deep",
+      "verified": false,
+      "voice_param": "openai/tts-1/onyx"
+     },
+     {
+      "id": "sage",
+      "gender": "female",
+      "style": "Composed",
+      "verified": false,
+      "voice_param": "openai/tts-1/sage"
+     },
+     {
+      "id": "shimmer",
+      "gender": "female",
+      "style": "Soft",
+      "verified": false,
+      "voice_param": "openai/tts-1/shimmer"
+     }
+    ],
+    "languages": "multilingual"
+   },
+   {
+    "id": "openai/tts-1-hd",
+    "provider": "openai",
+    "quality": "high",
+    "voice_format": "{model}/{voice}",
+    "voices": [
+     {
+      "id": "alloy",
+      "gender": "neutral",
+      "style": "Balanced",
+      "verified": false,
+      "voice_param": "openai/tts-1-hd/alloy"
+     },
+     {
+      "id": "ash",
+      "gender": "male",
+      "style": "Clear",
+      "verified": false,
+      "voice_param": "openai/tts-1-hd/ash"
+     },
+     {
+      "id": "coral",
+      "gender": "female",
+      "style": "Warm",
+      "verified": false,
+      "voice_param": "openai/tts-1-hd/coral"
+     },
+     {
+      "id": "echo",
+      "gender": "male",
+      "style": "Calm",
+      "verified": false,
+      "voice_param": "openai/tts-1-hd/echo"
+     },
+     {
+      "id": "fable",
+      "gender": "male",
+      "style": "Storyteller",
+      "verified": false,
+      "voice_param": "openai/tts-1-hd/fable"
+     },
+     {
+      "id": "nova",
+      "gender": "female",
+      "style": "Energetic",
+      "verified": false,
+      "voice_param": "openai/tts-1-hd/nova"
+     },
+     {
+      "id": "onyx",
+      "gender": "male",
+      "style": "Deep",
+      "verified": false,
+      "voice_param": "openai/tts-1-hd/onyx"
+     },
+     {
+      "id": "sage",
+      "gender": "female",
+      "style": "Composed",
+      "verified": false,
+      "voice_param": "openai/tts-1-hd/sage"
+     },
+     {
+      "id": "shimmer",
+      "gender": "female",
+      "style": "Soft",
+      "verified": false,
+      "voice_param": "openai/tts-1-hd/shimmer"
+     }
+    ],
+    "languages": "multilingual"
+   }
+  ],
+  "characters": [
+   {
+    "key": "narrator_female",
+    "name": "Narator wanita",
+    "description": "Narator netral, suara wanita yang tegas dan jelas.",
+    "voice_param": "gemini/gemini-3.1-flash-tts-preview/Kore"
+   },
+   {
+    "key": "narrator_male",
+    "name": "Narator pria",
+    "description": "Narator netral, suara pria yang informatif.",
+    "voice_param": "gemini/gemini-3.1-flash-tts-preview/Charon"
+   },
+   {
+    "key": "dara",
+    "name": "Dara",
+    "description": "Karakter pemandu (peneliti/penjelajah) di video Ternyata Begini. Suara wanita cerah.",
+    "voice_param": "gemini/gemini-3.1-flash-tts-preview/Zephyr"
+   }
+  ]
+ }
+}

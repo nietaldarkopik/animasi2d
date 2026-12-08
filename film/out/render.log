@@ -1,0 +1,48 @@
+[404] http://127.0.0.1:49758/favicon.ico
+[halaman] Failed to load resource: the server responded with a status of 404 (Not Found)
+GPU renderer: ANGLE (Intel, Intel(R) HD Graphics 630 (0x00005912) Direct3D11 vs_5_0 ps_5_0, D3D11)
+encoder: h264_qsv (GPU Intel)
+frame 0/5155  0.0 fps  sisa ~515500 dtk
+frame 120/5155  11.8 fps  sisa ~426 dtk
+frame 240/5155  11.6 fps  sisa ~425 dtk
+frame 360/5155  12.1 fps  sisa ~397 dtk
+frame 480/5155  12.2 fps  sisa ~384 dtk
+frame 600/5155  12.0 fps  sisa ~380 dtk
+frame 720/5155  11.2 fps  sisa ~396 dtk
+frame 840/5155  11.1 fps  sisa ~387 dtk
+frame 960/5155  11.4 fps  sisa ~369 dtk
+frame 1080/5155  11.7 fps  sisa ~348 dtk
+frame 1200/5155  11.9 fps  sisa ~332 dtk
+frame 1320/5155  12.0 fps  sisa ~319 dtk
+frame 1440/5155  12.2 fps  sisa ~306 dtk
+frame 1560/5155  12.3 fps  sisa ~292 dtk
+frame 1680/5155  12.4 fps  sisa ~279 dtk
+frame 1800/5155  12.6 fps  sisa ~267 dtk
+frame 1920/5155  12.7 fps  sisa ~255 dtk
+frame 2040/5155  12.8 fps  sisa ~244 dtk
+frame 2160/5155  12.8 fps  sisa ~233 dtk
+frame 2280/5155  12.9 fps  sisa ~223 dtk
+frame 2400/5155  12.9 fps  sisa ~213 dtk
+frame 2520/5155  13.0 fps  sisa ~202 dtk
+frame 2640/5155  13.1 fps  sisa ~192 dtk
+frame 2760/5155  13.2 fps  sisa ~181 dtk
+frame 2880/5155  13.2 fps  sisa ~172 dtk
+frame 3000/5155  13.3 fps  sisa ~163 dtk
+frame 3120/5155  13.3 fps  sisa ~153 dtk
+frame 3240/5155  13.3 fps  sisa ~144 dtk
+frame 3360/5155  13.3 fps  sisa ~135 dtk
+frame 3480/5155  13.3 fps  sisa ~126 dtk
+frame 3600/5155  13.4 fps  sisa ~116 dtk
+frame 3720/5155  13.4 fps  sisa ~107 dtk
+frame 3840/5155  13.4 fps  sisa ~98 dtk
+frame 3960/5155  13.4 fps  sisa ~89 dtk
+frame 4080/5155  13.4 fps  sisa ~80 dtk
+frame 4200/5155  13.5 fps  sisa ~71 dtk
+frame 4320/5155  13.5 fps  sisa ~62 dtk
+frame 4440/5155  13.5 fps  sisa ~53 dtk
+frame 4560/5155  13.5 fps  sisa ~44 dtk
+frame 4680/5155  13.5 fps  sisa ~35 dtk
+frame 4800/5155  13.5 fps  sisa ~26 dtk
+frame 4920/5155  13.6 fps  sisa ~17 dtk
+frame 5040/5155  13.6 fps  sisa ~8 dtk
+selesai -> C:\wamp64\www\animasi2d\film\out\uki-ep1-presentasi\uki-ep1-presentasi.mp4 (382 dtk)

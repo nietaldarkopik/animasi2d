@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { api } from '../api'
+import { absUrl } from '../builder/render'
 import type { LibAsset } from '../builder/types'
 import { AppNav } from '../components/AppNav'
 
@@ -247,7 +248,7 @@ export function SceneLabPage() {
     if (!rt) return
     let cancelled = false
     for (const item of draft.items.filter(x => x.shape === 'model' && x.modelUrl && !rt.meshes.has(x.id))) {
-      new GLTFLoader().load(item.modelUrl!, gltf => {
+      new GLTFLoader().load(absUrl(item.modelUrl!), gltf => {
         if (cancelled) { gltf.scene.traverse(n => { const m = n as THREE.Mesh; m.geometry?.dispose(); if (Array.isArray(m.material)) m.material.forEach(x => x.dispose()); else m.material?.dispose() }); return }
         const model = gltf.scene
         const bounds = new THREE.Box3().setFromObject(model)

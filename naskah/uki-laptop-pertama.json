@@ -1,0 +1,264 @@
+{
+  "title": "Laptop Pertama Uki",
+  "format": "vertical",
+  "hook": "Laptop baru Uki datang tiba-tiba. Nggak ada yang bilang uangnya dari mana. Sampai Uki lihat teras rumahnya.",
+  "catatan_loop": "Video berakhir di tengah kalimat Ayah ('Ini bukan cuma laptop, Nak. Ini...') dan dibuka dengan sambungannya ('...doa Bapak sama Ibu.'). Tanpa endcard, tanpa fade-out. Musik dipotong di titik yang sama dengan awal. Frame pertama dan terakhir: Uki di depan laptop, ruang tamu, malam.",
+  "scenes": [
+    {
+      "name": "Hook",
+      "location": "Ruang tamu rumah Uki",
+      "time": "malam",
+      "mood": "intro",
+      "cut": true,
+      "cast": [
+        {
+          "who": "Uki",
+          "x": 0.5
+        }
+      ],
+      "dialog": [
+        {
+          "who": "Ayah",
+          "vo": true,
+          "text": "...doa Bapak sama Ibu. Jaga baik-baik ya, Nak.",
+          "shot": "mcu:Uki",
+          "emotion": "netral",
+          "react": {
+            "Uki": "kaget"
+          }
+        },
+        {
+          "who": "Uki",
+          "text": "Pak... ini kan mahal banget.",
+          "shot": "mcu:Uki",
+          "emotion": "bingung"
+        },
+        {
+          "who": "Ayah",
+          "vo": true,
+          "text": "Sudah. Rezeki anak sekolah.",
+          "shot": "mcu:Uki",
+          "emotion": "netral",
+          "react": {
+            "Uki": "senang"
+          }
+        },
+        {
+          "who": "Uki",
+          "text": "Makasih, Pak. Makasih, Bu.",
+          "shot": "cu:Uki",
+          "emotion": "senang"
+        }
+      ]
+    },
+    {
+      "name": "Gerbang",
+      "location": "Halaman sekolah",
+      "time": "siang",
+      "mood": "gentle",
+      "cut": true,
+      "card": "Besok siangnya",
+      "cast": [
+        {
+          "who": "Uki",
+          "x": 0.3
+        },
+        {
+          "who": "Riska",
+          "x": 0.45
+        },
+        {
+          "who": "Seni",
+          "x": 0.6,
+          "face": "left"
+        },
+        {
+          "who": "Arum",
+          "x": 0.75,
+          "face": "left"
+        }
+      ],
+      "dialog": [
+        {
+          "who": "Riska",
+          "text": "Laptop baru? Ki, keren banget!",
+          "shot": "mcu:Riska",
+          "emotion": "senang"
+        },
+        {
+          "who": "Uki",
+          "text": "Rezeki, katanya.",
+          "shot": "cu:Uki",
+          "emotion": "senang",
+          "pose": "jempol"
+        },
+        {
+          "who": "Seni",
+          "text": "Terus motor bapak lo mana? Tiap pagi parkir di gerbang.",
+          "shot": "mcu:Seni",
+          "emotion": "bingung"
+        },
+        {
+          "who": "Uki",
+          "text": "Lagi diservis.",
+          "shot": "cu:Uki",
+          "emotion": "netral"
+        },
+        {
+          "who": "Seni",
+          "text": "Udah dua minggu.",
+          "shot": "two:Seni,Uki",
+          "emotion": "bingung",
+          "react": {
+            "Uki": "bingung"
+          }
+        },
+        {
+          "beat": 1.2,
+          "shot": "cu:Uki",
+          "set": {
+            "Uki": {
+              "expr": "bingung"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Teras",
+      "location": "Teras rumah Uki",
+      "time": "sore",
+      "mood": "sparse",
+      "cut": true,
+      "cast": [
+        {
+          "who": "Uki",
+          "x": 0.5
+        }
+      ],
+      "dialog": [
+        {
+          "beat": 1.6,
+          "shot": "empty:0.72"
+        },
+        {
+          "who": "Uki",
+          "text": "Motornya nggak ada.",
+          "shot": "mcu:Uki",
+          "emotion": "sedih"
+        },
+        {
+          "who": "Ibu",
+          "vo": true,
+          "text": "Ayahmu belum pulang, Nak. Katanya jalan kaki aja.",
+          "shot": "mcu:Uki",
+          "emotion": "sedih",
+          "react": {
+            "Uki": "sedih"
+          }
+        },
+        {
+          "who": "Uki",
+          "text": "Bu... motornya dijual, ya?",
+          "shot": "cu:Uki",
+          "emotion": "sedih",
+          "rate": "-8%",
+          "tears": true
+        },
+        {
+          "who": "Ibu",
+          "vo": true,
+          "text": "Ayahmu bilang, jangan kasih tahu kamu.",
+          "shot": "cu:Uki",
+          "emotion": "sedih",
+          "rate": "-10%",
+          "react": {
+            "Uki": {
+              "expr": "sedih",
+              "tears": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Malam",
+      "location": "Ruang tamu rumah Uki",
+      "time": "malam",
+      "mood": "swell",
+      "cut": true,
+      "cast": [
+        {
+          "who": "Uki",
+          "x": 0.5
+        }
+      ],
+      "dialog": [
+        {
+          "who": "Uki",
+          "text": "Pak. Aku janji nggak bakal ngecewain.",
+          "shot": "cu:Uki",
+          "emotion": "sedih",
+          "rate": "-8%",
+          "tears": true
+        },
+        {
+          "who": "Ayah",
+          "vo": true,
+          "text": "Bapak nggak minta janji, Nak. Bapak cuma minta kamu pintar.",
+          "shot": "cu:Uki",
+          "emotion": "netral",
+          "rate": "-8%",
+          "react": {
+            "Uki": {
+              "expr": "sedih",
+              "tears": true
+            }
+          }
+        },
+        {
+          "who": "Uki",
+          "text": "Nanti aku ganti motor Bapak.",
+          "shot": "cu:Uki",
+          "emotion": "sedih",
+          "rate": "-6%",
+          "tears": true
+        },
+        {
+          "who": "Ayah",
+          "vo": true,
+          "text": "Sudah. Buka laptopnya. Dari tadi Ibu penasaran.",
+          "shot": "mcu:Uki",
+          "emotion": "senang",
+          "react": {
+            "Uki": "senang"
+          }
+        },
+        {
+          "beat": 1.1,
+          "shot": "mcu:Uki",
+          "set": {
+            "Uki": {
+              "expr": "senang",
+              "tears": true
+            }
+          }
+        },
+        {
+          "who": "Ayah",
+          "vo": true,
+          "text": "Ini bukan cuma laptop, Nak. Ini...",
+          "shot": "mcu:Uki",
+          "emotion": "netral",
+          "rate": "-10%",
+          "react": {
+            "Uki": {
+              "expr": "senang",
+              "tears": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

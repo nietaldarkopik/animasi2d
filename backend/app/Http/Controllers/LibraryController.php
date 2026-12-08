@@ -37,8 +37,12 @@ class LibraryController extends Controller
             'status' => 'nullable|in:approved,pending,rejected',
             'mine' => 'nullable|boolean',
             'view' => 'nullable|in:front,right,left,back',
+            'include_models' => 'nullable|boolean',
         ]);
         $q = LibraryAsset::visibleTo($request->user()->id)->with('category');
+        if (! $request->boolean('include_models')) {
+            $q->where('mime', '!=', 'model/gltf-binary');
+        }
         if (! empty($data['kind'])) {
             $q->whereHas('category', fn ($c) => $c->where('kind', $data['kind']));
         }
