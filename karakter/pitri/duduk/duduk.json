@@ -1,0 +1,909 @@
+{
+ "skala_badan": 1.9118,
+ "offset_kerah": 167,
+ "tinggi_kepala_depan": 409,
+ "berkas": {
+  "pitri_kursi_tegak_depan.png": {
+   "tipe": "badan",
+   "jenis": "kursi",
+   "pose": "tegak",
+   "sudut": "depan",
+   "ukuran": [
+    265,
+    777
+   ],
+   "leher": [
+    132,
+    47
+   ],
+   "leher_atas": [
+    132,
+    0
+   ],
+   "tanah_y": 776,
+   "hadap_asli": "depan",
+   "sumber_hadap": "sel depan",
+   "dicermin": false,
+   "hadap": "depan",
+   "skala": 1.326,
+   "sheet": "duduk_kursi_depan"
+  },
+  "pitri_kursi_condong_depan.png": {
+   "tipe": "badan",
+   "jenis": "kursi",
+   "pose": "condong",
+   "sudut": "depan",
+   "ukuran": [
+    265,
+    762
+   ],
+   "leher": [
+    131,
+    51
+   ],
+   "leher_atas": [
+    131,
+    0
+   ],
+   "tanah_y": 761,
+   "hadap_asli": "depan",
+   "sumber_hadap": "sel depan",
+   "dicermin": false,
+   "hadap": "depan",
+   "skala": 1.326,
+   "sheet": "duduk_kursi_depan"
+  },
+  "pitri_kursi_silang_depan.png": {
+   "tipe": "badan",
+   "jenis": "kursi",
+   "pose": "silang",
+   "sudut": "depan",
+   "ukuran": [
+    272,
+    773
+   ],
+   "leher": [
+    140,
+    47
+   ],
+   "leher_atas": [
+    140,
+    0
+   ],
+   "tanah_y": 772,
+   "hadap_asli": "depan",
+   "sumber_hadap": "sel depan",
+   "dicermin": false,
+   "hadap": "depan",
+   "skala": 1.326,
+   "sheet": "duduk_kursi_depan"
+  },
+  "pitri_kursi_tegak_34.png": {
+   "tipe": "badan",
+   "jenis": "kursi",
+   "pose": "tegak",
+   "sudut": "34",
+   "ukuran": [
+    346,
+    773
+   ],
+   "leher": [
+    247,
+    59
+   ],
+   "leher_atas": [
+    247,
+    0
+   ],
+   "tanah_y": 772,
+   "hadap_asli": "kiri",
+   "sumber_hadap": "deteksi",
+   "dicermin": false,
+   "hadap": "kiri",
+   "skala": 1.317,
+   "sheet": "duduk_kursi_34"
+  },
+  "pitri_kursi_condong_34.png": {
+   "tipe": "badan",
+   "jenis": "kursi",
+   "pose": "condong",
+   "sudut": "34",
+   "ukuran": [
+    332,
+    766
+   ],
+   "leher": [
+    162,
+    66
+   ],
+   "leher_atas": [
+    162,
+    0
+   ],
+   "tanah_y": 765,
+   "hadap_asli": "kiri",
+   "sumber_hadap": "deteksi",
+   "dicermin": false,
+   "hadap": "kiri",
+   "skala": 1.317,
+   "sheet": "duduk_kursi_34"
+  },
+  "pitri_kursi_silang_34.png": {
+   "tipe": "badan",
+   "jenis": "kursi",
+   "pose": "silang",
+   "sudut": "34",
+   "ukuran": [
+    392,
+    782
+   ],
+   "leher": [
+    302,
+    57
+   ],
+   "leher_atas": [
+    302,
+    0
+   ],
+   "tanah_y": 781,
+   "hadap_asli": "kanan",
+   "sumber_hadap": "deteksi",
+   "dicermin": true,
+   "hadap": "kiri",
+   "skala": 1.317,
+   "sheet": "duduk_kursi_34"
+  },
+  "pitri_kursi_tegak_samping.png": {
+   "tipe": "badan",
+   "jenis": "kursi",
+   "pose": "tegak",
+   "sudut": "samping",
+   "ukuran": [
+    426,
+    781
+   ],
+   "leher": [
+    337,
+    38
+   ],
+   "leher_atas": [
+    337,
+    0
+   ],
+   "tanah_y": 780,
+   "hadap_asli": "kiri",
+   "sumber_hadap": "deteksi",
+   "dicermin": false,
+   "hadap": "kiri",
+   "skala": 1.3954,
+   "sheet": "duduk_kursi_samping"
+  },
+  "pitri_kursi_condong_samping.png": {
+   "tipe": "badan",
+   "jenis": "kursi",
+   "pose": "condong",
+   "sudut": "samping",
+   "ukuran": [
+    413,
+    773
+   ],
+   "leher": [
+    266,
+    36
+   ],
+   "leher_atas": [
+    266,
+    0
+   ],
+   "tanah_y": 772,
+   "hadap_asli": "kiri",
+   "sumber_hadap": "deteksi",
+   "dicermin": false,
+   "hadap": "kiri",
+   "skala": 1.3954,
+   "sheet": "duduk_kursi_samping"
+  },
+  "pitri_kursi_silang_samping.png": {
+   "tipe": "badan",
+   "jenis": "kursi",
+   "pose": "silang",
+   "sudut": "samping",
+   "ukuran": [
+    525,
+    765
+   ],
+   "leher": [
+    451,
+    32
+   ],
+   "leher_atas": [
+    451,
+    0
+   ],
+   "tanah_y": 764,
+   "hadap_asli": "kiri",
+   "sumber_hadap": "deteksi",
+   "dicermin": false,
+   "hadap": "kiri",
+   "skala": 1.3954,
+   "sheet": "duduk_kursi_samping"
+  },
+  "pitri_sila_tegak_depan.png": {
+   "tipe": "badan",
+   "jenis": "sila",
+   "pose": "tegak",
+   "sudut": "depan",
+   "ukuran": [
+    403,
+    482
+   ],
+   "leher": [
+    201,
+    45
+   ],
+   "leher_atas": [
+    201,
+    0
+   ],
+   "tanah_y": 481,
+   "hadap_asli": "depan",
+   "sumber_hadap": "sel depan",
+   "dicermin": false,
+   "hadap": "depan",
+   "skala": 1.3616,
+   "sheet": "duduk_sila_depan"
+  },
+  "pitri_sila_condong_depan.png": {
+   "tipe": "badan",
+   "jenis": "sila",
+   "pose": "condong",
+   "sudut": "depan",
+   "ukuran": [
+    428,
+    444
+   ],
+   "leher": [
+    173,
+    79
+   ],
+   "leher_atas": [
+    173,
+    0
+   ],
+   "tanah_y": 443,
+   "hadap_asli": "depan",
+   "sumber_hadap": "sel depan",
+   "dicermin": false,
+   "hadap": "depan",
+   "skala": 1.3616,
+   "sheet": "duduk_sila_depan"
+  },
+  "pitri_sila_santai_depan.png": {
+   "tipe": "badan",
+   "jenis": "sila",
+   "pose": "santai",
+   "sudut": "depan",
+   "ukuran": [
+    543,
+    477
+   ],
+   "leher": [
+    316,
+    56
+   ],
+   "leher_atas": [
+    316,
+    0
+   ],
+   "tanah_y": 476,
+   "hadap_asli": "depan",
+   "sumber_hadap": "sel depan",
+   "dicermin": false,
+   "hadap": "depan",
+   "skala": 1.3616,
+   "sheet": "duduk_sila_depan"
+  },
+  "pitri_sila_tegak_34.png": {
+   "tipe": "badan",
+   "jenis": "sila",
+   "pose": "tegak",
+   "sudut": "34",
+   "ukuran": [
+    425,
+    477
+   ],
+   "leher": [
+    296,
+    65
+   ],
+   "leher_atas": [
+    296,
+    0
+   ],
+   "tanah_y": 476,
+   "hadap_asli": "kanan",
+   "sumber_hadap": "deteksi",
+   "dicermin": true,
+   "hadap": "kiri",
+   "skala": 1.1057,
+   "sheet": "duduk_sila_34"
+  },
+  "pitri_sila_condong_34.png": {
+   "tipe": "badan",
+   "jenis": "sila",
+   "pose": "condong",
+   "sudut": "34",
+   "ukuran": [
+    432,
+    478
+   ],
+   "leher": [
+    212,
+    71
+   ],
+   "leher_atas": [
+    212,
+    0
+   ],
+   "tanah_y": 477,
+   "hadap_asli": "kiri",
+   "sumber_hadap": "manual",
+   "dicermin": false,
+   "hadap": "kiri",
+   "skala": 1.1057,
+   "sheet": "duduk_sila_34"
+  },
+  "pitri_sila_santai_34.png": {
+   "tipe": "badan",
+   "jenis": "sila",
+   "pose": "santai",
+   "sudut": "34",
+   "ukuran": [
+    499,
+    462
+   ],
+   "leher": [
+    309,
+    62
+   ],
+   "leher_atas": [
+    309,
+    0
+   ],
+   "tanah_y": 461,
+   "hadap_asli": "kiri",
+   "sumber_hadap": "deteksi",
+   "dicermin": false,
+   "hadap": "kiri",
+   "skala": 1.1057,
+   "sheet": "duduk_sila_34"
+  },
+  "pitri_sila_tegak_samping.png": {
+   "tipe": "badan",
+   "jenis": "sila",
+   "pose": "tegak",
+   "sudut": "samping",
+   "ukuran": [
+    398,
+    503
+   ],
+   "leher": [
+    303,
+    67
+   ],
+   "leher_atas": [
+    303,
+    0
+   ],
+   "tanah_y": 502,
+   "hadap_asli": "kiri",
+   "sumber_hadap": "deteksi",
+   "dicermin": false,
+   "hadap": "kiri",
+   "skala": 1.168,
+   "sheet": "duduk_sila_samping"
+  },
+  "pitri_sila_condong_samping.png": {
+   "tipe": "badan",
+   "jenis": "sila",
+   "pose": "condong",
+   "sudut": "samping",
+   "ukuran": [
+    422,
+    471
+   ],
+   "leher": [
+    240,
+    60
+   ],
+   "leher_atas": [
+    240,
+    0
+   ],
+   "tanah_y": 470,
+   "hadap_asli": "kiri",
+   "sumber_hadap": "deteksi",
+   "dicermin": false,
+   "hadap": "kiri",
+   "skala": 1.168,
+   "sheet": "duduk_sila_samping"
+  },
+  "pitri_sila_santai_samping.png": {
+   "tipe": "badan",
+   "jenis": "sila",
+   "pose": "santai",
+   "sudut": "samping",
+   "ukuran": [
+    534,
+    477
+   ],
+   "leher": [
+    364,
+    49
+   ],
+   "leher_atas": [
+    364,
+    0
+   ],
+   "tanah_y": 476,
+   "hadap_asli": "kiri",
+   "sumber_hadap": "deteksi",
+   "dicermin": false,
+   "hadap": "kiri",
+   "skala": 1.168,
+   "sheet": "duduk_sila_samping"
+  },
+  "pitri_jongkok_depan.png": {
+   "tipe": "badan",
+   "jenis": "jongkok",
+   "pose": "jongkok",
+   "sudut": "depan",
+   "ukuran": [
+    264,
+    542
+   ],
+   "leher": [
+    131,
+    53
+   ],
+   "leher_atas": [
+    131,
+    0
+   ],
+   "tanah_y": 541,
+   "hadap_asli": "depan",
+   "sumber_hadap": "sel depan",
+   "dicermin": false,
+   "hadap": "depan",
+   "skala": 1.0123,
+   "sheet": "jongkok"
+  },
+  "pitri_jongkok_34.png": {
+   "tipe": "badan",
+   "jenis": "jongkok",
+   "pose": "jongkok",
+   "sudut": "34",
+   "ukuran": [
+    357,
+    552
+   ],
+   "leher": [
+    160,
+    73
+   ],
+   "leher_atas": [
+    160,
+    0
+   ],
+   "tanah_y": 551,
+   "hadap_asli": "kanan",
+   "sumber_hadap": "mayoritas sheet",
+   "dicermin": true,
+   "hadap": "kiri",
+   "skala": 1.0123,
+   "sheet": "jongkok"
+  },
+  "pitri_jongkok_samping.png": {
+   "tipe": "badan",
+   "jenis": "jongkok",
+   "pose": "jongkok",
+   "sudut": "samping",
+   "ukuran": [
+    351,
+    551
+   ],
+   "leher": [
+    184,
+    53
+   ],
+   "leher_atas": [
+    184,
+    0
+   ],
+   "tanah_y": 550,
+   "hadap_asli": "kanan",
+   "sumber_hadap": "deteksi",
+   "dicermin": true,
+   "hadap": "kiri",
+   "skala": 1.0123,
+   "sheet": "jongkok"
+  },
+  "pitri_kepala_34_netral.png": {
+   "tipe": "kepala",
+   "sudut": "34",
+   "ukuran": [
+    273,
+    419
+   ],
+   "dagu_y": 240,
+   "jangkar_leher": [
+    104,
+    241
+   ],
+   "skala": 1.0807,
+   "hadap_asli": "kiri",
+   "dicermin": false,
+   "hadap": "kiri"
+  },
+  "pitri_kepala_34_senang.png": {
+   "tipe": "kepala",
+   "sudut": "34",
+   "ukuran": [
+    273,
+    419
+   ],
+   "dagu_y": 239,
+   "jangkar_leher": [
+    103,
+    242
+   ],
+   "skala": 1.0807,
+   "hadap_asli": "kiri",
+   "dicermin": false,
+   "hadap": "kiri"
+  },
+  "pitri_kepala_34_kaget.png": {
+   "tipe": "kepala",
+   "sudut": "34",
+   "ukuran": [
+    275,
+    420
+   ],
+   "dagu_y": 234,
+   "jangkar_leher": [
+    109,
+    235
+   ],
+   "skala": 1.0807,
+   "hadap_asli": "kiri",
+   "dicermin": false,
+   "hadap": "kiri"
+  },
+  "pitri_kepala_34_sinis.png": {
+   "tipe": "kepala",
+   "sudut": "34",
+   "ukuran": [
+    273,
+    420
+   ],
+   "dagu_y": 236,
+   "jangkar_leher": [
+    104,
+    237
+   ],
+   "skala": 1.0807,
+   "hadap_asli": "kiri",
+   "dicermin": false,
+   "hadap": "kiri"
+  },
+  "pitri_kepala_34_sedih.png": {
+   "tipe": "kepala",
+   "sudut": "34",
+   "ukuran": [
+    275,
+    420
+   ],
+   "dagu_y": 241,
+   "jangkar_leher": [
+    105,
+    242
+   ],
+   "skala": 1.0807,
+   "hadap_asli": "kiri",
+   "dicermin": false,
+   "hadap": "kiri"
+  },
+  "pitri_kepala_samping_netral.png": {
+   "tipe": "kepala",
+   "sudut": "samping",
+   "ukuran": [
+    252,
+    459
+   ],
+   "dagu_y": 216,
+   "jangkar_leher": [
+    109,
+    241
+   ],
+   "skala": 0.9877,
+   "hadap_asli": "kiri",
+   "dicermin": false,
+   "hadap": "kiri"
+  },
+  "pitri_kepala_samping_senang.png": {
+   "tipe": "kepala",
+   "sudut": "samping",
+   "ukuran": [
+    260,
+    460
+   ],
+   "dagu_y": 240,
+   "jangkar_leher": [
+    87,
+    242
+   ],
+   "skala": 0.9877,
+   "hadap_asli": "kiri",
+   "dicermin": false,
+   "hadap": "kiri"
+  },
+  "pitri_kepala_samping_kaget.png": {
+   "tipe": "kepala",
+   "sudut": "samping",
+   "ukuran": [
+    262,
+    460
+   ],
+   "dagu_y": 239,
+   "jangkar_leher": [
+    88,
+    240
+   ],
+   "skala": 0.9877,
+   "hadap_asli": "kiri",
+   "dicermin": false,
+   "hadap": "kiri"
+  },
+  "pitri_kepala_samping_sinis.png": {
+   "tipe": "kepala",
+   "sudut": "samping",
+   "ukuran": [
+    257,
+    460
+   ],
+   "dagu_y": 240,
+   "jangkar_leher": [
+    87,
+    241
+   ],
+   "skala": 0.9877,
+   "hadap_asli": "kiri",
+   "dicermin": false,
+   "hadap": "kiri"
+  },
+  "pitri_kepala_samping_sedih.png": {
+   "tipe": "kepala",
+   "sudut": "samping",
+   "ukuran": [
+    269,
+    460
+   ],
+   "dagu_y": 240,
+   "jangkar_leher": [
+    87,
+    241
+   ],
+   "skala": 0.9877,
+   "hadap_asli": "kiri",
+   "dicermin": false,
+   "hadap": "kiri"
+  },
+  "pitri_kepala_34_m_tutup.png": {
+   "tipe": "kepala",
+   "sudut": "34",
+   "ukuran": [
+    273,
+    419
+   ],
+   "dagu_y": 240,
+   "jangkar_leher": [
+    104,
+    241
+   ],
+   "skala": 0.9757,
+   "hadap_asli": "kiri",
+   "dicermin": false,
+   "hadap": "kiri",
+   "tempel": [
+    -9,
+    0
+   ]
+  },
+  "pitri_kepala_34_m_a.png": {
+   "tipe": "kepala",
+   "sudut": "34",
+   "ukuran": [
+    273,
+    419
+   ],
+   "dagu_y": 240,
+   "jangkar_leher": [
+    104,
+    241
+   ],
+   "skala": 0.9757,
+   "hadap_asli": "kiri",
+   "dicermin": false,
+   "hadap": "kiri",
+   "tempel": [
+    -9,
+    0
+   ]
+  },
+  "pitri_kepala_34_m_i.png": {
+   "tipe": "kepala",
+   "sudut": "34",
+   "ukuran": [
+    273,
+    419
+   ],
+   "dagu_y": 239,
+   "jangkar_leher": [
+    104,
+    241
+   ],
+   "skala": 0.9757,
+   "hadap_asli": "kiri",
+   "dicermin": false,
+   "hadap": "kiri",
+   "tempel": [
+    -9,
+    0
+   ]
+  },
+  "pitri_kepala_34_m_o.png": {
+   "tipe": "kepala",
+   "sudut": "34",
+   "ukuran": [
+    273,
+    419
+   ],
+   "dagu_y": 240,
+   "jangkar_leher": [
+    104,
+    241
+   ],
+   "skala": 0.9757,
+   "hadap_asli": "kiri",
+   "dicermin": false,
+   "hadap": "kiri",
+   "tempel": [
+    -9,
+    0
+   ]
+  },
+  "pitri_kepala_34_m_kedip.png": {
+   "tipe": "kepala",
+   "sudut": "34",
+   "ukuran": [
+    273,
+    419
+   ],
+   "dagu_y": 240,
+   "jangkar_leher": [
+    104,
+    241
+   ],
+   "skala": 0.9757,
+   "hadap_asli": "kiri",
+   "dicermin": false,
+   "hadap": "kiri",
+   "tempel": [
+    -9,
+    0
+   ]
+  },
+  "pitri_kepala_samping_m_tutup.png": {
+   "tipe": "kepala",
+   "sudut": "samping",
+   "ukuran": [
+    261,
+    336
+   ],
+   "dagu_y": 237,
+   "jangkar_leher": [
+    111,
+    240
+   ],
+   "skala": 1.0212,
+   "hadap_asli": "kanan",
+   "dicermin": true,
+   "hadap": "kiri"
+  },
+  "pitri_kepala_samping_m_a.png": {
+   "tipe": "kepala",
+   "sudut": "samping",
+   "ukuran": [
+    262,
+    337
+   ],
+   "dagu_y": 239,
+   "jangkar_leher": [
+    110,
+    241
+   ],
+   "skala": 1.0212,
+   "hadap_asli": "kanan",
+   "dicermin": true,
+   "hadap": "kiri"
+  },
+  "pitri_kepala_samping_m_i.png": {
+   "tipe": "kepala",
+   "sudut": "samping",
+   "ukuran": [
+    262,
+    336
+   ],
+   "dagu_y": 239,
+   "jangkar_leher": [
+    110,
+    241
+   ],
+   "skala": 1.0212,
+   "hadap_asli": "kanan",
+   "dicermin": true,
+   "hadap": "kiri"
+  },
+  "pitri_kepala_samping_m_o.png": {
+   "tipe": "kepala",
+   "sudut": "samping",
+   "ukuran": [
+    262,
+    337
+   ],
+   "dagu_y": 239,
+   "jangkar_leher": [
+    111,
+    241
+   ],
+   "skala": 1.0212,
+   "hadap_asli": "kanan",
+   "dicermin": true,
+   "hadap": "kiri"
+  },
+  "pitri_kepala_samping_m_kedip.png": {
+   "tipe": "kepala",
+   "sudut": "samping",
+   "ukuran": [
+    261,
+    336
+   ],
+   "dagu_y": 239,
+   "jangkar_leher": [
+    113,
+    241
+   ],
+   "skala": 1.0212,
+   "hadap_asli": "kanan",
+   "dicermin": true,
+   "hadap": "kiri"
+  }
+ },
+ "peringatan": [
+  "pitri_jongkok_34.png: arah hadap tidak terdeteksi, dipakai kanan (mayoritas sheet); cek preview/atur.json",
+  "34: kepala mulut dibuat dari kepala netral + tambalan mulut/mata (geser -9,0)",
+  "pitri_kepala_samping_netral.png: jangkar leher y 218 -> median 241"
+ ],
+ "arah_hadap": "kiri",
+ "tinggi_berdiri_tanpa_kepala": 1059,
+ "kepala_depan": {
+  "jangkar_leher": [
+   200,
+   316
+  ],
+  "ukuran": [
+   400,
+   400
+  ]
+ }
+}

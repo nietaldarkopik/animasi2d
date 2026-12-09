@@ -102,6 +102,25 @@ Opsi:
 
 Keluaran: `<nama>_kepala_*.png` (10), `_badan_*.png` (9), `_mulut_*.png` (5), `_kelopak.png`, `character.json`, `_proses/laporan.json`, `prev_badan.jpg`, `prev_kepala.jpg`, `prev_mulut.jpg`.
 
+### Klon karakter berbadan sama (`clone_karakter.py`)
+Bila karakter baru memakai badan, mulut, dan kelopak yang sama dengan karakter lama (hanya kepala berbeda, seperti Riska/Arum/Seni), salin dulu kitnya lalu buat kepalanya saja.
+
+```
+py -3.12 karakter/clone_karakter.py <sumber> <baru> [--hd] [--bagian badan,mulut,kelopak,kepala] [--timpa]
+```
+
+| Opsi | Arti |
+|---|---|
+| `--bagian` | Bagian yang disalin. Default `badan,mulut,kelopak`. Tambah `kepala` hanya untuk placeholder sementara |
+| `--hd` | Ikut menyalin `hd/x2` dan `hd/x4` (tidak perlu upscale ulang) |
+| `--timpa` | Timpa file yang sudah ada. Tanpa opsi ini file yang ada dilewati |
+
+- Nama baru hanya huruf kecil, angka, dan `_`.
+- Berkas diberi nama `<baru>_...`; `character.json` disalin dengan `name`, `source`, dan pola `file` diganti. Berkas `... - Copy` diabaikan.
+- Posisi kepala (`chin_y`), mulut, dan mata/kelopak diwarisi dari sumber. Kepala di kit ini sudah termasuk leher dan kerah, jadi kepala baru harus pas dengan badan sumber.
+- Alur: klon -> buat prompt dan sheet kepala di Flow (Paket A langkah 2 saja) -> proses kepala -> periksa preview. Bila posisi meleset, hitung ulang dengan `proses_karakter.py` memakai `--ref <sumber>`.
+- Tidak mengubah apa pun di folder sumber.
+
 ### Cara memeriksa hasil
 - Buka ketiga preview (berrasio benar, 1500×1050 untuk badan). Preview lama yang diperkecil ke 1500×525 membuat figur tampak gepeng.
 - Baca `laporan.json`: `peringatan`, `dagu_sel`, `mata_sel`, `leher_y` per pose (beda >40 px antar pose = ada pose miring).
@@ -150,6 +169,7 @@ Semua gambar Flow menghadap kiri atau kanan tanpa aturan tetap (dalam satu sheet
 | Kepala tetap muncul di sheet badan walau 'NO HEAD' | Model mengabaikan larangan | Prompt kini menyuruh mengganti area kepala dengan hijau polos tanpa garis (hilang saat dikunci hijau). Jika masih muncul: kirim hasilnya kembali ke Flow dengan edit 'Replace the head and hijab with flat solid green (0,255,0), nothing else changes' atau potong kepala di pemroses |
 | Flow menolak prompt jongkok ('mungkin melanggar kebijakan') | Kata anatomi tubuh (buttocks, thighs, hips, stomach, chest) dan 'decapitated' memicu filter | Prompt dibersihkan: pakai 'seat', 'upper legs', 'torso', 'knees', 'that area stays empty'. Hindari kata anatomi/kekerasan di semua prompt; jelaskan pose lewat posisi lutut, kaki, dan tinggi badan |
 | Kepala terlalu kecil pada pose jongkok/duduk | Badan di-skala dengan skala berdiri, padahal Flow menggambar figur duduk dan jongkok lebih besar di sheet | Skala per sheet dari tinggi leher-ke-tanah (lihat `proses_duduk.py`); koreksi manual dengan `skala_x` di `atur.json` |
+| "hanya N sel terdeteksi, perlu 5/3" | Sel di sheet saling menyentuh (rambut kuncir panjang, lengan yang mengembang), jadi tidak ada kolom kosong di antaranya | `proses_karakter.py` memakai pemisahan cadangan di lembah kolom dan menulis peringatan ke `laporan.json`. Wajib cek `prev_kepala.jpg`/`prev_badan.jpg`: rambut yang saling tumpang tindih terpotong lurus dan bisa membawa pecahan tetangga. Perbaikan bersih: generate ulang sheet dengan jarak antar sel lebih lebar atau rambut lebih pendek |
 | Dua berkas sheet identik (mis. `kursi_34` = `kursi_samping`) | Gambar yang sama tersimpan dua kali | Skrip mendeteksi dengan MD5 dan melewatkan duplikat; simpan ulang gambar yang benar |
 | Mulut ganda tipis | Kepala punya mulut tutup bawaan | Cek saat render uji; mulut tutup bisa dihapus dari kepala |
 | Mata tidak terdeteksi | Kacamata atau gaya mata khusus | Ukur manual (lihat `karakter/ujang/_proses/ukur.py`) lalu isi `eyes`/`mouth_n` |
@@ -216,6 +236,7 @@ Ringkasan (rincian di skill `animasi2d-film-gpu`, `references/webcam-hybrid.md`)
 | `karakter/prompt_duduk.py` | Isi prompt pose duduk/jongkok |
 | `karakter/proses_karakter.py` | Pemroses `_mentah` → kit berdiri |
 | `karakter/proses_duduk.py` | Pemroses sheet duduk/jongkok/kepala sudut → `<nama>/duduk/` |
+| `karakter/clone_karakter.py` | Klon badan/mulut/kelopak (+HD) dari karakter lama ke karakter baru |
 | `karakter/arum/_proses/kunci.py` | Fungsi kunci hijau yang dipakai pemroses |
 | `karakter/ujang/_proses/ukur.py`, `proses.py`, `preview.py` | Skrip manual awal Ujang (acuan jika deteksi otomatis gagal) |
 | `karakter/PROMPT_FLOW_<nama>.txt`, `..._duduk.txt` | Prompt siap salin per karakter |

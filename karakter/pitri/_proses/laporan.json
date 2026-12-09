@@ -1,0 +1,101 @@
+{
+ "nama": "pitri",
+ "peringatan": [
+  "kepala baris y=22: sel menyentuh (1 terdeteksi), dipisah di lembah rambut; cek prev_kepala.jpg",
+  "kepala baris y=410: sel menyentuh (1 terdeteksi), dipisah di lembah rambut; cek prev_kepala.jpg",
+  "kepala dipakai utuh (rambut panjang): leher dan kerah dari sheet ikut, tidak dipotong di dagu",
+  "mata tidak terdeteksi: pakai perkiraan, cek preview",
+  "badan_A: pose menyentuh (2 terdeteksi), dipisah di lembah; cek prev_badan.jpg",
+  "badan_B: pose menyentuh (2 terdeteksi), dipisah di lembah; cek prev_badan.jpg"
+ ],
+ "acuan": {
+  "top": 64,
+  "feet": 744,
+  "tinggi": 680,
+  "dagu_dari_atas": 111
+ },
+ "dagu_sel": [
+  183,
+  183,
+  183,
+  183,
+  183,
+  176,
+  185,
+  127,
+  179,
+  185
+ ],
+ "dagu_dipakai": 183,
+ "skala": {
+  "badan": 1.9118,
+  "kepala": 1.1596,
+  "kelopak": 0.1702
+ },
+ "mata_sel": [
+  [
+   91.7,
+   120.8
+  ],
+  [
+   187.9,
+   120.8
+  ]
+ ],
+ "mulut_sel": [
+  139.8,
+  158.7
+ ],
+ "kulit": [
+  247,
+  218,
+  197
+ ],
+ "badan": {
+  "diam": {
+   "tinggi_px": 1138,
+   "leher_y": 237.0,
+   "dx": 0
+  },
+  "tunjuk": {
+   "tinggi_px": 1138,
+   "leher_y": 237.0,
+   "dx": -1
+  },
+  "angkat": {
+   "tinggi_px": 1138,
+   "leher_y": 237.0,
+   "dx": -3
+  },
+  "lambai": {
+   "tinggi_px": 1147,
+   "leher_y": 252.9,
+   "dx": 0
+  },
+  "pinggang": {
+   "tinggi_px": 1116,
+   "leher_y": 259.0,
+   "dx": -39
+  },
+  "pelipis": {
+   "tinggi_px": 1233,
+   "leher_y": 260.5,
+   "dx": -1
+  },
+  "dagu": {
+   "tinggi_px": 1149,
+   "leher_y": 226.0,
+   "dx": -1
+  },
+  "jempol": {
+   "tinggi_px": 1149,
+   "leher_y": 226.0,
+   "dx": -1
+  },
+  "silang": {
+   "tinggi_px": 1149,
+   "leher_y": 226.0,
+   "dx": -2
+  }
+ }
+}

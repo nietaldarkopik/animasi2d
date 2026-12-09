@@ -28,6 +28,7 @@ VOICES = {
     "riska": dict(voice="id-ID-GadisNeural", rate="-6%",  pitch="-8Hz"),
     "ujang": dict(voice="id-ID-ArdiNeural",  rate="+2%",  pitch="-6Hz"),
     "devi":  dict(voice="id-ID-GadisNeural", rate="+0%",  pitch="+2Hz"),
+    "pitri": dict(voice="id-ID-GadisNeural", rate="-4%",  pitch="+6Hz"),
     "ayah":  dict(voice="id-ID-ArdiNeural",  rate="-8%",  pitch="-14Hz"),  # orang tua Uki: hanya suara (vo)
     "ibu":   dict(voice="id-ID-GadisNeural", rate="-8%",  pitch="-14Hz"),
 }

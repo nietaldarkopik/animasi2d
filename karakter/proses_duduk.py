@@ -1,6 +1,6 @@
 """Proses sheet pose duduk/jongkok + kepala sudut 3/4 & samping dari _mentah -> karakter/<nama>/duduk/.
 
-Pakai (dari folder karakter):  py -3.12 proses_duduk.py <nama> [--hijab]
+Pakai (dari folder karakter):  py -3.12 proses_duduk.py <nama> [--tanpa-hijab]   (tanpa kerudung: kepala sudut dijangkar di garis kerah)
 Keluaran di <nama>/duduk/ (kit berdiri TIDAK disentuh):
   <nama>_<jenis>_<pose>_<sudut>.png   badan RGBA terpotong rapat (jenis: kursi|sila|jongkok)
   <nama>_kepala_<sudut>_<ekspresi>.png, <nama>_kepala_<sudut>_m_<tutup|a|i|o|kedip>.png   (sudut: 34|samping)
@@ -63,6 +63,9 @@ def sheet_figs(path, n):
     al[int(H_ * .88):, int(W_ * .90):] = False      # watermark pojok kanan bawah saja
     al[int(H_ * .985):, :] = False
     a[..., 3] = np.where(al, a[..., 3], 0)
+    rr = [s for s in pk.runs(al.any(1)) if s[1] - s[0] > 0.15 * H_]   # sheet 2 baris (mulut Uki): ambil baris atas
+    if len(rr) >= 2:
+        al[rr[0][1]:, :] = False; a[rr[0][1]:, :, 3] = 0
     out = []
     for (x0, x1) in split_valley(al, n):
         seg = al[:, x0:x1].copy()
@@ -98,6 +101,90 @@ def collar_of(arr, nx, top, half=4):
     return y - miss + 1
 
 
+def front_head(base, nama):
+    """Kepala depan netral; bila berkas kit-px opak (latar putih, mis. Uki sejak 7 Des) pakai alpha dari hd/x4."""
+    im = Image.open(os.path.join(base, f'{nama}_kepala_netral.png')).convert('RGBA')
+    hdp = os.path.join(base, 'hd', 'x4', f'{nama}_kepala_netral.png')
+    if (np.asarray(im)[..., 3] > 20).mean() > 0.95 and os.path.exists(hdp):
+        im = Image.open(hdp).convert('RGBA').resize(im.size, LAN)
+    return im
+
+
+def collar_head(arr, nx, half=4):
+    """Garis kerah kepala sudut: akhir kulit leher di kolom leher; celah garis mulut/dagu (<=7% tinggi) dilompati."""
+    r, g, b = [arr[..., i].astype(int) for i in range(3)]
+    loose = (r - b > 28) & (r + g + b > 300) & (arr[..., 3] > 200)
+    ys = np.where(loose[:, max(0, nx - half):nx + half + 1].any(1))[0]
+    if len(ys) == 0: return arr.shape[0] - 1
+    gap = max(7, int(0.07 * arr.shape[0])); end = int(ys[0])
+    for y in ys[1:]:
+        if y - end > gap and end > 0.6 * arr.shape[0]: break   # mulut terbuka (kaget) memutus kolom lebih panjang di wajah
+        end = int(y)
+    return end + 1
+
+
+def neck_end(arr):
+    """(x, y) ujung bawah kulit leher pada kepala tanpa kerudung: baris kulit terbawah (>=4 px) yang tersambung ke wajah.
+    Tahan terhadap kuncir/rambut panjang yang menjuntai di bawah kepala profil."""
+    sk = skin_mask(arr); rows = np.where(sk.sum(1) >= 4)[0]
+    if len(rows) == 0: return arr.shape[1] // 2, arr.shape[0] - 1
+    gap = max(7, int(0.07 * arr.shape[0])); end = int(rows[0])
+    for y in rows[1:]:
+        if y - end > gap and end > 0.6 * (rows[-1] - rows[0]) + rows[0]: break
+        end = int(y)
+    xs = np.where(sk[max(0, end - 12):end + 1].any(0))[0]
+    return (int(xs.mean()) if len(xs) else arr.shape[1] // 2), end + 1
+
+
+def tempel_mulut(out, nama, ang, rep):
+    """Lembar mulut yang gambarnya cacat (mis. kuncir terpotong datar): kepala m_* dibuat ulang = kepala ekspresi netral (utuh)
+    + tambalan area yang berubah (mulut/mata) dari lembar mulut, digeser ke posisi wajah netral (korelasi fase, area wajah)."""
+    bn = f'{nama}_kepala_{ang}_netral.png'
+    if bn not in rep['berkas']: return
+    base = np.asarray(Image.open(os.path.join(out, bn)).convert('RGBA')).astype(np.float32)
+    src_dir = os.path.join(out, '_mulut_asli'); os.makedirs(src_dir, exist_ok=True)   # salinan lembar mulut asli (berkas di out/ ditimpa)
+    for st in ['m_tutup', 'm_a', 'm_i', 'm_o', 'm_kedip']:
+        fnm = f'{nama}_kepala_{ang}_{st}.png'
+        if fnm in rep['berkas']: Image.open(os.path.join(out, fnm)).save(os.path.join(src_dir, fnm))
+    ref_n = f'{nama}_kepala_{ang}_m_tutup.png'; ref = np.asarray(Image.open(os.path.join(src_dir, ref_n)).convert('RGBA')).astype(np.float32)
+    H = max(base.shape[0], ref.shape[0]); W = max(base.shape[1], ref.shape[1])
+    def pad(a): z = np.zeros((H, W, 4), np.float32); z[:a.shape[0], :a.shape[1]] = a; return z
+    B, R = pad(base), pad(ref)
+    def lum(a): return (a[..., :3].mean(2) * (a[..., 3] > 128))[: int(H * 0.62)]   # wajah + rambut atas
+    def offs(A, Bb):   # geseran (dy, dx) yang menempatkan Bb di atas A (korelasi fase)
+        fa, fb = np.fft.fft2(lum(A)), np.fft.fft2(lum(Bb)); cps = fa * np.conj(fb); cps /= np.abs(cps) + 1e-9
+        corr = np.fft.ifft2(cps).real; y, x = np.unravel_index(np.argmax(corr), corr.shape); hh, ww = corr.shape
+        return (y - hh if y > hh // 2 else y), (x - ww if x > ww // 2 else x)
+    def roll(a, o): return np.roll(np.roll(a, o[0], 0), o[1], 1)
+    dy, dx = offs(B, R)
+    def shift(a): return roll(a, (dy, dx))
+    R2 = shift(R)
+    for st in ['m_tutup', 'm_a', 'm_i', 'm_o', 'm_kedip']:
+        fnm = f'{nama}_kepala_{ang}_{st}.png'
+        if fnm not in rep['berkas']: continue
+        S0 = pad(np.asarray(Image.open(os.path.join(src_dir, fnm)).convert('RGBA')).astype(np.float32))
+        S = shift(roll(S0, offs(R, S0)))   # sejajarkan dulu ke m_tutup (sel Flow tidak sejajar), lalu ke wajah netral
+        if st == 'm_tutup': mask = np.zeros((H, W), np.float32)
+        else:
+            d = np.abs(S[..., :3] - R2[..., :3]).mean(2) * (S[..., 3] > 128)
+            m = (d > 28); m[int(H * 0.62):] = False
+            lab, k = label_cc(m)   # pilih komponen: mata (kedip) = di atas garis mata; mulut (a/i/o) = komponen terbawah saja
+            if k:
+                cy = [np.where(lab == i)[0].mean() for i in range(1, k + 1)]; sz = np.bincount(lab.ravel())[1:]
+                Hh = ref.shape[0]   # tinggi kepala lembar mulut (bukan kanvas pad)
+                if st == 'm_kedip': keep = [i for i in range(k) if sz[i] >= 40 and 0.25 * Hh <= cy[i] <= 0.42 * Hh]          # mata
+                else: band = [i for i in range(k) if 0.40 * Hh <= cy[i] <= 0.58 * Hh]; keep = [max(band, key=lambda i: sz[i])] if band else []   # mulut = komponen terbesar di pita wajah bawah
+                m = np.isin(lab, [i + 1 for i in keep])
+            m = m.astype(np.float32)
+            from PIL import ImageFilter
+            mi = Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(3))
+            mask = np.asarray(mi).astype(np.float32) / 255
+        o = B.copy(); o[..., :3] = B[..., :3] * (1 - mask[..., None]) + S[..., :3] * mask[..., None]
+        im = Image.fromarray(np.clip(o[:base.shape[0], :base.shape[1]], 0, 255).astype(np.uint8), 'RGBA'); im.save(os.path.join(out, fnm))
+        v = rep['berkas'][fnm]; v['ukuran'] = list(im.size); v['jangkar_leher'] = list(rep['berkas'][bn]['jangkar_leher']); v['tempel'] = [int(dx), int(dy)]
+    rep['peringatan'].append(f'{ang}: kepala mulut dibuat dari kepala netral + tambalan mulut/mata (geser {dx},{dy})')
+
+
 def main(nama, hijab=True):
     base = os.path.join(HERE, nama); M = os.path.join(base, '_mentah') + os.sep
     out = os.path.join(base, 'duduk'); os.makedirs(out, exist_ok=True)
@@ -105,17 +192,20 @@ def main(nama, hijab=True):
     # skala berdiri dari acuan (sama dengan proses_karakter)
     A = np.asarray(key(M + f'{nama}_acuan.png')); al = A[..., 3] > 128
     al[:, int(al.shape[1] * .93):] = False; al[int(al.shape[0] * .97):, :] = False
-    cols = pk.split_n(pk.runs(al.any(0)), 3)[0]; fig = al[:, cols[0]:cols[1]]; _, ay0, _, ay1 = pk.bbox(fig)
+    rs = pk.runs(al.any(0))   # acuan lama (Uki) berisi 1 figur saja: pakai figur terlebar
+    cols = pk.split_n(rs, 3)[0] if len(rs) >= 3 else max(rs, key=lambda s: s[1] - s[0])
+    fig = al[:, cols[0]:cols[1]]; _, ay0, _, ay1 = pk.bbox(fig)
     S = 1300.0 / (ay1 - ay0)
     chin_front = cj['head']['chin_y']; front_h = None
     # tinggi kepala depan (puncak -> bawah drape) di kanvas: dari berkas kepala netral
-    hf = np.asarray(Image.open(os.path.join(base, f'{nama}_kepala_netral.png')).convert('RGBA'))[..., 3] > 20
+    hf = np.asarray(front_head(base, nama))[..., 3] > 20
     ys = np.where(hf.any(1))[0]; front_h = int(ys[-1] - ys[0] + 1)
     # offset kerah: pada kit depan, berapa piksel drape kepala turun di bawah garis kerah badan (dipakai ulang untuk semua sudut)
     bd = np.asarray(Image.open(os.path.join(base, f'{nama}_badan_diam.png')).convert('RGBA'))
     colx = 400 + cj['body']['head_dx']['diam']
     top_ = int(np.where(bd[..., 3] > 128)[0].min()); collar_front = collar_of(bd, colx, top_); drape_bottom_front = int(ys[-1])
     OFF = drape_bottom_front - collar_front
+    TC_FRONT = collar_front - int(ys[0]); HIJAB = hijab
     rep = dict(skala_badan=round(S, 4), offset_kerah=OFF, tinggi_kepala_depan=front_h, berkas={}, peringatan=[], arah_hadap='kiri')
     # ---------- PENGATURAN MANUAL (arah hadap + skala) ----------
     atur_path = os.path.join(out, 'atur.json')
@@ -155,7 +245,7 @@ def main(nama, hijab=True):
         sheet_sc = RATIO[jenis] * H_STD / float(np.median(hts)) * float(ov_skala.get(fname, 1.0))
         # arah hadap: sel yang yakin menentukan suara sheet; sel ambigu mengikuti mayoritas sheet, lalu default 'kiri'
         conf = [x['hadap'] for x in info if x['hadap'] in ('kiri', 'kanan')]
-        sheet_dir = max(set(conf), key=conf.count) if conf else 'kiri'
+        sheet_dir = max(sorted(set(conf)), key=conf.count) if conf else 'kiri'   # seri -> 'kanan' < 'kiri' urut tetap (deterministik)
         for c, inf, pose, view in zip(figs, info, poses, views):
             fn = f'{nama}_{jenis}_{pose}_{view}.png' if jenis != 'jongkok' else f'{nama}_jongkok_{view}.png'
             if view == 'depan': hd_final, src = 'depan', 'sel depan'
@@ -180,6 +270,11 @@ def main(nama, hijab=True):
         if not os.path.exists(p): rep['peringatan'].append(f'{fname}: tidak ada (dilewati)'); continue
         figs = sheet_figs(p, 5)
         hs = [f['img'].shape[0] for f in figs]; FH = front_h / float(np.median(hs))
+        if not HIJAB:   # tanpa kerudung: skala = puncak rambut -> garis kerah, disamakan dengan rakitan depan
+            def tc(c):
+                top_ = int(np.where(c[..., 3] > 128)[0].min()); return neck_end(c)[1] - top_
+            FH = TC_FRONT / float(np.median([tc(f['img']) for f in figs]))
+        FH *= float(atur.get('skala_kepala', 1.0))
         for fg, nm in zip(figs, names):
             c = fg['img']; ska = skin_mask(c); aa = c[..., 3] > 128
             if ska.sum() > 50:
@@ -197,8 +292,21 @@ def main(nama, hijab=True):
             band = arr[min(arr.shape[0] - 1, chin + 8):min(arr.shape[0], chin + 40), :, 3] > 128
             xs = np.where(band.any(0))[0]; ax = int(xs.mean()) if len(xs) else arr.shape[1] // 2
             ay = arr.shape[0] - 1 - OFF
+            if not HIJAB:   # jangkar = titik akhir kulit leher (garis kerah) kepala sudut, cocok dengan garis kerah badan
+                ax, ay = neck_end(arr)
             fn = f'{nama}_kepala_{ang}_{nm}.png'; im.save(os.path.join(out, fn))
             rep['berkas'][fn] = dict(tipe='kepala', sudut=ang, ukuran=list(im.size), dagu_y=chin, jangkar_leher=[ax, ay], skala=round(FH, 4), hadap_asli=hd, dicermin=bool(mirrored), hadap='kiri')
+    for ang in atur.get('mulut_tempel', []):
+        tempel_mulut(out, nama, ang, rep)
+    if not hijab:   # jangkar menyimpang (>4% dari median sheet yang sama) -> pakai median: kepala tidak naik-turun saat ditukar
+        for fname, ang, names in HEAD_SHEETS:
+            ks = [f'{nama}_kepala_{ang}_{nm}.png' for nm in names if f'{nama}_kepala_{ang}_{nm}.png' in rep['berkas']]
+            if len(ks) < 3: continue
+            med = float(np.median([rep['berkas'][k]['jangkar_leher'][1] for k in ks]))
+            for k in ks:
+                v = rep['berkas'][k]
+                if abs(v['jangkar_leher'][1] - med) > 0.04 * v["ukuran"][1]:
+                    rep['peringatan'].append(f"{k}: jangkar leher y {v['jangkar_leher'][1]} -> median {int(med)}"); v['jangkar_leher'][1] = int(med)
     rep['kepala_depan'] = dict(jangkar_leher=[200, drape_bottom_front - OFF], ukuran=[400, 400])
     json.dump(rep, open(os.path.join(out, 'duduk.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     if not os.path.exists(atur_path):
@@ -212,7 +320,7 @@ def main(nama, hijab=True):
         b = Image.open(os.path.join(out, fn)).convert('RGBA')
         ang = v['sudut']
         if ang == 'depan':
-            hd = Image.open(os.path.join(base, f'{nama}_kepala_netral.png')).convert('RGBA'); hax, hay = rep['kepala_depan']['jangkar_leher']
+            hd = front_head(base, nama); hax, hay = rep['kepala_depan']['jangkar_leher']
         else:
             hn = f'{nama}_kepala_{ang}_netral.png'
             if hn not in rep['berkas']: continue
@@ -247,4 +355,4 @@ def main(nama, hijab=True):
 if __name__ == '__main__':
     a = sys.argv[1:]
     if not a: sys.exit(__doc__)
-    main(a[0], '--hijab' in a or True)
+    main(a[0], '--tanpa-hijab' not in a)

@@ -32,6 +32,18 @@ def runs(mask, minlen=6, gap=6):
     return res
 
 
+def split_valley(mask, n, x0=0, x1=None):
+    """Cadangan bila sel saling menyentuh (mis. rambut kuncir panjang): potong di lembah kolom tertipis dekat batas W/n."""
+    x1 = mask.shape[1] if x1 is None else x1; w = x1 - x0
+    dens = mask[:, x0:x1].sum(0).astype(float); k = np.ones(15) / 15; dens = np.convolve(dens, k, 'same')
+    cuts = [0]
+    for i in range(1, n):
+        c = int(w * i / n); r = int(w / n * 0.25); lo, hi = max(cuts[-1] + 1, c - r), min(w - 1, c + r)
+        cuts.append(int(lo + np.argmin(dens[lo:hi])))
+    cuts.append(w)
+    return [(x0 + cuts[i], x0 + cuts[i + 1]) for i in range(n)]
+
+
 def split_n(spans, n):
     """Gabung/pecah span supaya tepat n kelompok (gabung yang jaraknya terkecil)."""
     spans = list(spans)
@@ -83,8 +95,12 @@ def main(nama, ref='uki', hijab=False, groups='ABC'):
     rows = split_n(runs(ha.any(1), minlen=40, gap=20), 2)
     cells = []
     for (y0, y1) in rows:
-        for (x0, x1) in split_n(runs(ha[y0:y1].any(0), minlen=40, gap=10), 5): cells.append((x0, y0, x1, y1))
-    heads = []; chins = []
+        sp = runs(ha[y0:y1].any(0), minlen=40, gap=10)
+        if len(sp) < 5:
+            rep['peringatan'].append(f'kepala baris y={y0}: sel menyentuh ({len(sp)} terdeteksi), dipisah di lembah rambut; cek prev_kepala.jpg')
+            sp = split_valley(ha[y0:y1], 5)
+        for (x0, x1) in split_n(sp, 5): cells.append((x0, y0, x1, y1))
+    heads = []; chins = []; n_skin = 0
     for (x0, y0, x1, y1) in cells:
         cell = np.asarray(H.crop((x0 - 4, y0 - 4, x1 + 4, y1 + 4))).copy(); a = cell[..., 3] > 128
         bx0, by0, bx1, by1 = bbox(a); arr = cell[by0:by1, bx0:bx1].copy()
@@ -95,7 +111,18 @@ def main(nama, ref='uki', hijab=False, groups='ABC'):
             ok = np.where(rc > 0.20 * arr.shape[1])[0]; ok = ok[ok < 0.8 * arr.shape[0]]
             chins.append(int(ok.max()) if len(ok) else int(0.6 * arr.shape[0]))
         else:
-            chins.append(neck_row(arr[..., 3] > 128, 0.62, 0.95))
+            c_sil = neck_row(arr[..., 3] > 128, 0.62, 0.95)
+            # rambut panjang/kuncir: siluet tersempit jatuh di ujung rambut, jadi ukur dagu dari lebar kulit
+            r_, g_, b_ = [arr[..., i].astype(int) for i in range(3)]
+            skin = (r_ - b_ > 25) & (r_ + g_ + b_ > 450) & (arr[..., 3] > 200); sw = np.convolve(skin.sum(1).astype(float), np.ones(5) / 5, 'same')
+            if sw.max() > 0:
+                rm = int(np.argmax(sw)); low = np.where(sw[rm:] < 0.55 * sw.max())[0]
+                c_skin = int(rm + low[0]) + 8 if len(low) else c_sil
+                if c_skin < 0.75 * c_sil: n_skin += 1
+                chins.append(c_skin if c_skin < 0.75 * c_sil else c_sil)
+            else: chins.append(c_sil)
+    uncut = (not hijab) and n_skin > len(cells) // 2  # rambut panjang: kepala dipakai UTUH (leher+kerah ikut), tidak dipotong di dagu
+    if uncut: rep['peringatan'].append('kepala dipakai utuh (rambut panjang): leher dan kerah dari sheet ikut, tidak dipotong di dagu')
     chin = int(np.median(chins)); rep['dagu_sel'] = [int(c) for c in chins]; rep['dagu_dipakai'] = chin
     SH = np.median([h.shape[0] for h in heads])  # tinggi sel kepala (rambut -> bawah leher)
     if hijab: FH = S * head_h_acu / float(np.median([h.shape[0] for h in heads]))
@@ -116,11 +143,14 @@ def main(nama, ref='uki', hijab=False, groups='ABC'):
             lo, hi = max(0, est - 10), min(h, est + 11); col = np.where(dark[lo:hi, x])[0]
             yj[x] = lo + col.max() if (len(col) and abs(x - cx) <= half) else est
         yj = np.convolve(np.pad(yj, 3, mode='edge'), np.ones(7) / 7, mode='valid')
-        keep = (yy <= yj[None, :] + 2.5) if not hijab else np.ones((h, w), bool)
+        keep = (yy <= yj[None, :] + 2.5) if not (hijab or uncut) else np.ones((h, w), bool)
+        if not (hijab or uncut):  # potong hanya di area leher; rambut panjang/kuncir di luar lebar wajah dibiarkan menjuntai
+            hair = (lum < 110) & ((rgb[..., 0] - rgb[..., 2]) < 40)  # rambut netral gelap; bukan kerah merah/putih
+            keep |= (np.abs(np.arange(w) - cx) > half * 0.95)[None, :] & hair
         al_ = Image.fromarray((arr[..., 3] * keep).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.7))
         arr[..., 3] = np.where(keep, arr[..., 3], 0).astype(np.uint8)
         hd = Image.fromarray(arr, 'RGBA').resize((max(1, round(w * FH)), max(1, round(h * FH))), LAN)
-        can = Image.new('RGBA', (400, 400), (0, 0, 0, 0)); can.alpha_composite(hd, (round(200 - cx * FH), HAIR_TOP))
+        can = Image.new('RGBA', (400, 500), (0, 0, 0, 0)); can.alpha_composite(hd, (round(200 - cx * FH), HAIR_TOP))
         can.save(f'{nama}_kepala_{NAMES[k]}.png'); info_h[NAMES[k]] = dict(cx=round(cx, 1), w=w, h=h)
     # mata & mulut dari kepala netral (dalam piksel bbox sel)
     n0 = heads[0]; h0, w0 = n0.shape[:2]; cx0 = info_h['netral']['cx']
@@ -185,7 +215,7 @@ def main(nama, ref='uki', hijab=False, groups='ABC'):
     (ly0, ly1), = split_n(runs(la.any(1), minlen=20, gap=20), 1); lcs = split_n(runs(la[ly0:ly1].any(0), minlen=20, gap=20), 2)
     K_L = FH * (np.mean([c[1] - c[0] for c in lcs]) / (2 * 0.0))  if False else None
     eye_dx = abs(eyes[1][0] - eyes[0][0]); lid_w = np.mean([c[1] - c[0] for c in lcs])
-    kel = Image.new('RGBA', (400, 400), (0, 0, 0, 0))
+    kel = Image.new('RGBA', (400, 500), (0, 0, 0, 0))
     # skala: jarak antar kelopak di lembar ~ jarak mata di sel (diukur dari pusat ke pusat)
     pitch_sheet = (lcs[1][0] + lcs[1][1]) / 2 - (lcs[0][0] + lcs[0][1]) / 2
     K_L = (eye_dx * FH) / pitch_sheet if pitch_sheet > 0 else 0.18
@@ -203,7 +233,11 @@ def main(nama, ref='uki', hijab=False, groups='ABC'):
     for g in groups:
         B = np.asarray(key(M + f'{nama}_badan_{g}.png')).copy(); B[int(B.shape[0] * 0.985):, :, 3] = 0
         ba = B[..., 3] > 128; ba[:, int(ba.shape[1] * 0.93):] = False; B[..., 3] = np.where(ba, B[..., 3], 0)
-        bcols = split_n(runs(ba.any(0), minlen=20, gap=40), 3)
+        bsp = runs(ba.any(0), minlen=20, gap=40)
+        if 0 < len(bsp) < 3:
+            rep['peringatan'].append(f'badan_{g}: pose menyentuh ({len(bsp)} terdeteksi), dipisah di lembah; cek prev_badan.jpg')
+            bsp = split_valley(ba, 3, bsp[0][0], bsp[-1][1])
+        bcols = split_n(bsp, 3)
         for pose, (x0, x1) in zip(POSES[g], bcols):
             sub = B[:, max(0, x0 - 6):x1 + 6]; sa = sub[..., 3] > 128
             bx0, by0, bx1, by1 = bbox(sa); crop = Image.fromarray(sub[by0:by1, bx0:bx1], 'RGBA')
@@ -237,17 +271,17 @@ def main(nama, ref='uki', hijab=False, groups='ABC'):
     def comp(pose, expr='netral', mouth=None, blink=False):
         b = Image.open(f'{nama}_badan_{pose}.png').convert('RGBA'); h = Image.open(f'{nama}_kepala_{expr}.png').convert('RGBA')
         can = Image.new('RGBA', (800, 1400), BG); can.alpha_composite(b)
-        hc = Image.new('RGBA', (400, 400), (0, 0, 0, 0)); hc.alpha_composite(h)
+        hc = Image.new('RGBA', (400, 500), (0, 0, 0, 0)); hc.alpha_composite(h)
         if mouth: hc.alpha_composite(Image.open(f'{nama}_mulut_{mouth}.png').convert('RGBA'), tuple(cj['mouth']['paste_on_head_topleft']))
         if blink: hc.alpha_composite(Image.open(f'{nama}_kelopak.png').convert('RGBA'))
         can.alpha_composite(hc, (200 + head_dx[pose], 0)); return can
     ps = list(head_dx); sheet = Image.new('RGB', (800 * 5, 1400 * 2), BG[:3])
     for i, p in enumerate(ps): sheet.paste(comp(p).convert('RGB'), ((i % 5) * 800, (i // 5) * 1400))
     sheet.resize((1500, 1050)).save(P + 'prev_badan.jpg', quality=90)
-    hs = Image.new('RGB', (2000, 800), BG[:3])
+    hs = Image.new('RGB', (2000, 1000), BG[:3])
     for i, e in enumerate(NAMES):
-        c = Image.new('RGBA', (400, 400), BG); c.alpha_composite(Image.open(f'{nama}_kepala_{e}.png').convert('RGBA')); hs.paste(c.convert('RGB'), ((i % 5) * 400, (i // 5) * 400))
-    hs.resize((1500, 600)).save(P + 'prev_kepala.jpg', quality=90)
+        c = Image.new('RGBA', (400, 500), BG); c.alpha_composite(Image.open(f'{nama}_kepala_{e}.png').convert('RGBA')); hs.paste(c.convert('RGB'), ((i % 5) * 400, (i // 5) * 500))
+    hs.resize((1500, 750)).save(P + 'prev_kepala.jpg', quality=90)
     fs = Image.new('RGB', (7 * 300, 300), BG[:3])
     for i, (m, bl) in enumerate([(None, False), ('a', False), ('i', False), ('u', False), ('e', False), ('o', False), (None, True)]):
         c = comp('diam', 'netral', m, bl).crop((200, 0, 600, 400)); fs.paste(c.crop((50, 50, 350, 350)).convert('RGB'), (i * 300, 0))
