@@ -1,0 +1,11 @@
+# Belum Monetisasi, Sudah Takut Kehilangan — hasil
+- Video: out/belum-monetisasi/Belum-Monetisasi-Sudah-Takut-Kehilangan.mp4 (1080x1920, 30 fps, 64.5 s, -15.0 LUFS)
+- Diunggah: Logika Uki (dulu Coret Cuan; ClipWize akun 21 masih bernama "Coret Cuan"), clip_id 2398, video LOiO8NQG57Q, tayang 2026-12-08 21:31 WIB
+- URL: https://www.youtube.com/shorts/LOiO8NQG57Q
+- Premis + twist (log anti-template): drama 2 tokoh reflektif, Uki takut demonetisasi sebelum monetisasi; Pitri bertanya "uang atau dihargai?"; tanpa twist/pengorbanan; penutup ringan "bolos produksi".
+- Naskah: naskah/belum-monetisasi.json (gue/lo, 114 kata). Suara ClipWize: Uki=Puck, Pitri=Sulafat (baru). Level per baris disamakan -20 dB RMS.
+- Build: py -3.12 film/build.py (GAP default + pause emosional). Project film/monet3d (salinan duduk3d): spot teras di HALAMAN (lantai plinth y 0.5, z 9.35), duduk sila 34.
+- Musik music.py (sparse/swell/resolve), SFX monet_sfx.py, mix.py --ratio 0.25 (musik -12 dB, sfx -20 dB vs suara).
+- Thumbnail: thumbnail_vertikal.jpg, thumbnail_16x9.jpg (monet_thumb.py) — pasang manual di aplikasi YouTube.
+- Revisi 1: kepala duduk Uki x0.9 (atur.json skala_kepala), kepala bicara 3/4 Pitri = kepala netral + tambalan mulut/mata (kuncir utuh); render ulang + thumbnail ulang.
+- Catatan: kepala 3/4 Uki sementara dari lembar mulut saja (lembar kepala34 berkacamata kawat) -> ekspresi sedih Uki di 3/4 tampil netral. Regenerasi uki_lembar_kepala34 + uki_lembar_mulut_samping.

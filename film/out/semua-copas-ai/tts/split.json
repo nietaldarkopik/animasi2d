@@ -1,0 +1,108 @@
+{
+ "Arum": [
+  {
+   "i": 0,
+   "dur": 1.82,
+   "exp": 1.82,
+   "text": "Minta AI benerin aja deh."
+  }
+ ],
+ "Pitri": [
+  {
+   "i": 0,
+   "dur": 2.72,
+   "exp": 2.59,
+   "text": "Besok pagi udah dikumpulin lho."
+  },
+  {
+   "i": 1,
+   "dur": 2.96,
+   "exp": 2.82,
+   "text": "Lho. Mulainya dari satu, angka 80 hilang."
+  },
+  {
+   "i": 2,
+   "dur": 6.78,
+   "exp": 8.46,
+   "text": "Next kita bahas masalah IT apa lagi nih? Tulis di komentar ya. Jangan lupa subscribe buat video terbaru lainnya!"
+  }
+ ],
+ "Riska": [
+  {
+   "i": 0,
+   "dur": 1.79,
+   "exp": 2.16,
+   "text": "Punya gue juga 55."
+  },
+  {
+   "i": 1,
+   "dur": 4.36,
+   "exp": 6.47,
+   "text": "Ki. Ngapain ngetik manual? Udah ketinggalan zaman."
+  },
+  {
+   "i": 2,
+   "dur": 4.88,
+   "exp": 4.31,
+   "text": "Udah. Malah error merah semua."
+  },
+  {
+   "i": 3,
+   "dur": 1.94,
+   "exp": 2.16,
+   "text": "75! Ki. Ajarin dong."
+  }
+ ],
+ "Seni": [
+  {
+   "i": 0,
+   "dur": 4.53,
+   "exp": 6.22,
+   "text": "Kok semuanya 55? Padahal gue copas dari AI."
+  },
+  {
+   "i": 1,
+   "dur": 4.22,
+   "exp": 3.83,
+   "text": "Totalnya 300, dibagi empat, 75."
+  },
+  {
+   "i": 2,
+   "dur": 1.5,
+   "exp": 1.91,
+   "text": "Yang 80 kemana?"
+  }
+ ],
+ "Uki": [
+  {
+   "i": 0,
+   "dur": 2.9,
+   "exp": 4.02,
+   "text": "Bentar. Nilainya 80, 70, 90, 60. Rata-ratanya berapa?"
+  },
+  {
+   "i": 1,
+   "dur": 4.44,
+   "exp": 4.94,
+   "text": "Nah. Hitungan bener 75, program bilang 55. Ada yang kelewat."
+  },
+  {
+   "i": 2,
+   "dur": 5.28,
+   "exp": 6.18,
+   "text": "Cek sendiri. Taruh print di dalam loop, cetak indeks sama nilainya."
+  },
+  {
+   "i": 3,
+   "dur": 9.42,
+   "exp": 8.96,
+   "text": "Indeks mulai dari nol. Range-nya dari satu, jadi nilai pertama kelewat. Ganti jadi nol."
+  },
+  {
+   "i": 4,
+   "dur": 3.12,
+   "exp": 3.4,
+   "text": "Tadi katanya ketinggalan zaman."
+  }
+ ]
+}

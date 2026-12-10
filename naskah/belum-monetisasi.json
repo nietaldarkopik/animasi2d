@@ -1,0 +1,236 @@
+{
+ "title": "Belum Monetisasi, Sudah Takut Kehilangan",
+ "format": "vertical",
+ "hook": "Uki belum monetisasi, tapi sudah takut kehilangan. Pitri cuma nanya satu hal yang bikin dia jujur.",
+ "scenes": [
+  {
+   "name": "Takut",
+   "location": "Teras sekolah (lantai), sore",
+   "time": "sore",
+   "mood": "sparse",
+   "cut": true,
+   "cast": [
+    {
+     "who": "Uki",
+     "x": 0.4,
+     "face": "right",
+     "stance": "sila",
+     "view": "34"
+    },
+    {
+     "who": "Pitri",
+     "x": 0.6,
+     "face": "left",
+     "stance": "sila",
+     "view": "34"
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Uki",
+     "text": "Pit. Kayaknya gue salah pilih jalan deh.",
+     "shot": "cu:Uki",
+     "emotion": "sedih",
+     "pose": "sila_condong",
+     "pause": 0.7
+    },
+    {
+     "who": "Pitri",
+     "text": "Kenapa emang?",
+     "shot": "two",
+     "emotion": "netral",
+     "pose": "sila_tegak"
+    },
+    {
+     "who": "Uki",
+     "text": "Monetisasi aja belum. Sekarang channel yang subscribernya ribuan aja banyak yang kena demonetisasi.",
+     "shot": "insert:hp_feed",
+     "emotion": "sedih",
+     "pose": "sila_condong",
+     "react": {
+      "Pitri": "sedih"
+     },
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "name": "Curhat",
+   "location": "Teras sekolah (lantai), sore",
+   "time": "sore",
+   "mood": "sparse",
+   "cut": true,
+   "cast": [
+    {
+     "who": "Uki",
+     "x": 0.4,
+     "face": "right",
+     "stance": "sila",
+     "view": "34"
+    },
+    {
+     "who": "Pitri",
+     "x": 0.6,
+     "face": "left",
+     "stance": "sila",
+     "view": "34"
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Uki",
+     "text": "Kadang gue mikir mending berhenti aja. Buat apa bikin video terus kalau masa depannya nggak jelas?",
+     "shot": "two",
+     "emotion": "sedih",
+     "pose": "sila_condong",
+     "pause": 0.5
+    },
+    {
+     "who": "Pitri",
+     "text": "Lo sedih karena belum dapet duit? Atau karena takut usaha lo nggak dihargain?",
+     "shot": "mcu:Pitri",
+     "emotion": "netral",
+     "pose": "sila_tegak"
+    },
+    {
+     "beat": 1.5,
+     "shot": "cu:Uki",
+     "set": {
+      "Uki": {
+       "expr": "sedih"
+      }
+     }
+    },
+    {
+     "who": "Uki",
+     "text": "Kayaknya dua-duanya sih.",
+     "shot": "cu:Uki",
+     "emotion": "sedih",
+     "pose": "sila_condong",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "name": "Jawaban",
+   "location": "Teras sekolah (lantai), sore",
+   "time": "senja",
+   "mood": "swell",
+   "cut": true,
+   "cast": [
+    {
+     "who": "Uki",
+     "x": 0.4,
+     "face": "right",
+     "stance": "sila",
+     "view": "34"
+    },
+    {
+     "who": "Pitri",
+     "x": 0.6,
+     "face": "left",
+     "stance": "sila",
+     "view": "34"
+    }
+   ],
+   "dialog": [
+    {
+     "beat": 1.2,
+     "shot": "insert:langit",
+     "set": {
+      "Pitri": {
+       "expr": "netral"
+      }
+     }
+    },
+    {
+     "who": "Pitri",
+     "text": "Ki. Emang nggak ada yang bisa jamin channel kita bakal berhasil.",
+     "shot": "insert:langit",
+     "emotion": "netral",
+     "pose": "sila_santai"
+    },
+    {
+     "who": "Uki",
+     "text": "Terus?",
+     "shot": "cu:Uki",
+     "emotion": "sedih",
+     "pose": "sila_condong"
+    },
+    {
+     "who": "Pitri",
+     "text": "Tapi kalau lo berhenti sekarang gara-gara takut gagal, lo nggak bakal pernah tahu sejauh apa lo bisa jalan.",
+     "shot": "mcu:Pitri",
+     "emotion": "netral",
+     "pose": "sila_tegak",
+     "react": {
+      "Uki": "netral"
+     },
+     "pause": 0.9
+    }
+   ]
+  },
+  {
+   "name": "Lanjut",
+   "location": "Teras sekolah (lantai), senja",
+   "time": "senja",
+   "mood": "resolve",
+   "cut": true,
+   "cast": [
+    {
+     "who": "Uki",
+     "x": 0.4,
+     "face": "right",
+     "stance": "sila",
+     "view": "34"
+    },
+    {
+     "who": "Pitri",
+     "x": 0.6,
+     "face": "left",
+     "stance": "sila",
+     "view": "34"
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Uki",
+     "text": "Jadi... lanjut aja nih?",
+     "shot": "insert:hp_channel",
+     "emotion": "netral",
+     "pose": "sila_tegak",
+     "pause": 0.5
+    },
+    {
+     "who": "Pitri",
+     "text": "Lanjut. Tapi jangan cuma ngejar monetisasi. Bikin sesuatu yang emang layak ditonton orang.",
+     "shot": "mcu:Pitri",
+     "emotion": "senang",
+     "pose": "sila_tegak"
+    },
+    {
+     "who": "Uki",
+     "text": "Besok kita bikin video lagi ya?",
+     "shot": "insert:hp_kunci",
+     "emotion": "netral",
+     "pose": "sila_tegak"
+    },
+    {
+     "who": "Pitri",
+     "text": "Emang hari ini lo mau bolos produksi?",
+     "shot": "two",
+     "emotion": "sinis",
+     "pose": "sila_santai",
+     "react": {
+      "Uki": "senang"
+     }
+    },
+    {
+     "beat": 4.0,
+     "shot": "wide",
+     "endcard": "Jangan biarkan ketakutan akan kegagalan membuatmu menyerah sebelum kesempatan datang.\n\nLo pernah hampir berhenti bikin sesuatu? Apa yang bikin lo lanjut?"
+    }
+   ]
+  }
+ ]
+}

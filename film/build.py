@@ -31,6 +31,8 @@ VOICES = {
     "pitri": dict(voice="id-ID-GadisNeural", rate="-4%",  pitch="+6Hz"),
     "ayah":  dict(voice="id-ID-ArdiNeural",  rate="-8%",  pitch="-14Hz"),  # orang tua Uki: hanya suara (vo)
     "ibu":   dict(voice="id-ID-GadisNeural", rate="-8%",  pitch="-14Hz"),
+    "penguji": dict(voice="id-ID-ArdiNeural", rate="-2%", pitch="-4Hz"),
+    "pak danu": dict(voice="id-ID-ArdiNeural", rate="-4%", pitch="-8Hz"),
 }
 EXPR_ALIAS = {"serius": "netral", "tertawa": "senang", "teriak": "marah"}
 VALID_EXPR = {"netral", "senang", "kaget", "sinis", "sedih", "marah", "bingung", "mengantuk", "sombong", "malu"}

@@ -1,0 +1,84 @@
+{
+ "pitri": [
+  {
+   "i": 0,
+   "dur": 0.83,
+   "exp": 1.16,
+   "text": "Kenapa emang?"
+  },
+  {
+   "i": 1,
+   "dur": 4.98,
+   "exp": 6.02,
+   "text": "Lo sedih karena belum dapet duit? Atau karena takut usaha lo nggak dihargain?"
+  },
+  {
+   "i": 2,
+   "dur": 4.23,
+   "exp": 4.63,
+   "text": "Ki. Emang nggak ada yang bisa jamin channel kita bakal berhasil."
+  },
+  {
+   "i": 3,
+   "dur": 6.34,
+   "exp": 8.34,
+   "text": "Tapi kalau lo berhenti sekarang gara-gara takut gagal, lo nggak bakal pernah tahu sejauh apa lo bisa jalan."
+  },
+  {
+   "i": 4,
+   "dur": 6.71,
+   "exp": 6.95,
+   "text": "Lanjut. Tapi jangan cuma ngejar monetisasi. Bikin sesuatu yang emang layak ditonton orang."
+  },
+  {
+   "i": 5,
+   "dur": 2.23,
+   "exp": 3.01,
+   "text": "Emang hari ini lo mau bolos produksi?"
+  }
+ ],
+ "uki": [
+  {
+   "i": 0,
+   "dur": 3.88,
+   "exp": 3.42,
+   "text": "Pit. Kayaknya gue salah pilih jalan deh."
+  },
+  {
+   "i": 1,
+   "dur": 6.5,
+   "exp": 9.7,
+   "text": "Monetisasi aja belum. Sekarang channel yang subscribernya ribuan aja banyak yang kena demonetisasi."
+  },
+  {
+   "i": 2,
+   "dur": 6.11,
+   "exp": 8.84,
+   "text": "Kadang gue mikir mending berhenti aja. Buat apa bikin video terus kalau masa depannya nggak jelas?"
+  },
+  {
+   "i": 3,
+   "dur": 1.19,
+   "exp": 2.0,
+   "text": "Kayaknya dua-duanya sih."
+  },
+  {
+   "i": 4,
+   "dur": 0.28,
+   "exp": 0.57,
+   "text": "Terus?"
+  },
+  {
+   "i": 5,
+   "dur": 1.73,
+   "exp": 2.0,
+   "text": "Jadi... lanjut aja nih?"
+  },
+  {
+   "i": 6,
+   "dur": 1.71,
+   "exp": 3.14,
+   "text": "Besok kita bikin video lagi ya?"
+  }
+ ]
+}

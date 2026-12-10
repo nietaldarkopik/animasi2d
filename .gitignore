@@ -23,6 +23,7 @@ backend/storage/framework/testing/
 .idea/
 Thumbs.db
 .DS_Store
+.claude/
 
 # generated exports & output
 daily_output/
@@ -38,3 +39,4 @@ __pycache__/
 film/*/frames/
 film/*/stills/
 film/*/node_modules/
+film/cache/

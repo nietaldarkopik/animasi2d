@@ -1,0 +1,164 @@
+{
+ "title": "Semua Copas Kode AI, Cuma Satu yang Tahu Salahnya",
+ "format": "vertical",
+ "hook": "Semua layar bilang rata-rata 55. Padahal hitungan manual 75.",
+ "scenes": [
+  {
+   "name": "Lab",
+   "location": "Lab komputer",
+   "time": "siang",
+   "mood": "flow",
+   "cut": true,
+   "cast": [
+    {
+     "who": "Uki",
+     "x": 0.16,
+     "face": "right"
+    },
+    {
+     "who": "Riska",
+     "x": 0.33,
+     "face": "right"
+    },
+    {
+     "who": "Pitri",
+     "x": 0.5,
+     "face": "left"
+    },
+    {
+     "who": "Seni",
+     "x": 0.67,
+     "face": "left"
+    },
+    {
+     "who": "Arum",
+     "x": 0.84,
+     "face": "left"
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Seni",
+     "text": "Kok semuanya 55? Padahal gue copas dari AI.",
+     "shot": "insert:kode",
+     "emotion": "bingung",
+     "pose": "diam"
+    },
+    {
+     "who": "Riska",
+     "text": "Punya gue juga 55.",
+     "shot": "wide",
+     "emotion": "kaget",
+     "pose": "diam",
+     "react": {
+      "Seni": "bingung"
+     }
+    },
+    {
+     "who": "Pitri",
+     "text": "Besok pagi udah dikumpulin lho.",
+     "shot": "mcu:Pitri",
+     "emotion": "kaget",
+     "pose": "diam"
+    },
+    {
+     "who": "Riska",
+     "text": "Ki. Ngapain ngetik manual? Udah ketinggalan zaman.",
+     "shot": "mcu:Riska",
+     "emotion": "sinis",
+     "pose": "diam",
+     "react": {
+      "Uki": "netral"
+     }
+    },
+    {
+     "who": "Uki",
+     "text": "Bentar. Nilainya 80, 70, 90, 60. Rata-ratanya berapa?",
+     "shot": "cu:Uki",
+     "emotion": "bingung",
+     "pose": "tunjuk"
+    },
+    {
+     "who": "Seni",
+     "text": "Totalnya 300, dibagi empat, 75.",
+     "shot": "mcu:Seni",
+     "emotion": "bingung",
+     "pose": "diam"
+    },
+    {
+     "who": "Uki",
+     "text": "Nah. Hitungan bener 75, program bilang 55. Ada yang kelewat.",
+     "shot": "mcu:Uki",
+     "emotion": "senang",
+     "pose": "jempol",
+     "callout": "1 · Hitung manual dulu|jawaban benar: 75"
+    },
+    {
+     "who": "Arum",
+     "text": "Minta AI benerin aja deh.",
+     "shot": "mcu:Arum",
+     "emotion": "netral",
+     "pose": "diam"
+    },
+    {
+     "who": "Riska",
+     "text": "Udah. Malah error merah semua.",
+     "shot": "mcu:Riska",
+     "emotion": "kaget",
+     "pose": "diam"
+    },
+    {
+     "who": "Uki",
+     "text": "Cek sendiri. Taruh print di dalam loop, cetak indeks sama nilainya.",
+     "shot": "insert:kode",
+     "emotion": "netral",
+     "pose": "diam",
+     "callout": "2 · print di dalam loop|cetak indeks dan nilainya"
+    },
+    {
+     "who": "Pitri",
+     "text": "Lho. Mulainya dari satu, angka 80 hilang.",
+     "shot": "insert:kode",
+     "emotion": "kaget",
+     "pose": "diam"
+    },
+    {
+     "who": "Seni",
+     "text": "Yang 80 kemana?",
+     "shot": "mcu:Seni",
+     "emotion": "kaget",
+     "pose": "diam"
+    },
+    {
+     "who": "Uki",
+     "text": "Indeks mulai dari nol. Range-nya dari satu, jadi nilai pertama kelewat. Ganti jadi nol.",
+     "shot": "insert:kode",
+     "emotion": "senang",
+     "pose": "diam",
+     "callout": "3 · Indeks mulai dari 0|range(0, len(nilai))"
+    },
+    {
+     "who": "Riska",
+     "text": "75! Ki. Ajarin dong.",
+     "shot": "two:Riska,Uki",
+     "emotion": "senang",
+     "pose": "diam"
+    },
+    {
+     "who": "Uki",
+     "text": "Tadi katanya ketinggalan zaman.",
+     "shot": "cu:Uki",
+     "emotion": "sinis",
+     "pose": "diam"
+    },
+    {
+     "who": "Pitri",
+     "text": "Next kita bahas masalah IT apa lagi nih? Tulis di komentar ya. Jangan lupa subscribe buat video terbaru lainnya!",
+     "shot": "mcu:Pitri",
+     "emotion": "senang",
+     "pose": "jempol"
+    }
+   ]
+  }
+ ]
+}

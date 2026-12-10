@@ -1,0 +1,240 @@
+{
+  "title": "Episode 1: Ujian Masuk SMK Informatika",
+  "format": "horizontal",
+  "hook": "Uki ujian praktek komputer di SMK. Pas lagi tegang-tegangnya, komputernya mati mendadak!",
+  "scenes": [
+    {
+      "name": "Rumah Uki Pagi",
+      "location": "Rumah Uki",
+      "time": "pagi",
+      "mood": "gentle",
+      "cut": true,
+      "cast": [
+        {
+          "who": "Uki",
+          "x": 0.35,
+          "face": "right"
+        }
+      ],
+      "dialog": [
+        {
+          "who": "Uki",
+          "text": "Bu. Uki berangkat ujian SMK dulu ya.",
+          "shot": "mcu:Uki",
+          "emotion": "bingung",
+          "pose": "diam"
+        },
+        {
+          "who": "Ibu",
+          "vo": true,
+          "text": "Fokus ya, Nak. Kerjain yang tenang. Jangan nekat sok tau.",
+          "shot": "mcu:Uki",
+          "emotion": "netral",
+          "react": {
+            "Uki": "netral"
+          }
+        },
+        {
+          "who": "Uki",
+          "text": "Siap, Bu. Pokoknya Uki harus masuk Jurusan Komputer!",
+          "shot": "cu:Uki",
+          "emotion": "senang",
+          "pose": "jempol"
+        }
+      ]
+    },
+    {
+      "name": "Lab Ujian",
+      "location": "Lab Komputer SMK",
+      "time": "siang",
+      "mood": "flow",
+      "cut": true,
+      "card": "Lab Komputer SMK",
+      "cast": [
+        {
+          "who": "Uki",
+          "x": 0.4,
+          "face": "right"
+        }
+      ],
+      "dialog": [
+        {
+          "who": "Uki",
+          "text": "Soal nomor satu. Rakit komponen terus nyalain sistem.",
+          "shot": "mcu:Uki",
+          "emotion": "netral",
+          "pose": "tunjuk"
+        },
+        {
+          "who": "Uki",
+          "text": "Gampang ini mah. RAM udah pasang, kabel motherboard udah.",
+          "shot": "mcu:Uki",
+          "emotion": "senang",
+          "pose": "diam"
+        },
+        {
+          "who": "Uki",
+          "text": "Sekarang pencet tombol power...",
+          "shot": "cu:Uki",
+          "emotion": "netral"
+        },
+        {
+          "who": "Uki",
+          "text": "Lah. Kok nggak nyala sih? Kipasnya juga diem.",
+          "shot": "cu:Uki",
+          "emotion": "kaget",
+          "pose": "pelipis"
+        },
+        {
+          "who": "Penguji",
+          "vo": true,
+          "text": "Waktu tinggal tiga menit lagi ya.",
+          "shot": "cu:Uki",
+          "emotion": "netral",
+          "react": {
+            "Uki": "bingung"
+          }
+        },
+        {
+          "who": "Uki",
+          "text": "Mati gue. Apa motherboard-nya jebol gara-gara gue?",
+          "shot": "cu:Uki",
+          "emotion": "sedih",
+          "pose": "pelipis"
+        }
+      ]
+    },
+    {
+      "name": "Halaman Sekolah",
+      "location": "Halaman Sekolah",
+      "time": "siang",
+      "mood": "sparse",
+      "cut": true,
+      "card": "Setelah Ujian",
+      "cast": [
+        {
+          "who": "Uki",
+          "x": 0.35,
+          "face": "right"
+        }
+      ],
+      "dialog": [
+        {
+          "who": "Uki",
+          "text": "Amsal udah. Gagal masuk SMK ini mah.",
+          "shot": "mcu:Uki",
+          "emotion": "sedih",
+          "pose": "diam"
+        },
+        {
+          "who": "Pak Danu",
+          "vo": true,
+          "text": "Kenapa melamun di situ, Uki?",
+          "shot": "mcu:Uki",
+          "emotion": "netral",
+          "react": {
+            "Uki": "kaget"
+          }
+        },
+        {
+          "who": "Uki",
+          "text": "Eh... Pak. Tadi komputer saya mati total pas ujian praktek.",
+          "shot": "cu:Uki",
+          "emotion": "bingung",
+          "pose": "pelipis"
+        },
+        {
+          "who": "Pak Danu",
+          "vo": true,
+          "text": "Kamu cek kabel power belakangnya nggak tadi?",
+          "shot": "cu:Uki",
+          "emotion": "netral",
+          "react": {
+            "Uki": "bingung"
+          }
+        },
+        {
+          "who": "Uki",
+          "text": "Hah? Kabel power?",
+          "shot": "cu:Uki",
+          "emotion": "kaget"
+        },
+        {
+          "who": "Pak Danu",
+          "vo": true,
+          "text": "Itu tes troubleshooting dasar. Penguji sengaja longgarin kabel colokan bawah meja.",
+          "shot": "cu:Uki",
+          "emotion": "netral",
+          "react": {
+            "Uki": "kaget"
+          }
+        },
+        {
+          "who": "Pak Danu",
+          "vo": true,
+          "text": "Anak IT itu nomor satu cek fisik dulu, bukan panik mikirin hardware jebol.",
+          "shot": "mcu:Uki",
+          "emotion": "netral"
+        },
+        {
+          "who": "Pak Danu",
+          "vo": true,
+          "text": "Tapi kamu lulus. Diagnosa komponen kamu tadi dapet poin tinggi.",
+          "shot": "mcu:Uki",
+          "emotion": "netral",
+          "react": {
+            "Uki": "senang"
+          }
+        },
+        {
+          "who": "Uki",
+          "text": "Serius, Pak? Alhamdulilah!",
+          "shot": "cu:Uki",
+          "emotion": "senang",
+          "pose": "jempol"
+        }
+      ]
+    },
+    {
+      "name": "Rumah Uki Sore",
+      "location": "Rumah Uki",
+      "time": "sore",
+      "mood": "resolve",
+      "cut": true,
+      "card": "Sore Harinya",
+      "cast": [
+        {
+          "who": "Uki",
+          "x": 0.35,
+          "face": "right"
+        }
+      ],
+      "dialog": [
+        {
+          "who": "Uki",
+          "text": "Bu! Uki lulus ujian masuk SMK!",
+          "shot": "cu:Uki",
+          "emotion": "senang",
+          "pose": "jempol"
+        },
+        {
+          "who": "Ibu",
+          "vo": true,
+          "text": "Alhamdulillah, Nak! Besok tinggal urus berkas ke rumah Pak Kepsek ya.",
+          "shot": "mcu:Uki",
+          "emotion": "netral",
+          "react": {
+            "Uki": "senang"
+          }
+        },
+        {
+          "who": "Uki",
+          "text": "Siap Bu! Besok Uki antar suratnya!",
+          "shot": "mcu:Uki",
+          "emotion": "senang",
+          "pose": "tunjuk"
+        }
+      ]
+    }
+  ]
+}

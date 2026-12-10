@@ -1,0 +1,9 @@
+Bentar. Nilainya 80, 70, 90, 60. Rata-ratanya berapa?
+
+Nah. Hitungan bener 75, program bilang 55. Ada yang kelewat.
+
+Cek sendiri. Taruh print di dalam loop, cetak indeks sama nilainya.
+
+Indeks mulai dari nol. Range-nya dari satu, jadi nilai pertama kelewat. Ganti jadi nol.
+
+Tadi katanya ketinggalan zaman.
